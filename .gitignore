@@ -1,3 +1,14 @@
+# macOS system files
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Sensitive documents - never push these to GitHub
+Proof Submission - Laxmi/Transcripts from semester 1 to 7- Laxmi Khilnani.pdf
+Proof Submission - Laxmi/CSI Proof.pdf
+Proof Submission - Laxmi/OfferLetter HCL.pdf
+
+# VS Code settings
 .vscode/
-**/Thumbs.db
