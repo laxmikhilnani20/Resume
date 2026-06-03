@@ -1,5 +1,36 @@
 // Dynamic year update
 document.addEventListener('DOMContentLoaded', function () {
+    // Light/Dark Theme Toggle Logic
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const currentTheme = localStorage.getItem('theme') || 'light';
+
+    if (currentTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        if (themeToggleBtn) {
+            themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    } else {
+        document.documentElement.removeAttribute('data-theme');
+        if (themeToggleBtn) {
+            themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+        }
+    }
+
+    if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', function () {
+            let theme = 'light';
+            if (!document.documentElement.hasAttribute('data-theme')) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+                theme = 'dark';
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+            }
+            localStorage.setItem('theme', theme);
+        });
+    }
+
     // Update copyright year
     const currentYearElement = document.getElementById('currentYear');
     if (currentYearElement) {
