@@ -403,6 +403,1049 @@ document.addEventListener('DOMContentLoaded', function () {
     document.head.appendChild(rippleStyle);
 
     
+    // --- Certificate Category Filtering ---
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const certCards = document.querySelectorAll('.certificate-card');
+    
+    if (filterBtns && certCards) {
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                const filterVal = this.getAttribute('data-filter');
+                certCards.forEach(card => {
+                    if (filterVal === 'all' || card.classList.contains('cert-type-' + filterVal)) {
+                        card.classList.remove('hide');
+                    } else {
+                        card.classList.add('hide');
+                    }
+                });
+            });
+        });
+    }
+
+    // --- PDF Modal Logic ---
+    const pdfModal = document.getElementById('pdfModal');
+    const pdfFrame = document.getElementById('pdfFrame');
+    const pdfModalTitle = document.getElementById('pdfModalTitle');
+    const pdfModalIssuer = document.getElementById('pdfModalIssuer');
+    const pdfModalDate = document.getElementById('pdfModalDate');
+    const pdfModalId = document.getElementById('pdfModalId');
+    const pdfModalIdContainer = document.getElementById('pdfModalIdContainer');
+    const pdfModalVerifyBtn = document.getElementById('pdfModalVerifyBtn');
+    const pdfModalVerifyContainer = document.getElementById('pdfModalVerifyContainer');
+    const closePdfModalBtn = document.getElementById('closePdfModal');
+
+    function openPdfModal(pdfPath, title, issuer, date, id, verifyUrl) {
+        if (!pdfModal || !pdfFrame) return;
+        pdfFrame.src = pdfPath;
+        
+        if (pdfModalTitle) pdfModalTitle.innerHTML = `<b>${title}</b>`;
+        if (pdfModalIssuer) pdfModalIssuer.textContent = issuer;
+        if (pdfModalDate) pdfModalDate.textContent = date;
+        
+        if (pdfModalIdContainer) {
+            if (id && id !== 'N/A' && id !== 'None' && id !== 'null') {
+                pdfModalIdContainer.style.display = 'block';
+                if (pdfModalId) pdfModalId.textContent = id;
+            } else {
+                pdfModalIdContainer.style.display = 'none';
+            }
+        }
+        
+        if (pdfModalVerifyContainer && pdfModalVerifyBtn) {
+            if (verifyUrl && verifyUrl !== 'null' && verifyUrl !== '') {
+                pdfModalVerifyContainer.style.display = 'block';
+                pdfModalVerifyBtn.href = verifyUrl;
+            } else {
+                pdfModalVerifyContainer.style.display = 'none';
+            }
+        }
+        
+        pdfModal.classList.add('show');
+    }
+
+    // Bind certificate card View PDF buttons
+    document.querySelectorAll('.certificate-card .btn-preview-pdf').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const card = this.closest('.certificate-card');
+            const pdf = card.getAttribute('data-pdf');
+            const title = card.getAttribute('data-title');
+            const issuer = card.getAttribute('data-issuer');
+            const date = card.getAttribute('data-date');
+            const id = card.getAttribute('data-id') || 'N/A';
+            const verify = card.getAttribute('data-verify') || '';
+            openPdfModal(pdf, title, issuer, date, id, verify);
+        });
+    });
+
+    if (closePdfModalBtn) {
+        closePdfModalBtn.addEventListener('click', function() {
+            pdfModal.classList.remove('show');
+            pdfFrame.src = '';
+        });
+    }
+
+
+    // --- Skill Proof Mapping & Verification Modal ---
+    const skillProofs = {
+        "Java": {
+            certificates: [
+                { name: "Java Foundations (Oracle Academy)", file: "Oracle- java foundations.pdf", issuer: "Oracle Academy", date: "April 13, 2024", id: "None" },
+                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+            ],
+            projects: [],
+            experience: []
+        },
+        "C": {
+            certificates: [
+                { name: "Software Engineer Intern Certificate", file: "HakerrankSDE.pdf", issuer: "HackerRank", date: "May 25, 2024", id: "8ECD5314531F" }
+            ],
+            projects: [],
+            experience: []
+        },
+        "C++": {
+            certificates: [
+                { name: "Software Engineer Intern Certificate", file: "HakerrankSDE.pdf", issuer: "HackerRank", date: "May 25, 2024", id: "8ECD5314531F" }
+            ],
+            projects: [],
+            experience: []
+        },
+        "Python": {
+            certificates: [
+                { name: "Python for Data Science, AI & Development (IBM)", file: "IBM Data Certificate.pdf", issuer: "IBM", date: "November 13, 2023", id: "TCVNMB8UUF58", verifyUrl: "https://coursera.org/verify/TCVNMB8UUF58" },
+                { name: "Supervised Machine Learning (Stanford / DeepLearning.AI)", file: "Coursera 6VM5RWLKJLP3.pdf", issuer: "Stanford Online", date: "July 15, 2024", id: "6VM5RWLKJLP3", verifyUrl: "https://coursera.org/verify/6VM5RWLKJLP3" },
+                { name: "Python Programming Internship Completion", file: "First Impression.pdf", issuer: "First Impression Technologies", date: "July – August 2024", id: "None" },
+                { name: "AI and Blockchain Research Publication", file: "AI and Blockchain.pdf", issuer: "IEEE Conference", date: "June 26–28, 2024", id: "None" },
+                { name: "AI in Finance Research Publication", file: "AI in Finance.pdf", issuer: "Research Publication", date: "2024", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Real-Time Missing Person Detection",
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision"],
+                    desc: "Developed a face-matching pipeline that processes live camera feeds in real time, built to work in crowded environments with low latency using multi-threaded video pipelines.",
+                    github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                },
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
+                    desc: "Trained and compared 35+ ensemble models to forecast African trade trends; shipped as a Streamlit app so non-technical users could explore the predictions themselves.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                },
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI", "Streamlit"],
+                    desc: "Built a legal compliance checker using RAG: set up the vector knowledge base, wrote the retrieval and generation prompts, and put together a full-stack interface for end users.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                },
+                {
+                    name: "Blockchain Event Verification System",
+                    tech: ["Python", "MongoDB", "Flask", "Blockchain"],
+                    desc: "Developed a secure decentralized verification platform for SIT Nagpur to ensure event records immutability, reducing verification fraud and serving 2000+ students.",
+                    github: "https://github.com/laxmikhilnani20"
+                },
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users. Features real-time scoring, dynamic leaderboards, and optimized SQL schemas.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: [
+                {
+                    role: "Academic Trainee",
+                    company: "HCL Technologies",
+                    bullet: "Writing PL/SQL stored procedures and triggers; also handling data extraction and validation pipelines in Python."
+                },
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built sequential LLM pipelines in Python where each model's output feeds directly into the next prompt, used for multi-step reasoning tasks across internal projects; also built an ATS resume parser in Python and NLP."
+                },
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Handled large datasets in Snowflake and Python; built dashboards that made it easier for the team to spot trends and make decisions."
+                }
+            ]
+        },
+        "JavaScript": {
+            certificates: [
+                { name: "Introduction to Front-End Development (Meta)", file: "Meta - frontEnd.pdf", issuer: "Meta", date: "November 16, 2023", id: "6ZUZZRXAP4EX", verifyUrl: "https://coursera.org/verify/6ZUZZRXAP4EX" },
+                { name: "Full Stack Developer Internship Completion", file: "metacraftlab.pdf", issuer: "Meta Craftlab Private Limited", date: "June 1, 2024 – July 12, 2024", id: "q6a41Ve2fZ" }
+            ],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users. Features real-time scoring, dynamic leaderboards, and optimized SQL schemas.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Built SvelteKit components as part of an Agile team, connecting frontend work with backend APIs through Git-managed workflows."
+                }
+            ]
+        },
+        "SQL": {
+            certificates: [
+                { name: "Database Foundations (Oracle Academy)", file: "Oracle- database foundations.pdf", issuer: "Oracle Academy", date: "August 26, 2024", id: "None" },
+                { name: "GDG Code Vipassana - Postgres AI Applications", file: "code_vipasana.pdf", issuer: "GDG Cloud Kochi", date: "Season 13", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users. Features real-time scoring, dynamic leaderboards, and optimized SQL schemas.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: [
+                {
+                    role: "Academic Trainee",
+                    company: "HCL Technologies",
+                    bullet: "Working with Snowflake on schema design and query optimisation for large structured datasets in a production environment; writing PL/SQL stored procedures and triggers."
+                },
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Queried large datasets in Snowflake database to isolate metrics for business intelligence reports."
+                }
+            ]
+        },
+        "HTML": {
+            certificates: [
+                { name: "Introduction to Front-End Development (Meta)", file: "Meta - frontEnd.pdf", issuer: "Meta", date: "November 16, 2023", id: "6ZUZZRXAP4EX", verifyUrl: "https://coursera.org/verify/6ZUZZRXAP4EX" }
+            ],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users. Features real-time scoring, dynamic leaderboards, and optimized SQL schemas.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Built responsive SvelteKit pages structured using semantic HTML elements for optimal SEO performance."
+                }
+            ]
+        },
+        "CSS": {
+            certificates: [
+                { name: "Introduction to Front-End Development (Meta)", file: "Meta - frontEnd.pdf", issuer: "Meta", date: "November 16, 2023", id: "6ZUZZRXAP4EX", verifyUrl: "https://coursera.org/verify/6ZUZZRXAP4EX" }
+            ],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users. Features real-time scoring, dynamic leaderboards, and optimized SQL schemas.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Styled user dashboard views and responsive grid layouts utilizing advanced CSS frameworks and custom Svelte styling blocks."
+                }
+            ]
+        },
+        "ReactJS": {
+            certificates: [
+                { name: "Introduction to Front-End Development (Meta)", file: "Meta - frontEnd.pdf", issuer: "Meta", date: "November 16, 2023", id: "6ZUZZRXAP4EX", verifyUrl: "https://coursera.org/verify/6ZUZZRXAP4EX" }
+            ],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users. Features real-time scoring, dynamic leaderboards, and optimized SQL schemas.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Studied components state management and designed modular code blocks compatible with modern reactive frameworks (Svelte/React)."
+                }
+            ]
+        },
+        "Node.js": {
+            certificates: [
+                { name: "Full Stack Developer Internship Completion", file: "metacraftlab.pdf", issuer: "Meta Craftlab Private Limited", date: "June 1, 2024 – July 12, 2024", id: "q6a41Ve2fZ" }
+            ],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users with Node.js backend considerations.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Connected frontend work with Node.js backend services through API endpoints in Git-managed repositories."
+                }
+            ]
+        },
+        "Express.js": {
+            certificates: [
+                { name: "Full Stack Developer Internship Completion", file: "metacraftlab.pdf", issuer: "Meta Craftlab Private Limited", date: "June 1, 2024 – July 12, 2024", id: "q6a41Ve2fZ" }
+            ],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users, communicating with routing modules.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Built client API requests mapping directly to routing logic on Express.js server frameworks."
+                }
+            ]
+        },
+        "MongoDB": {
+            certificates: [
+                { name: "Research: AI and Blockchain for Decentralized E-Voting System", file: "AI and Blockchain.pdf", issuer: "IEEE Conference", date: "June 26–28, 2024", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Blockchain Event Verification System",
+                    tech: ["Python", "MongoDB", "Flask", "Blockchain"],
+                    desc: "Developed a secure blockchain-based event verification website for SIT Nagpur ensuring reliable and tamper-proof event records in MongoDB.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: []
+        },
+        "MySQL": {
+            certificates: [
+                { name: "Database Foundations (Oracle Academy)", file: "Oracle- database foundations.pdf", issuer: "Oracle Academy", date: "August 26, 2024", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Integrated SQL schema definitions and structured relational databases using MySQL paradigms.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: []
+        },
+        "PostgreSQL": {
+            certificates: [
+                { name: "GDG Code Vipassana - Postgres AI Applications", file: "code_vipasana.pdf", issuer: "GDG Cloud Kochi", date: "Season 13", id: "None" }
+            ],
+            projects: [],
+            experience: []
+        },
+        "TensorFlow": {
+            certificates: [
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" },
+                { name: "Advanced Learning Algorithms", file: "Coursera N2VOOAM1L7BA.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "N2VOOAM1L7BA", verifyUrl: "https://coursera.org/verify/N2VOOAM1L7BA" }
+            ],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI", "Streamlit", "TensorFlow"],
+                    desc: "Integrated NLP libraries and deep learning text embedding models to check documentation against regulatory rules.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Used Hugging Face transformers and custom Deep Learning model structures for intelligent tutoring modules."
+                }
+            ]
+        },
+        "Keras": {
+            certificates: [
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" },
+                { name: "Advanced Learning Algorithms", file: "Coursera N2VOOAM1L7BA.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "N2VOOAM1L7BA", verifyUrl: "https://coursera.org/verify/N2VOOAM1L7BA" }
+            ],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI", "Streamlit", "Keras"],
+                    desc: "Optimized model validation pipelines using Keras layers for NLP classification tasks.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: []
+        },
+        "Scikit-learn": {
+            certificates: [
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" },
+                { name: "Supervised Machine Learning", file: "Coursera 6VM5RWLKJLP3.pdf", issuer: "Stanford Online", date: "July 15, 2024", id: "6VM5RWLKJLP3", verifyUrl: "https://coursera.org/verify/6VM5RWLKJLP3" }
+            ],
+            projects: [
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML", "Pandas"],
+                    desc: "Trained and compared 35+ ensemble models (RandomForests, GradientBoosting, Regressions) in Scikit-learn to forecast African trade trends.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                }
+            ],
+            experience: [
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Applied Scikit-learn algorithms for data mining and predictive analysis on consumer metrics."
+                }
+            ]
+        },
+        "NLTK": {
+            certificates: [
+                { name: "Infosys Springboard AI Completion Letter", file: "infosys.pdf", issuer: "Infosys", date: "March 4, 2025", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI", "Streamlit", "NLTK"],
+                    desc: "Leveraged NLTK for text preprocessing, tokenization, and formatting compliance rules to train context match models.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built an ATS resume parser in Python and NLP/NLTK that reformats profiles to match company-specific requirements."
+                },
+                {
+                    role: "Springboard Intern",
+                    company: "Infosys",
+                    bullet: "Built a legal compliance checker using RAG, writing NLP-based retrieval prompts and structuring documents with regex and NLTK."
+                }
+            ]
+        },
+        "Pandas": {
+            certificates: [
+                { name: "Python for Data Science, AI & Development (IBM)", file: "IBM Data Certificate.pdf", issuer: "IBM", date: "November 13, 2023", id: "TCVNMB8UUF58", verifyUrl: "https://coursera.org/verify/TCVNMB8UUF58" }
+            ],
+            projects: [
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML", "Pandas"],
+                    desc: "Utilized Pandas DataFrames for complex aggregation, cleaning, and preprocessing of over 35 African economic datasets.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                }
+            ],
+            experience: [
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Handled large datasets in Snowflake and Python; cleaned and formatted structured data with Pandas for analytics dashboard builds."
+                }
+            ]
+        },
+        "NumPy": {
+            certificates: [
+                { name: "Python for Data Science, AI & Development (IBM)", file: "IBM Data Certificate.pdf", issuer: "IBM", date: "November 13, 2023", id: "TCVNMB8UUF58", verifyUrl: "https://coursera.org/verify/TCVNMB8UUF58" }
+            ],
+            projects: [
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML", "NumPy"],
+                    desc: "Executed matrix operations and mathematical arrays calculations inside training pipelines for ensemble model performance.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                }
+            ],
+            experience: [
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Performed rapid mathematical calculations and dataset array manipulations using NumPy."
+                }
+            ]
+        },
+        "Matplotlib": {
+            certificates: [
+                { name: "Python for Data Science, AI & Development (IBM)", file: "IBM Data Certificate.pdf", issuer: "IBM", date: "November 13, 2023", id: "TCVNMB8UUF58", verifyUrl: "https://coursera.org/verify/TCVNMB8UUF58" }
+            ],
+            projects: [
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML", "Matplotlib"],
+                    desc: "Rendered comparative trend line charts and prediction curve graphs displayed inside the interactive user interface.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                }
+            ],
+            experience: [
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Generated custom data visualization plots with Matplotlib to present quarterly analysis charts to management."
+                }
+            ]
+        },
+        "Seaborn": {
+            certificates: [
+                { name: "Python for Data Science, AI & Development (IBM)", file: "IBM Data Certificate.pdf", issuer: "IBM", date: "November 13, 2023", id: "TCVNMB8UUF58", verifyUrl: "https://coursera.org/verify/TCVNMB8UUF58" }
+            ],
+            projects: [
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML", "Seaborn"],
+                    desc: "Plotted correlation heatmaps and distribution diagrams to illustrate economic forecasting values.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                }
+            ],
+            experience: [
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Designed heatmap plots and correlation matrix figures in Seaborn to reveal hidden customer patterns."
+                }
+            ]
+        },
+        "Scipy": {
+            certificates: [
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" }
+            ],
+            projects: [
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Scipy"],
+                    desc: "Employed SciPy stats packages to execute correlation tests and validate normal distribution assumptions.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                }
+            ],
+            experience: []
+        },
+        "BeautifulSoup": {
+            certificates: [
+                { name: "Python for Data Science, AI & Development (IBM)", file: "IBM Data Certificate.pdf", issuer: "IBM", date: "November 13, 2023", id: "TCVNMB8UUF58", verifyUrl: "https://coursera.org/verify/TCVNMB8UUF58" }
+            ],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "BeautifulSoup"],
+                    desc: "Extracted legal texts from public web pages using BeautifulSoup HTML parsers to compile training datasets.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Developed components of a sales outreach tool using BeautifulSoup to parse target prospect bio info."
+                }
+            ]
+        },
+        "OpenCV": {
+            certificates: [
+                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Real-Time Missing Person Detection",
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision"],
+                    desc: "Face-matching system that processes live IP camera feeds in real time using OpenCV frame reading and preprocessing pipelines.",
+                    github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                }
+            ],
+            experience: []
+        },
+        "ServiceNow": {
+            certificates: [
+                { name: "ServiceNow Certified System Administrator", file: "CSA Certificate Laxmi.pdf", issuer: "ServiceNow", date: "May 3, 2025", id: "27087295" },
+                { name: "ServiceNow Certified Application Developer", file: "CAD certificate.pdf", issuer: "ServiceNow", date: "May 29, 2025", id: "27157801" }
+            ],
+            projects: [],
+            experience: []
+        },
+        "AWS": {
+            certificates: [
+                { name: "GDG Code Vipassana - Postgres AI Applications", file: "code_vipasana.pdf", issuer: "GDG Cloud Kochi", date: "Season 13", id: "None" }
+            ],
+            projects: [],
+            experience: []
+        },
+        "Git": {
+            certificates: [
+                { name: "Software Engineer Intern Certificate", file: "HakerrankSDE.pdf", issuer: "HackerRank", date: "May 25, 2024", id: "8ECD5314531F" }
+            ],
+            projects: [
+                {
+                    name: "Real-Time Missing Person Detection",
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision"],
+                    desc: "Managed feature branches and version controls with Git workflows.",
+                    github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                },
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML", "Pandas"],
+                    desc: "Maintained repository and Streamlit deployment synchronizations using Git.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                },
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI"],
+                    desc: "Managed multi-developer branches and compliance model parameters committing version controls.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                },
+                {
+                    name: "Blockchain Event Verification System",
+                    tech: ["Python", "MongoDB", "Flask", "Blockchain"],
+                    desc: "Developed a secure blockchain-based event verification website using Git version tracking.",
+                    github: "https://github.com/laxmikhilnani20"
+                },
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Managed collaborative React frontend and Python backend source branches via Git/GitHub repository merges.",
+                    github: "https://github.com/laxmikhilnani20"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Built SvelteKit components as part of an Agile team, connecting frontend work with backend APIs through Git-managed workflows."
+                }
+            ]
+        },
+        "GitHub": {
+            certificates: [
+                { name: "Software Engineer Intern Certificate", file: "HakerrankSDE.pdf", issuer: "HackerRank", date: "May 25, 2024", id: "8ECD5314531F" }
+            ],
+            projects: [
+                {
+                    name: "devstar",
+                    tech: ["HTML5", "CSS3", "JavaScript", "GitHub"],
+                    desc: "Published open source repository with detailed documentation and automated build actions on GitHub.",
+                    github: "https://github.com/laxmikhilnani20/devstar"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Managed code reviews, resolved pull request conflicts, and maintained project tasks via GitHub."
+                }
+            ]
+        },
+        "Docker": {
+            certificates: [
+                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Real-Time Missing Person Detection",
+                    tech: ["Python", "OpenCV", "Multithreading", "Docker"],
+                    desc: "Containerized the detection app environment using Docker for cross-platform deployment.",
+                    github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                }
+            ],
+            experience: []
+        },
+        "Linux": {
+            certificates: [
+                { name: "Red Hat System Administration I (RH124)", file: "Redhat.pdf", issuer: "Red Hat", date: "March 6, 2024", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Real-Time Missing Person Detection",
+                    tech: ["Python", "OpenCV", "Multithreading", "Linux"],
+                    desc: "Deployed real-time image processing daemon scripts scheduled on Ubuntu Linux servers.",
+                    github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                }
+            ],
+            experience: []
+        },
+        "Microsoft Excel": {
+            certificates: [
+                { name: "Data Science Intern Certificate of Completion", file: "First Impression.pdf", issuer: "First Impression Technologies", date: "July – August 2024", id: "None" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Imported large CSV database queries to create Pivot Tables and Excel charts for quick stakeholder trends review."
+                }
+            ]
+        },
+        "PowerBI": {
+            certificates: [
+                { name: "Data Science Intern Certificate of Completion", file: "First Impression.pdf", issuer: "First Impression Technologies", date: "July – August 2024", id: "None" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Engineered SQL datasets connections to PowerBI dashboard, tracking performance indicators."
+                }
+            ]
+        },
+        "Tableau": {
+            certificates: [
+                { name: "Data Science Intern Certificate of Completion", file: "First Impression.pdf", issuer: "First Impression Technologies", date: "July – August 2024", id: "None" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Designed visualization reports inside Tableau to showcase data relationships to decision makers."
+                }
+            ]
+        },
+        "IBM SPSS": {
+            certificates: [
+                { name: "Data Science Intern Certificate of Completion", file: "First Impression.pdf", issuer: "First Impression Technologies", date: "July – August 2024", id: "None" }
+            ],
+            projects: [],
+            experience: []
+        },
+        "Machine Learning": {
+            certificates: [
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" },
+                { name: "Supervised Machine Learning", file: "Coursera 6VM5RWLKJLP3.pdf", issuer: "Stanford Online", date: "July 15, 2024", id: "6VM5RWLKJLP3", verifyUrl: "https://coursera.org/verify/6VM5RWLKJLP3" },
+                { name: "Unsupervised Learning, Recommenders, Reinforcement Learning", file: "Coursera CJMX1K4PADUM.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "CJMX1K4PADUM", verifyUrl: "https://coursera.org/verify/CJMX1K4PADUM" },
+                { name: "GDG Code Vipassana - Postgres AI Applications", file: "code_vipasana.pdf", issuer: "GDG Cloud Kochi", date: "Season 13", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML"],
+                    desc: "Trained and compared 35+ ensemble models to forecast African trade trends; built predictive intelligence algorithms.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                },
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI"],
+                    desc: "Built legal checker parsing rules and scanning context documents based on custom classification models.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "Springboard Intern",
+                    company: "Infosys",
+                    bullet: "Built a legal compliance checker using RAG: set up the vector knowledge base, wrote the retrieval and generation prompts, and put together a full-stack interface for end users."
+                },
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Designed predictive models to automate data analysis tasks."
+                }
+            ]
+        },
+        "Data Science": {
+            certificates: [
+                { name: "Python for Data Science, AI & Development (IBM)", file: "IBM Data Certificate.pdf", issuer: "IBM", date: "November 13, 2023", id: "TCVNMB8UUF58", verifyUrl: "https://coursera.org/verify/TCVNMB8UUF58" },
+                { name: "Data Science Intern Certificate of Completion", file: "First Impression.pdf", issuer: "First Impression Technologies", date: "July – August 2024", id: "None" },
+                { name: "AI in Finance Research Publication", file: "AI in Finance.pdf", issuer: "Research Publication", date: "2024", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML", "Pandas"],
+                    desc: "Conducted data exploration, pre-processing, feature engineering, and ensemble prediction on global trade indicators.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                }
+            ],
+            experience: [
+                {
+                    role: "Academic Trainee",
+                    company: "HCL Technologies",
+                    bullet: "Working with Snowflake database optimization and Python data pipelines to clean structured datasets."
+                },
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Handled large datasets in Snowflake and Python; built dashboards that made it easier for the team to spot trends and make decisions."
+                }
+            ]
+        },
+        "Deep Learning": {
+            certificates: [
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" },
+                { name: "Advanced Learning Algorithms", file: "Coursera N2VOOAM1L7BA.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "N2VOOAM1L7BA", verifyUrl: "https://coursera.org/verify/N2VOOAM1L7BA" }
+            ],
+            projects: [
+                {
+                    name: "Real-Time Missing Person Detection",
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision"],
+                    desc: "Employed Deep Learning facial embeddings models matching live feeds parameters in sub-second latency.",
+                    github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                },
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI"],
+                    desc: "Implemented neural token embeddings classifiers using transformer layers.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built an interactive 3D AI tutoring platform (Project Aura) using Google GenAI Studio and Hugging Face Transformers for real-time, personalised student interaction."
+                }
+            ]
+        },
+        "Natural Language Processing": {
+            certificates: [
+                { name: "Infosys Springboard AI Completion Letter", file: "infosys.pdf", issuer: "Infosys", date: "March 4, 2025", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI"],
+                    desc: "Built legal checker text extraction, query matching, and context summaries using Hugging Face language pipelines.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Developed a sales outreach tool that takes a prospect's LinkedIn profile and runs it through a chained NLP/LLM pipeline to generate personalized messages; also built an NLP-based ATS resume parser."
+                },
+                {
+                    role: "Springboard Intern",
+                    company: "Infosys",
+                    bullet: "Built a legal compliance checker using RAG: set up the vector knowledge base, wrote the NLP retrieval and generation prompts."
+                }
+            ]
+        },
+        "Computer Vision": {
+            certificates: [
+                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Real-Time Missing Person Detection",
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision"],
+                    desc: "Designed sub-second face matching pipelines extracting facial keypoints and comparing against a verification database.",
+                    github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                }
+            ],
+            experience: []
+        },
+        "Blockchain": {
+            certificates: [
+                { name: "Research: AI and Blockchain for Decentralized E-Voting System", file: "AI and Blockchain.pdf", issuer: "IEEE Conference", date: "June 26–28, 2024", id: "None" }
+            ],
+            projects: [],
+            experience: []
+        },
+        "Cloud Computing": {
+            certificates: [
+                { name: "GDG Code Vipassana - Postgres AI Applications", file: "code_vipasana.pdf", issuer: "GDG Cloud Kochi", date: "Season 13", id: "None" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built sales outreach automation tools deploying scripts and LLM prompts via Dify and n8n cloud server orchestrations."
+                }
+            ]
+        },
+        "IoT": {
+            certificates: [
+                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "Real-Time Missing Person Detection",
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision"],
+                    desc: "Configured local server streaming inputs integration to process physical IP security cameras feeds.",
+                    github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                }
+            ],
+            experience: []
+        }
+    };
+
+    const skillModal = document.getElementById('skillModal');
+    const skillModalName = document.getElementById('skillModalName');
+    const closeSkillModalBtn = document.getElementById('closeSkillModal');
+
+    function openSkillModal(skillName) {
+        if (!skillModal || !skillModalName) return;
+        skillModalName.textContent = skillName;
+        
+        const certsList = document.querySelector('#skillProofCerts .proof-list');
+        const projList = document.querySelector('#skillProofProjects .projects-proof-list');
+        const expList = document.querySelector('#skillProofExp .experience-proof-list');
+        
+        if (certsList) certsList.innerHTML = '';
+        if (projList) projList.innerHTML = '';
+        if (expList) expList.innerHTML = '';
+        
+        const proofs = skillProofs[skillName] || { certificates: [], projects: [], experience: [] };
+        
+        // Show/Hide and Populate Certificates
+        const certsSection = document.getElementById('skillProofCerts');
+        if (certsSection) {
+            if (proofs.certificates && proofs.certificates.length > 0) {
+                certsSection.style.display = 'block';
+                proofs.certificates.forEach(c => {
+                    const li = document.createElement('li');
+                    if (c.file) {
+                        li.innerHTML = `<strong>${c.name}</strong> – <a href="#" class="view-proof-pdf" data-pdf="proofs/${c.file}" data-title="${c.name}" data-issuer="${c.issuer}" data-date="${c.date}" data-id="${c.id}" data-verify="${c.verifyUrl || ''}">View PDF Proof</a>`;
+                    } else {
+                        li.innerHTML = `<strong>${c.name}</strong>`;
+                    }
+                    certsList.appendChild(li);
+                });
+            } else {
+                certsSection.style.display = 'none';
+            }
+        }
+        
+        // Show/Hide and Populate Projects
+        const projsSection = document.getElementById('skillProofProjects');
+        if (projsSection) {
+            if (proofs.projects && proofs.projects.length > 0) {
+                projsSection.style.display = 'block';
+                proofs.projects.forEach(p => {
+                    const item = document.createElement('div');
+                    item.className = 'project-proof-item';
+                    
+                    let techHtml = '';
+                    if (p.tech && p.tech.length > 0) {
+                        techHtml = `<div class="project-proof-tech">${p.tech.map(t => `<span>${t}</span>`).join('')}</div>`;
+                    }
+                    
+                    let linksHtml = '';
+                    if (p.demo || p.github) {
+                        linksHtml = '<div class="project-proof-links">';
+                        if (p.demo) {
+                            linksHtml += `<a href="${p.demo}" target="_blank" class="btn btn-primary"><i class="fas fa-play"></i> Live Demo</a>`;
+                        }
+                        if (p.github) {
+                            linksHtml += `<a href="${p.github}" target="_blank" class="btn btn-secondary"><i class="fab fa-github"></i> GitHub</a>`;
+                        }
+                        linksHtml += '</div>';
+                    }
+                    
+                    item.innerHTML = `
+                        <h5>${p.name}</h5>
+                        <p>${p.desc}</p>
+                        ${techHtml}
+                        ${linksHtml}
+                    `;
+                    projList.appendChild(item);
+                });
+            } else {
+                projsSection.style.display = 'none';
+            }
+        }
+        
+        // Show/Hide and Populate Experience
+        const expSection = document.getElementById('skillProofExp');
+        if (expSection) {
+            if (proofs.experience && proofs.experience.length > 0) {
+                expSection.style.display = 'block';
+                proofs.experience.forEach(e => {
+                    const item = document.createElement('div');
+                    item.className = 'experience-proof-item';
+                    item.innerHTML = `
+                        <h5>${e.role} @ ${e.company}</h5>
+                        <p>${e.bullet}</p>
+                    `;
+                    expList.appendChild(item);
+                });
+            } else {
+                expSection.style.display = 'none';
+            }
+        }
+        
+        // Bind dynamic certificate PDF previews from inside skill modal
+        if (certsList) {
+            certsList.querySelectorAll('.view-proof-pdf').forEach(lnk => {
+                lnk.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pdf = this.getAttribute('data-pdf');
+                    const title = this.getAttribute('data-title');
+                    const issuer = this.getAttribute('data-issuer');
+                    const date = this.getAttribute('data-date');
+                    const id = this.getAttribute('data-id') || 'N/A';
+                    const verify = this.getAttribute('data-verify') || '';
+                    
+                    skillModal.classList.remove('show');
+                    openPdfModal(pdf, title, issuer, date, id, verify);
+                });
+            });
+        }
+        
+        skillModal.classList.add('show');
+    }
+
+    // Attach click listeners to skill tags
+    document.querySelectorAll('.skill-tag').forEach(tag => {
+        tag.addEventListener('click', function() {
+            const skillName = this.getAttribute('data-skill');
+            if (skillName) {
+                openSkillModal(skillName);
+            }
+        });
+    });
+
+    if (closeSkillModalBtn) {
+        closeSkillModalBtn.addEventListener('click', function() {
+            skillModal.classList.remove('show');
+        });
+    }
+
+    // Close on click outside boundary
+    window.addEventListener('click', function(e) {
+        if (e.target === pdfModal) {
+            pdfModal.classList.remove('show');
+            pdfFrame.src = '';
+        }
+        if (e.target === skillModal) {
+            skillModal.classList.remove('show');
+        }
+    });
+
+    // Close modals on Esc keypress
+    window.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            if (pdfModal && pdfModal.classList.contains('show')) {
+                pdfModal.classList.remove('show');
+                pdfFrame.src = '';
+            }
+            if (skillModal && skillModal.classList.contains('show')) {
+                skillModal.classList.remove('show');
+            }
+        }
+    });
+
+    
     // Initialize all functionality
     updateActiveLink();
     toggleScrollToTop();

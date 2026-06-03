@@ -1,0 +1,12 @@
+# macOS system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Sensitive documents - never push these to GitHub
+Proof Submission - Laxmi/
+
+# VS Code settings
+.vscode/
