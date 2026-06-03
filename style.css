@@ -2662,3 +2662,462 @@ body {
 ::-webkit-scrollbar-thumb:hover {
     background: linear-gradient(135deg, var(--accent-blue), var(--dark-charcoal));
 }
+
+
+/* --- Added Styles for Modals & Interactive Skill Verification --- */
+
+/* Certificate Filter Controls */
+.certificates-filter {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: white;
+    color: var(--dark-charcoal);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    padding: 0.6rem 1.5rem;
+    border-radius: 30px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--dark-charcoal);
+    color: white;
+    border-color: var(--dark-charcoal);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Certificate Cards Filter Transition */
+.certificate-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease, display 0.3s ease;
+}
+
+.certificate-card.hide {
+    display: none !important;
+}
+
+/* Styling for Badge Certificate Icon */
+.certificate-icon-badge {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, var(--dark-charcoal), var(--accent-blue));
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Layout adjustments for Badge Cards */
+.certificates-grid .certificate-card {
+    padding: 2.2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 320px;
+    background: white;
+}
+
+.certificate-info {
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.certificate-info h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--dark-charcoal);
+    margin-bottom: 0.5rem;
+}
+
+.certificate-info .issuer {
+    font-size: 0.95rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.certificate-info .date {
+    font-size: 0.85rem;
+    color: var(--warm-gray);
+    margin-bottom: 0.25rem;
+}
+
+.certificate-info .cert-id {
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--warm-gray);
+}
+
+.certificate-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: auto;
+}
+
+.certificate-actions .btn {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.85rem;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+/* Make Skill Tags Clickable */
+.skill-tag {
+    cursor: pointer;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.skill-tag::after {
+    content: ' ✓';
+    font-size: 0.7rem;
+    opacity: 0;
+    margin-left: 0;
+    transition: all 0.2s ease;
+    display: inline-block;
+    width: 0;
+}
+
+.skill-tag:hover::after {
+    opacity: 0.8;
+    margin-left: 5px;
+    width: auto;
+    color: var(--barn-red);
+}
+
+/* Modals Setup */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    position: relative;
+    width: 100%;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalScaleUp 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes modalScaleUp {
+    from {
+        transform: scale(0.9) translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--warm-gray);
+    cursor: pointer;
+    transition: color 0.2s ease;
+    z-index: 10;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: var(--dark-charcoal);
+}
+
+/* PDF Modal Specifics */
+.pdf-modal-content {
+    max-width: 900px;
+    height: 85vh;
+}
+
+.pdf-modal-details {
+    padding: 2rem 2.5rem 1.25rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    background: #f8fafc;
+}
+
+.pdf-modal-details h3 {
+    font-size: 1.3rem;
+    color: var(--dark-charcoal);
+    margin-bottom: 0.5rem;
+    padding-right: 2rem;
+}
+
+.pdf-meta-items {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: var(--dark-charcoal);
+    margin-bottom: 0.5rem;
+}
+
+.pdf-meta-items p {
+    margin: 0;
+}
+
+.pdf-modal-verify {
+    margin-top: 0.5rem;
+}
+
+.pdf-viewer-container {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    background: #f1f5f9;
+    position: relative;
+}
+
+.pdf-viewer-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Skill Modal Specifics */
+.skill-modal-content {
+    max-width: 600px;
+    max-height: 80vh;
+    padding: 2.5rem;
+    overflow-y: auto;
+}
+
+.skill-modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--dark-charcoal);
+}
+
+.skill-modal-desc {
+    color: var(--warm-gray);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    padding-bottom: 0.75rem;
+}
+
+.skill-proofs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.proof-section {
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 1.25rem;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.proof-section h4 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--dark-charcoal);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.proof-section h4 i {
+    color: var(--accent-blue);
+}
+
+.proof-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.proof-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+    font-size: 0.9rem;
+    color: var(--dark-charcoal);
+    line-height: 1.4;
+}
+
+.proof-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.proof-list li a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.proof-list li a:hover {
+    color: var(--light-blue);
+    text-decoration: underline;
+}
+
+/* Responsiveness for modals */
+@media (max-width: 768px) {
+    .modal {
+        padding: 1rem;
+    }
+    
+    .pdf-modal-content {
+        height: 90vh;
+    }
+    
+    .pdf-meta-items {
+        gap: 0.5rem;
+        flex-direction: column;
+    }
+    
+    .skill-modal-content {
+        padding: 1.5rem;
+    }
+}
+
+
+/* --- Added Styles for Skill Modal Proof Detail Cards --- */
+
+.projects-proof-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.project-proof-item {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+.project-proof-item h5 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dark-charcoal);
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+}
+
+.project-proof-item p {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--dark-charcoal);
+    margin-bottom: 0.75rem;
+}
+
+.project-proof-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.75rem;
+}
+
+.project-proof-tech span {
+    background: #e2e8f0;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.2rem 0.6rem;
+    border-radius: 10px;
+}
+
+.project-proof-links {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.project-proof-links .btn {
+    padding: 0.4rem 1rem;
+    font-size: 0.75rem;
+    border-radius: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+/* Experience Proof Lists */
+.experience-proof-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.experience-proof-item {
+    background: white;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+}
+
+.experience-proof-item h5 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--dark-charcoal);
+    margin-bottom: 0.4rem;
+    margin-top: 0;
+}
+
+.experience-proof-item p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--dark-charcoal);
+    margin: 0;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.experience-proof-item p::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent-blue);
+    font-weight: bold;
+}
