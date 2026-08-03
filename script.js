@@ -1,35 +1,108 @@
-// Dynamic year update
-document.addEventListener('DOMContentLoaded', function () {
-    // Light/Dark Theme Toggle Logic
-    const themeToggleBtn = document.getElementById('themeToggle');
-    const currentTheme = localStorage.getItem('theme') || 'light';
+// ── Section Loader: fetch all section HTML files and inject into #mainContent ──
+(function loadSections() {
+    const sectionFiles = [
+        'sections/hero.html',
+        'sections/about.html',
+        'sections/skills.html',
+        'sections/experience.html',
+        'sections/projects.html',
+        'sections/research.html',
+        'sections/education.html',
+        'sections/achievements.html',
+        'sections/leadership.html',
+        'sections/certificates.html',
+        'sections/volunteering.html',
+        'sections/contact.html'
+    ];
 
-    if (currentTheme === 'dark') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        if (themeToggleBtn) {
-            themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+    const mainContent = document.getElementById('mainContent');
+    const loadingIndicator = document.getElementById('sectionsLoadingIndicator');
+
+    function injectSections(htmlParts) {
+        if (loadingIndicator) loadingIndicator.remove();
+        htmlParts.forEach(function(html) {
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = html;
+            while (wrapper.firstChild) {
+                mainContent.appendChild(wrapper.firstChild);
+            }
+        });
+        // Fire a custom event so the rest of the JS initialises after sections exist in the DOM
+        document.dispatchEvent(new Event('sectionsLoaded'));
+    }
+
+    // On file:// protocol, fetch() is blocked by CORS — use synchronous XHR instead
+    if (window.location.protocol === 'file:') {
+        try {
+            var parts = sectionFiles.map(function(url) {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', url, false); // synchronous
+                xhr.send(null);
+                if (xhr.status === 0 || xhr.status === 200) {
+                    return xhr.responseText;
+                }
+                throw new Error('XHR failed for: ' + url + ' (status ' + xhr.status + ')');
+            });
+            injectSections(parts);
+        } catch (err) {
+            console.error('Section load failed (file protocol):', err);
+            if (loadingIndicator) {
+                loadingIndicator.innerHTML = '<p style="color:#f87171;font-family:sans-serif;padding:2rem;">Could not load sections via file:// protocol.<br>Please open this portfolio through a local server (e.g. <code>npx serve .</code>) or deploy it.</p>';
+            }
         }
     } else {
-        document.documentElement.removeAttribute('data-theme');
-        if (themeToggleBtn) {
-            themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
+        // Served over HTTP(S) — use async fetch for parallel loading
+        Promise.all(sectionFiles.map(function(url) {
+            return fetch(url).then(function(r) { return r.text(); });
+        }))
+        .then(injectSections)
+        .catch(function(err) {
+            console.error('Section load failed:', err);
+            if (loadingIndicator) {
+                loadingIndicator.innerHTML = '<p style="color:#f87171;font-family:sans-serif;padding:2rem;">Failed to load portfolio sections. Please refresh.</p>';
+            }
+        });
+    }
+})();
+
+// Dynamic year update
+document.addEventListener('sectionsLoaded', function () {
+    // ── Theme Logic: System preference → localStorage → toggle ──────────────
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const savedTheme     = localStorage.getItem('theme');                          // explicit user choice
+    const systemDark     = window.matchMedia('(prefers-color-scheme: dark)').matches; // OS setting
+
+    // Priority: saved preference > system setting > default light
+    const initialTheme = savedTheme !== null ? savedTheme : (systemDark ? 'dark' : 'light');
+
+    function applyTheme(theme) {
+        if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            if (themeToggleBtn) themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
+        } else {
+            document.documentElement.removeAttribute('data-theme');
+            if (themeToggleBtn) themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
         }
     }
 
+    applyTheme(initialTheme);
+
+    // Toggle button click
     if (themeToggleBtn) {
         themeToggleBtn.addEventListener('click', function () {
-            let theme = 'light';
-            if (!document.documentElement.hasAttribute('data-theme')) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i>';
-                theme = 'dark';
-            } else {
-                document.documentElement.removeAttribute('data-theme');
-                themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i>';
-            }
-            localStorage.setItem('theme', theme);
+            const isDark = document.documentElement.hasAttribute('data-theme');
+            const newTheme = isDark ? 'light' : 'dark';
+            applyTheme(newTheme);
+            localStorage.setItem('theme', newTheme);
         });
     }
+
+    // Auto-switch when OS preference changes (only if user never manually toggled)
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+        if (!localStorage.getItem('theme')) {
+            applyTheme(e.matches ? 'dark' : 'light');
+        }
+    });
 
     // Update copyright year
     const currentYearElement = document.getElementById('currentYear');
@@ -388,12 +461,17 @@ document.addEventListener('DOMContentLoaded', function () {
         observer.observe(statsSection);
     }
 
-    // Parallax effect for hero section
+    // Hide scroll indicator once user scrolls past hero
+    const scrollIndicatorEl = document.querySelector('.scroll-indicator');
     window.addEventListener('scroll', function () {
-        const scrolled = window.pageYOffset;
-        const hero = document.querySelector('.hero');
-        if (hero) {
-            hero.style.backgroundPositionY = -(scrolled * 0.5) + 'px';
+        if (scrollIndicatorEl) {
+            if (window.pageYOffset > 120) {
+                scrollIndicatorEl.style.opacity = '0';
+                scrollIndicatorEl.style.pointerEvents = 'none';
+            } else {
+                scrollIndicatorEl.style.opacity = '1';
+                scrollIndicatorEl.style.pointerEvents = 'auto';
+            }
         }
     });
 
@@ -542,8 +620,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const skillProofs = {
         "Java": {
             certificates: [
-                { name: "Java Foundations (Oracle Academy)", file: "Oracle- java foundations.pdf", issuer: "Oracle Academy", date: "April 13, 2024", id: "None" },
-                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+                { name: "Java Fundamentals (Oracle Academy)", file: "Oracle- java foundations.pdf", issuer: "Oracle Academy", date: "April 13, 2024", id: "None" },
+                { name: "Software Engineer Intern Certification", file: "HakerrankSDE.pdf", issuer: "HackerRank", date: "May 25, 2024", id: "8ECD5314531F" }
             ],
             projects: [],
             experience: []
@@ -1007,17 +1085,29 @@ document.addEventListener('DOMContentLoaded', function () {
         },
         "OpenCV": {
             certificates: [
-                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online & DeepLearning.AI", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" }
             ],
             projects: [
                 {
                     name: "Real-Time Missing Person Detection",
-                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision"],
-                    desc: "Face-matching system that processes live IP camera feeds in real time using OpenCV frame reading and preprocessing pipelines.",
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "DeepFace"],
+                    desc: "Face-matching system that processes live IP camera feeds in real time using OpenCV frame reading and preprocessing pipelines, designed for law enforcement use-cases.",
                     github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                },
+                {
+                    name: "License Plate Detection",
+                    tech: ["Python", "OpenCV", "YOLO", "Deep Learning"],
+                    desc: "End-to-end computer vision pipeline using OpenCV to detect and extract vehicle license plates from images and video streams.",
+                    github: "https://github.com/laxmikhilnani20/Automatic-License-Plate-Detection"
                 }
             ],
-            experience: []
+            experience: [
+                {
+                    role: "Part-time AI Intern",
+                    company: "Baseraa",
+                    bullet: "Delivered an end-to-end Automated License Plate Recognition (ALPR) system using custom OCR pipelines built on OpenCV for the PARKQ application."
+                }
+            ]
         },
         "ServiceNow": {
             certificates: [
@@ -1101,13 +1191,13 @@ document.addEventListener('DOMContentLoaded', function () {
         },
         "Docker": {
             certificates: [
-                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+                { name: "Red Hat System Administration I (RH124)", file: "Redhat.pdf", issuer: "Red Hat", date: "March 6, 2024", id: "None" }
             ],
             projects: [
                 {
                     name: "Real-Time Missing Person Detection",
                     tech: ["Python", "OpenCV", "Multithreading", "Docker"],
-                    desc: "Containerized the detection app environment using Docker for cross-platform deployment.",
+                    desc: "Containerized the detection app environment using Docker for consistent cross-platform deployment.",
                     github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
                 }
             ],
@@ -1290,17 +1380,30 @@ document.addEventListener('DOMContentLoaded', function () {
         },
         "Computer Vision": {
             certificates: [
-                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online & DeepLearning.AI", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" },
+                { name: "Advanced Learning Algorithms", file: "Coursera N2VOOAM1L7BA.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "N2VOOAM1L7BA", verifyUrl: "https://coursera.org/verify/N2VOOAM1L7BA" }
             ],
             projects: [
                 {
                     name: "Real-Time Missing Person Detection",
-                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision"],
-                    desc: "Designed sub-second face matching pipelines extracting facial keypoints and comparing against a verification database.",
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "DeepFace"],
+                    desc: "Designed sub-second face matching pipelines extracting facial keypoints and comparing against a verification database. Built for law enforcement with multi-threaded IP camera processing.",
                     github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
+                },
+                {
+                    name: "License Plate Detection",
+                    tech: ["Python", "OpenCV", "YOLO", "Deep Learning"],
+                    desc: "End-to-end object detection pipeline using YOLO and OpenCV to detect and extract vehicle license plates from images and video.",
+                    github: "https://github.com/laxmikhilnani20/Automatic-License-Plate-Detection"
                 }
             ],
-            experience: []
+            experience: [
+                {
+                    role: "Part-time AI Intern",
+                    company: "Baseraa",
+                    bullet: "Delivered an end-to-end Automated License Plate Recognition (ALPR) system — a live computer vision pipeline for the PARKQ application, enhancing parking workflow automation through custom OCR pipelines."
+                }
+            ]
         },
         "Blockchain": {
             certificates: [
@@ -1324,16 +1427,9 @@ document.addEventListener('DOMContentLoaded', function () {
         },
         "IoT": {
             certificates: [
-                { name: "Best Student Academic Excellence Award", file: "BestStudent.pdf", issuer: "Symbiosis International University", date: "2023", id: "None" }
+                { name: "IEEE Research: Advanced Technology in Energy-Efficient Dew Computing", file: "proofs/AI and Blockchain.pdf", issuer: "IEEE ICSD 2024 — Uttaranchal University", date: "May 2–3, 2024", id: "None" }
             ],
-            projects: [
-                {
-                    name: "Real-Time Missing Person Detection",
-                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision"],
-                    desc: "Configured local server streaming inputs integration to process physical IP security cameras feeds.",
-                    github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
-                }
-            ],
+            projects: [],
             experience: []
         }
     };
