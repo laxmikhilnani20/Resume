@@ -1,3 +1,13 @@
+// Run a callback once the section partials are in the DOM (works even when the
+// loader has already finished, e.g. the synchronous file:// path).
+window.onSectionsLoaded = function (fn) {
+    if (document.documentElement.dataset.sectionsLoaded === 'true') {
+        fn();
+    } else {
+        document.addEventListener('sectionsLoaded', fn, { once: true });
+    }
+};
+
 // ── Section Loader: fetch all section HTML files and inject into #mainContent ──
 (function loadSections() {
     const sectionFiles = [
@@ -28,6 +38,7 @@
             }
         });
         // Fire a custom event so the rest of the JS initialises after sections exist in the DOM
+        document.documentElement.dataset.sectionsLoaded = 'true';
         document.dispatchEvent(new Event('sectionsLoaded'));
     }
 
@@ -66,7 +77,7 @@
 })();
 
 // Dynamic year update
-document.addEventListener('sectionsLoaded', function () {
+window.onSectionsLoaded(function () {
     // ── Theme Logic: System preference → localStorage → toggle ──────────────
     const themeToggleBtn = document.getElementById('themeToggle');
     const savedTheme     = localStorage.getItem('theme');                          // explicit user choice
@@ -478,13 +489,6 @@ document.addEventListener('sectionsLoaded', function () {
     // Add loading animation
     window.addEventListener('load', function () {
         document.body.classList.add('loaded');
-    });
-
-    // Prevent form submission on enter key for better UX
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
-            e.preventDefault();
-        }
     });
 
     // Add ripple effect to buttons
