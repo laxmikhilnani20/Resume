@@ -168,6 +168,12 @@
     </div>
   </dialog>
   <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <div id="tourBar" class="tour-bar" role="region" aria-label="Guided tour" hidden>
+    <span id="tourLabel" class="tour-label">Tour 1 of 9</span>
+    <button type="button" id="tourPrev" class="tour-btn">← Prev</button>
+    <button type="button" id="tourNext" class="tour-btn tour-btn--primary">Next →</button>
+    <button type="button" id="tourExit" class="tour-btn">Exit</button>
+  </div>
   <script src="data/case-studies.js"></script>
   <script src="data/diagrams.js"></script>
   <script src="script.js"></script>
@@ -175,5 +181,6 @@
   <script src="case-studies.js"></script>
   <script src="labs.js"></script>
   <script src="palette.js"></script>
+  <script src="tour.js"></script>
 </body>
 </html>
