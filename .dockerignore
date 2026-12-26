@@ -19,6 +19,9 @@ nginx.conf
 README.md
 _config.yml
 CNAME
+docs/
+tests/
+.superpowers/
 
 # Proof Submission folder (large, not needed for web serving)
 Proof Submission - Laxmi/

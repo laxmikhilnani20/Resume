@@ -211,11 +211,14 @@
     var focusWasInside = !!(panel.contains && document.activeElement &&
       panel.contains(document.activeElement));
 
+    // Reveal the toggle, then move focus out before hiding the panel so focus
+    // never sits in an aria-hidden subtree.
+    if (toggle) toggle.setAttribute('aria-expanded', 'false');
+    if (wasOpen && focusWasInside && toggle && typeof toggle.focus === 'function') toggle.focus();
+
     panel.classList.remove('open');
     panel.setAttribute('aria-hidden', 'true');
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
 
-    if (wasOpen && focusWasInside && toggle && typeof toggle.focus === 'function') toggle.focus();
     return wasOpen;
   }
 
@@ -234,7 +237,6 @@
 
     ensureWelcome();
     appendMessage('user', value);
-    if (input) input.value = '';
     var typing = appendTyping();
 
     var entry = match(value, root.ASSISTANT_KB || []);
@@ -266,6 +268,7 @@
     if (!isOpen()) return;
     // A modal dialog on top owns Escape.
     if (typeof document.querySelector === 'function' && document.querySelector('dialog[open]')) return;
+    if (typeof document.querySelector === 'function' && document.querySelector('.modal.show')) return;
     // Do not steal Escape from inputs inside another layer.
     var target = event.target;
     var input = document.getElementById('assistantInput');
@@ -293,6 +296,7 @@
       form.addEventListener('submit', function (event) {
         if (event && typeof event.preventDefault === 'function') event.preventDefault();
         ask(input.value);
+        input.value = '';
       });
     }
 

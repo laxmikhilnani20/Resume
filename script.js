@@ -248,8 +248,15 @@ window.onSectionsLoaded(function () {
                 return;
             }
 
-            // Simulate form submission (replace with actual form handling)
-            showNotification('Thank you for your message! I\'ll get back to you soon.', 'success');
+            // Static site, no backend: hand the message to the visitor's email app.
+            const subjectLine = String(subject);
+            const bodyText = 'Name: ' + String(name) + '\nEmail: ' + String(email) + '\n\n' + String(message);
+            const mailtoHref = 'mailto:laxmikhilnani04@gmail.com' +
+                '?subject=' + encodeURIComponent(subjectLine) +
+                '&body=' + encodeURIComponent(bodyText);
+            window.location.href = mailtoHref;
+
+            showNotification('Opening your email app to send the message…', 'success');
 
             // Reset form
             this.reset();

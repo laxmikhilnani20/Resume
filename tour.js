@@ -116,6 +116,7 @@
   }
 
   function next() {
+    if (!active) return false;
     if (typeof document === 'undefined') return false;
     if (index >= STEPS.length - 1) {
       document.dispatchEvent(new root.CustomEvent('portfolio:tour-complete'));
@@ -128,6 +129,7 @@
   }
 
   function prev() {
+    if (!active) return false;
     if (typeof document === 'undefined') return false;
     showStep(prevIndex(index));
     return true;
@@ -143,8 +145,17 @@
     return false;
   }
 
+  function hasLayerAbove() {
+    if (typeof document === 'undefined') return false;
+    if (document.querySelector('.modal.show')) return true;
+    var palette = document.getElementById('paletteDialog');
+    if (palette && palette.open) return true;
+    return false;
+  }
+
   function onKeydown(event) {
     if (!active || !event || !event.key) return;
+    if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
     if (isEditableTarget(event.target)) return;
     var key = String(event.key);
     if (key === 'ArrowRight') {
@@ -154,6 +165,7 @@
       event.preventDefault();
       prev();
     } else if (key === 'Escape') {
+      if (hasLayerAbove()) return;
       event.preventDefault();
       stop();
     }

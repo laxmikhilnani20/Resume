@@ -67,7 +67,7 @@
       anchor.rel = 'noopener noreferrer';
     } else if (/^proofs\/.*\.pdf$/i.test(href)) {
       anchor.target = '_blank';
-      anchor.rel = 'noopener';
+      anchor.rel = 'noopener noreferrer';
     }
   }
 
@@ -274,6 +274,7 @@
     }
 
     currentId = id;
+    dialog.dataset.caseId = id;
     renderCase(CASES[id]);
 
     if (!dialog.open) {

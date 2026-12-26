@@ -151,13 +151,13 @@
     </div>
   </div>
 
-  <div id="progressPopover" class="progress-popover" role="region" aria-label="Exploration progress" hidden>
+  <div id="progressPopover" class="progress-popover" role="region" aria-label="Exploration progress" tabindex="-1" hidden>
     <div class="progress-popover-head"><strong>Your exploration</strong><button type="button" id="progressReset" class="text-link">Reset</button></div>
     <div id="progressBody"></div>
   </div>
 
   <dialog id="paletteDialog" class="palette-dialog" aria-label="Command palette">
-    <input id="paletteInput" type="text" placeholder="Jump to a section, case study or action…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+    <input id="paletteInput" type="text" placeholder="Jump to a section, case study or action…" autocomplete="off" role="combobox" aria-label="Search commands" aria-expanded="false" aria-controls="paletteList" aria-autocomplete="list">
     <ul id="paletteList" role="listbox" aria-label="Commands"></ul>
   </dialog>
   <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">

@@ -104,7 +104,7 @@
           heading: 'At a glance',
           items: [
             { value: '35+ ensemble models', label: 'trained and benchmarked' },
-            { value: '15+ visualizations', label: 'across 15+ visualization types' },
+            { value: '15+', label: 'visualization types' },
             { value: 'African countries', label: 'import analytics focus' },
             { value: 'Scenario simulation', label: 'interactive what-if exploration' }
           ]
@@ -500,7 +500,6 @@
         { label: 'Status', value: 'Published' }
       ],
       links: [
-        { label: 'Google Scholar', href: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=XkvpwXAAAAAJ&citation_for_view=XkvpwXAAAAAJ:u5HHmVD_uO8C' },
         { label: 'PDF proof', href: 'proofs/AI and Blockchain.pdf' }
       ],
       stack: ['Blockchain'],
@@ -508,7 +507,7 @@
         {
           type: 'prose',
           heading: 'Overview',
-          text: 'Electronic voting has to satisfy two hard requirements at once: a vote must stay private, and the count must be impossible to alter. This paper presents a design for tamper-proof voting combining distributed ledger + cryptographic verification, alongside AI and blockchain concepts, so each vote is recorded on a ledger and the final tally can be independently verified. It was presented at IEEE ICECCT 2024 at CSVTU Bhilai on June 26–28, 2024.'
+          text: 'Electronic voting has to satisfy two hard requirements at once: a vote must stay private, and the count must be impossible to alter. This paper presents a design for tamper-proof voting combining distributed ledger technology with cryptographic verification, so each vote is recorded on a ledger and the final tally can be independently verified. It was presented at IEEE ICECCT 2024 at CSVTU Bhilai on June 26–28, 2024.'
         },
         {
           type: 'diagram',
@@ -540,7 +539,6 @@
           type: 'links',
           heading: 'Paper links',
           items: [
-            { label: 'Google Scholar', href: 'https://scholar.google.com/citations?view_op=view_citation&hl=en&user=XkvpwXAAAAAJ&citation_for_view=XkvpwXAAAAAJ:u5HHmVD_uO8C' },
             { label: 'PDF proof', href: 'proofs/AI and Blockchain.pdf' }
           ]
         }
@@ -579,7 +577,7 @@
             'Automated detection of website security vulnerabilities.',
             'Artificial intelligence based classification of detected threats.',
             'Automated threat mitigation once a vulnerability is identified.',
-            'Status: Published, with Symbiosis Institute of Technology, Nagpur.'
+            'AI-based threat mitigation from detection through classification to mitigation.'
           ]
         },
         {

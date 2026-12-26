@@ -167,6 +167,10 @@
     var label = document.createElement('span');
     label.className = 'progress-label';
     label.textContent = labelText;
+    var status = document.createElement('span');
+    status.className = 'sr-only';
+    status.textContent = done ? ' — explored' : ' — not explored';
+    label.appendChild(status);
     item.appendChild(mark);
     item.appendChild(label);
     return item;
@@ -343,6 +347,14 @@
     if (!popover) return;
     popover.hidden = !open;
     if (chip) chip.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      if (typeof popover.focus === 'function') popover.focus();
+    } else {
+      var active = document.activeElement;
+      var focusInside = !active || active === document.body || active === popover ||
+        (popover.contains && popover.contains(active));
+      if (chip && focusInside && typeof chip.focus === 'function') chip.focus();
+    }
   }
 
   function togglePopover() {
@@ -360,7 +372,11 @@
     if (!popover || popover.hidden) return;
     var chip = document.getElementById('progressChip');
     var target = event && event.target;
-    if (target && popover.contains && popover.contains(target)) return;
+    if (target && popover.contains && popover.contains(target)) {
+      var link = typeof target.closest === 'function' ? target.closest('a[href]') : null;
+      if (link) setPopoverOpen(false);
+      return;
+    }
     if (target && chip && chip.contains && chip.contains(target)) return;
     setPopoverOpen(false);
   }
@@ -410,20 +426,34 @@
     document.addEventListener('click', onDocumentClick);
     document.addEventListener('keydown', onDocumentKeydown);
 
+    // A deep link can open a case before progress initialises; count it.
+    if (location.hash && location.hash.indexOf('#case/') === 0 &&
+        root.PortfolioUI && typeof root.PortfolioUI.parseCaseHash === 'function') {
+      var deepLinkedCase = root.PortfolioUI.parseCaseHash(location.hash);
+      if (deepLinkedCase) markCase(deepLinkedCase);
+    }
+
     observeSections();
     render();
+    maybeComplete();
+  }
+
+  function apiIsComplete(candidate) {
+    if (candidate === undefined) return isComplete(state);
+    return isComplete(candidate);
   }
 
   var API = {
-    state: getState,
     reset: reset,
     markSection: markSection,
     markCase: markCase,
     markLab: markLab,
-    isComplete: isComplete,
+    isComplete: apiIsComplete,
     SECTIONS: SECTIONS,
     LABS: LABS
   };
+
+  Object.defineProperty(API, 'state', { get: getState, enumerable: true });
 
   root.PORTFOLIO_PROGRESS = API;
 

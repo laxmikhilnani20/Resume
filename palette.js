@@ -125,19 +125,53 @@
     if (anchor.parentNode) anchor.parentNode.removeChild(anchor);
   }
 
+  function copyEmailFallback() {
+    if (typeof document === 'undefined') return false;
+    var area = null;
+    try {
+      area = document.createElement('textarea');
+      area.value = EMAIL;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      area.style.left = '-1000px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      if (typeof area.setSelectionRange === 'function') area.setSelectionRange(0, EMAIL.length);
+      var copied = false;
+      try {
+        copied = !!document.execCommand('copy');
+      } catch (err) {
+        copied = false;
+      }
+      if (area.parentNode) area.parentNode.removeChild(area);
+      toast(copied ? 'Email copied' : 'Copy failed — email: ' + EMAIL);
+      return copied;
+    } catch (err) {
+      if (area && area.parentNode) area.parentNode.removeChild(area);
+      toast('Copy failed — email: ' + EMAIL);
+      return false;
+    }
+  }
+
   function copyEmail() {
     try {
       var clipboard = root.navigator && root.navigator.clipboard;
-      if (!clipboard || typeof clipboard.writeText !== 'function') return;
-      var result = clipboard.writeText(EMAIL);
-      if (result && typeof result.then === 'function') {
-        result.then(function () { toast('Email copied'); }, function () { /* ignore */ });
-      } else {
-        toast('Email copied');
+      if (clipboard && typeof clipboard.writeText === 'function') {
+        var result = clipboard.writeText(EMAIL);
+        if (result && typeof result.then === 'function') {
+          result.then(function () { toast('Email copied'); }, function () { copyEmailFallback(); });
+        } else {
+          toast('Email copied');
+        }
+        return;
       }
     } catch (err) {
       /* clipboard unavailable */
     }
+    copyEmailFallback();
   }
 
   function buildCommands() {
@@ -290,6 +324,7 @@
     if (!list || !input) return;
 
     visible = filterCommands(query, items);
+    input.setAttribute('aria-expanded', visible.length ? 'true' : 'false');
     list.replaceChildren();
     list.scrollTop = 0;
 
@@ -304,15 +339,16 @@
       return;
     }
 
-    var lastGroup = null;
+    var shownGroups = {};
     visible.forEach(function (item, index) {
-      if (item.group !== lastGroup) {
+      var groupName = item.group == null ? '' : String(item.group);
+      if (!shownGroups[groupName]) {
+        shownGroups[groupName] = true;
         var group = document.createElement('li');
         group.className = 'palette-group';
         group.setAttribute('role', 'presentation');
         group.textContent = item.group;
         list.appendChild(group);
-        lastGroup = item.group;
       }
 
       var option = document.createElement('li');
@@ -399,7 +435,8 @@
       try {
         item.action();
       } catch (err) {
-        /* keep the palette usable if an action fails */
+        // Keep the palette usable if an action fails, but surface the error.
+        console.error(err);
       }
     }
   }
@@ -419,6 +456,7 @@
     var dialog = document.getElementById('paletteDialog');
     if (dialog && dialog.open) return true;
     if (document.querySelector('dialog[open]')) return true;
+    if (document.querySelector('.modal.show')) return true;
     var panel = document.getElementById('assistantPanel');
     if (panel && (panel.classList.contains('open') ||
         panel.getAttribute('aria-hidden') === 'false')) return true;
@@ -476,6 +514,7 @@
         runActive();
       } else if (key === 'Escape') {
         event.preventDefault();
+        event.stopPropagation();
         close();
       }
     });
