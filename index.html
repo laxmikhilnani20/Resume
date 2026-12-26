@@ -182,8 +182,24 @@
     <button type="button" id="tourNext" class="tour-btn tour-btn--primary">Next →</button>
     <button type="button" id="tourExit" class="tour-btn">Exit</button>
   </div>
+  <button type="button" id="assistantToggle" class="assistant-toggle" aria-controls="assistantPanel" aria-expanded="false">Ask Laxmi</button>
+  <aside id="assistantPanel" class="assistant-panel" role="dialog" aria-labelledby="assistantTitle" aria-hidden="true">
+    <div class="assistant-head">
+      <h2 id="assistantTitle">Ask Laxmi</h2>
+      <button type="button" id="assistantClose" aria-label="Close assistant">×</button>
+    </div>
+    <div id="assistantMessages" class="assistant-messages" aria-live="polite"></div>
+    <div id="assistantSuggestions" class="assistant-suggestions"></div>
+    <form id="assistantForm" class="assistant-form">
+      <label class="sr-only" for="assistantInput">Ask a question about Laxmi</label>
+      <input id="assistantInput" type="text" placeholder="Ask about experience, projects, skills…" autocomplete="off">
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+    <p class="assistant-note">Local assistant · answers come from Laxmi's portfolio content</p>
+  </aside>
   <script src="data/case-studies.js"></script>
   <script src="data/diagrams.js"></script>
+  <script src="data/assistant-knowledge.js"></script>
   <script src="script.js"></script>
   <script src="motion.js"></script>
   <script src="case-studies.js"></script>
@@ -191,5 +207,6 @@
   <script src="palette.js"></script>
   <script src="tour.js"></script>
   <script src="progress.js"></script>
+  <script src="assistant.js"></script>
 </body>
 </html>
