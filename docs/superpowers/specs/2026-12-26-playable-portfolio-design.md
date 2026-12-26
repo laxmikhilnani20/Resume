@@ -198,6 +198,7 @@ Required names and node flows:
 15. `eVoting`: Voter → Encrypted vote → Distributed ledger → Consensus → Verified tally
 16. `patentSecurity`: Website traffic → AI vulnerability detection → Threat classification → Automated mitigation
 17. `educationPath`: 2022 B.Tech CSE → 2024 IEEE Vice Chair → 2025 CSI Lead → 2026 Graduate · CGPA 8.47
+18. `anpr`: Input frame → YOLOv5 ONNX plate detection → Crop plate → Preprocess → Tesseract OCR → Plate text
 
 ### 7.4 Skills & certificates
 

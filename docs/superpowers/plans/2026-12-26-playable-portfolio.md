@@ -696,7 +696,7 @@ git commit -m "feat: add resume skills and certificates, complete skill proofs"
 - Modify: `index.html` (add `<script src="data/diagrams.js"></script>` before `script.js`)
 
 **Interfaces:**
-- Produces: `window.PORTFOLIO_DIAGRAMS` (and `module.exports`) = map name → `() => svgString` for 17 names: `nhitRag`, `hclData`, `baseraaAlpr`, `humanizeiq`, `infosysRag`, `firstImpression`, `metaCraftlab`, `missingPerson`, `macroForecast`, `complianceRag`, `blockchainEvents`, `quizApp`, `aiFinance`, `dewComputing`, `eVoting`, `patentSecurity`, `educationPath`.
+- Produces: `window.PORTFOLIO_DIAGRAMS` (and `module.exports`) = map name → `() => svgString` for 18 names: `nhitRag`, `hclData`, `baseraaAlpr`, `humanizeiq`, `infosysRag`, `firstImpression`, `metaCraftlab`, `missingPerson`, `macroForecast`, `complianceRag`, `blockchainEvents`, `quizApp`, `aiFinance`, `dewComputing`, `eVoting`, `patentSecurity`, `educationPath`, `anpr`.
 - Each SVG: `viewBox`, `<title>`, unique ids prefixed per diagram (e.g. `dg-arrow-missingPerson`), colors via CSS variables.
 
 - [ ] **Step 1: Write the failing test `tests/diagrams.test.js`**
@@ -779,6 +779,7 @@ Nodes and flows per diagram (each node is a rounded rect with wrapped `<text>` l
 15. `eVoting`: Voter → Encrypted vote → Distributed ledger → Consensus → Verified tally
 16. `patentSecurity`: Website traffic → AI vulnerability detection → Threat classification → Automated mitigation
 17. `educationPath`: 2022 B.Tech CSE → 2024 IEEE Vice Chair → 2025 CSI Lead → 2026 Graduate · CGPA 8.47
+18. `anpr`: Input frame → YOLOv5 ONNX plate detection → Crop plate → Preprocess → Tesseract OCR → Plate text
 
 - [ ] **Step 4: Add the script tag to `index.html`** before `script.js`:
 
