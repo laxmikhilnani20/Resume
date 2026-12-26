@@ -593,6 +593,704 @@
           ]
         }
       ]
+    },
+
+    'experience:nhit': {
+      id: 'experience:nhit',
+      kind: 'experience',
+      title: 'Graduate Engineer Trainee — AI Engineering',
+      kicker: 'Experience · AI Engineering',
+      summary: 'Building domain-specific RAG pipelines for highway infrastructure documentation, regulatory compliances and contracts, plus Power Automate workflows with LLM orchestration to extract and validate operational metrics.',
+      meta: [
+        { label: 'Role', value: 'Graduate Engineer Trainee — AI Engineering' },
+        { label: 'Org', value: 'National Highways Infra Trust (NHIT), India' },
+        { label: 'Timeline', value: 'October 2026 – Present' }
+      ],
+      stack: ['Python', 'RAG', 'LLM Orchestration', 'Microsoft Power Automate', 'Prompt Engineering', 'Vector Search'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'What I do at NHIT',
+          text: 'At National Highways Infra Trust (NHIT) I work as a Graduate Engineer Trainee in AI Engineering. The domain is dense: highway infrastructure documentation, regulatory compliances and contracts all hold operational answers in long prose. I architect domain-specific RAG pipelines so those documents can be queried in plain language, and I engineer Microsoft Power Automate workflows that integrate LLM orchestration to extract and validate operational metrics.'
+        },
+        {
+          type: 'diagram',
+          heading: 'How the RAG pipeline works',
+          diagram: 'nhitRag',
+          caption: 'Highway docs, contracts and regulations are ingested, chunked and embedded into a vector index; retrieval and ranking feed LLM orchestration, which produces validated operational metrics for Power Automate workflows.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I build',
+          items: [
+            'Domain-specific RAG pipelines across highway infrastructure documentation, regulatory compliances and contracts, so queries match on meaning rather than exact keywords.',
+            'Document ingestion, chunking and embedding into a vector index, followed by retrieval and ranking that selects the passages most relevant to each question.',
+            'LLM orchestration over the retrieved context to produce answers and extract operational metrics grounded in the source documents.',
+            'Validation of the extracted operational metrics before they are used downstream.',
+            'Microsoft Power Automate workflows that integrate the LLM orchestration and carry the validated metrics into operational processes.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: 'Present', label: 'current role at NHIT' },
+            { value: 'RAG pipelines', label: 'domain-specific, across highway documentation, compliances and contracts' },
+            { value: 'Power Automate', label: 'automated workflows with LLM orchestration' },
+            { value: 'Validated metrics', label: 'operational metrics extracted from documents' }
+          ]
+        }
+      ]
+    },
+
+    'experience:hcl': {
+      id: 'experience:hcl',
+      kind: 'experience',
+      title: 'Academic Trainee — Data Engineering',
+      kicker: 'Experience · Data Engineering',
+      summary: 'Data engineering at HCL Technologies: Snowflake schema design, virtual warehouses and query optimisation, PL/SQL procedures, functions and triggers, and Python extraction, transformation and validation scripts.',
+      meta: [
+        { label: 'Role', value: 'Academic Trainee — Data Engineering' },
+        { label: 'Org', value: 'HCL Technologies · Nagpur, India' },
+        { label: 'Timeline', value: 'March 2026 – October 2026' }
+      ],
+      stack: ['Snowflake', 'PL/SQL', 'SQL', 'Python', 'Data Modelling', 'ETL'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'What I did at HCL Technologies',
+          text: 'At HCL Technologies I worked as an Academic Trainee in Data Engineering on large structured datasets in a production environment. I designed Snowflake schemas, configured virtual warehouses and optimised queries, wrote PL/SQL stored procedures, functions and triggers to support database workflows, and built Python scripts that automate data extraction, transformation and validation across internal data systems.'
+        },
+        {
+          type: 'diagram',
+          heading: 'How the data flows',
+          diagram: 'hclData',
+          caption: 'Source systems land in Snowflake staging, are shaped into schemas and served by virtual warehouses, with PL/SQL procedures and triggers plus Python validation producing production datasets.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I built',
+          items: [
+            'Snowflake schema design for large structured datasets, with a clear path from staging to production datasets.',
+            'Virtual warehouse configuration and query optimisation so warehouse compute matched the workload.',
+            'PL/SQL stored procedures, functions and triggers to support database workflows.',
+            'Python scripts to automate data extraction, transformation and validation across internal data systems.',
+            'Validation checks that caught bad rows before data reached production datasets.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: 'Snowflake', label: 'schema design, virtual warehouses and query optimisation' },
+            { value: 'PL/SQL', label: 'stored procedures, functions and triggers' },
+            { value: 'Python', label: 'extraction, transformation and validation scripts' },
+            { value: 'Production datasets', label: 'validated data for downstream use' }
+          ]
+        }
+      ]
+    },
+
+    'experience:baseraa': {
+      id: 'experience:baseraa',
+      kind: 'experience',
+      title: 'Part-time AI Intern',
+      kicker: 'Experience · Computer Vision & Generative AI',
+      summary: 'Delivered an end-to-end Automatic License Plate Recognition system for PARKQ with custom OCR pipelines, and researched generative models for ad creative generation.',
+      meta: [
+        { label: 'Role', value: 'Part-time AI Intern' },
+        { label: 'Org', value: 'Baseraa · Bengaluru, India (Remote)' },
+        { label: 'Timeline', value: 'December 2025 – March 2026' }
+      ],
+      stack: ['Python', 'OpenCV', 'YOLO', 'Tesseract OCR', 'Computer Vision', 'Generative AI'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'What I did at Baseraa',
+          text: 'At Baseraa I delivered an end-to-end Automated License Plate Recognition (ALPR) system for the PARKQ application, improving parking workflow automation through custom OCR pipelines. Alongside that I researched and prototyped generative models for ad creative generation, contributing to the product\'s AI-driven content features.'
+        },
+        {
+          type: 'diagram',
+          heading: 'How the ALPR pipeline works',
+          diagram: 'baseraaAlpr',
+          caption: 'Camera or video frames go through plate detection, cropping and preprocessing, then custom OCR returns the plate text for the PARKQ parking flow; a parallel branch turns product briefs into generative ad creatives.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I built',
+          items: [
+            'End-to-end ALPR for PARKQ: plate detection on camera or video frames, crop and preprocessing, and OCR to extract the plate text.',
+            'Custom OCR pipelines tuned for the parking workflow so recognised plates feed directly into PARKQ.',
+            'Research and prototyping of generative models for ad creative generation from a product brief.',
+            'A delivery that combined a production-facing vision pipeline with exploratory generative AI research.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: 'PARKQ', label: 'parking application served' },
+            { value: 'End-to-end', label: 'ALPR delivery' },
+            { value: 'Custom OCR pipelines', label: 'plate text extraction' },
+            { value: 'Generative models', label: 'research for ad creative generation' }
+          ]
+        }
+      ]
+    },
+
+    'experience:humanizeiq': {
+      id: 'experience:humanizeiq',
+      kind: 'experience',
+      title: 'AI Engineer Intern',
+      kicker: 'Experience · Applied AI',
+      summary: 'Built Project Aura, a 3D AI tutor on Google GenAI Studio and Hugging Face Transformers, plus a chained LLM sales outreach tool sent via Dify and n8n, sequential LLM pipelines and an ATS resume parser.',
+      meta: [
+        { label: 'Role', value: 'AI Engineer Intern' },
+        { label: 'Org', value: 'HumanizeIQ · New Jersey, USA (Remote)' },
+        { label: 'Timeline', value: 'July 2025 – October 2025' }
+      ],
+      links: [
+        { label: 'PDF proof', href: 'proofs/HumanizeIQ Completion.pdf' }
+      ],
+      stack: ['Python', 'Google GenAI Studio', 'Hugging Face Transformers', 'Dify', 'n8n', 'NLP', 'LLM Chaining'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'What I did at HumanizeIQ',
+          text: 'At HumanizeIQ I worked across applied AI products. I built Project Aura, an interactive 3D AI tutoring platform for real-time, personalised student interaction using Google GenAI Studio and Hugging Face Transformers. I also developed a sales outreach tool built on a chained LLM pipeline: it takes a product and a LinkedIn profile, generates a tailored message, and sends it automatically through Dify and n8n.'
+        },
+        {
+          type: 'diagram',
+          heading: 'How the systems work',
+          diagram: 'humanizeiq',
+          caption: 'Top row: a student interacts with the 3D AI tutor Aura, powered by Google GenAI Studio and Hugging Face Transformers. Bottom row: a product and LinkedIn profile pass through a chained LLM pipeline to produce a tailored message, sent via Dify and n8n.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I built',
+          items: [
+            'Project Aura: an interactive 3D AI tutoring platform built with Google GenAI Studio and Hugging Face Transformers for real-time, personalised student interaction.',
+            'A sales outreach tool with a chained LLM pipeline that takes a product and a LinkedIn profile, generates a tailored message, and sends it automatically via Dify and n8n.',
+            'Sequential LLM pipelines in Python for multi-step reasoning tasks across internal projects.',
+            'An ATS resume parser in Python and NLP that reformats profiles to match company-specific requirements.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: 'Project Aura', label: 'interactive 3D AI tutor' },
+            { value: 'Chained LLM pipeline', label: 'sales outreach from product + LinkedIn profile' },
+            { value: 'Dify + n8n', label: 'automated outreach delivery' },
+            { value: 'ATS resume parser', label: 'company-specific profile formatting' }
+          ]
+        },
+        {
+          type: 'links',
+          heading: 'Proof',
+          items: [
+            { label: 'Completion proof (PDF)', href: 'proofs/HumanizeIQ Completion.pdf' }
+          ]
+        }
+      ]
+    },
+
+    'experience:infosys': {
+      id: 'experience:infosys',
+      kind: 'experience',
+      title: 'Springboard Intern',
+      kicker: 'Experience · RAG & NLP',
+      summary: 'Built an end-to-end RAG legal compliance checker at Infosys Springboard: vector knowledge base, retrieval and generation prompts, and a full-stack interface for end users.',
+      meta: [
+        { label: 'Role', value: 'Springboard Intern' },
+        { label: 'Org', value: 'Infosys · Remote' },
+        { label: 'Timeline', value: 'December 2024 – February 2025' }
+      ],
+      links: [
+        { label: 'PDF proof', href: 'proofs/infosys.pdf' }
+      ],
+      stack: ['Python', 'RAG', 'NLP', 'GenAI', 'Streamlit'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'What I did at Infosys',
+          text: 'During my Infosys Springboard internship I built a legal compliance checker using Retrieval-Augmented Generation. Legal documents are indexed into a vector knowledge base, a retriever selects the relevant passages for each question, and retrieval and generation prompts turn those passages into a grounded compliance answer. I also built the full-stack interface that end users interact with.'
+        },
+        {
+          type: 'diagram',
+          heading: 'How the pipeline works',
+          diagram: 'infosysRag',
+          caption: 'Legal documents are chunked and embedded into a vector knowledge base, the retriever selects context, a prompt plus LLM produces a compliance check, and the answer is shown in the Streamlit UI.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I built',
+          items: [
+            'A vector knowledge base built from legal and compliance documents for semantic retrieval.',
+            'Retrieval and generation prompts that keep the answer tied to the retrieved source passages.',
+            'An end-to-end compliance check flow from a legal question to a grounded answer.',
+            'A full-stack Streamlit interface where end users ask compliance questions and read the generated answers.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: 'RAG', label: 'retrieval-augmented generation' },
+            { value: 'Vector knowledge base', label: 'semantic document retrieval' },
+            { value: 'Retrieval + generation prompts', label: 'grounded compliance answers' },
+            { value: 'Full-stack interface', label: 'end-user experience' }
+          ]
+        },
+        {
+          type: 'links',
+          heading: 'Proof',
+          items: [
+            { label: 'Certificate proof (PDF)', href: 'proofs/infosys.pdf' }
+          ]
+        }
+      ]
+    },
+
+    'experience:first-impression': {
+      id: 'experience:first-impression',
+      kind: 'experience',
+      title: 'Data Science Intern',
+      kicker: 'Experience · Data Science & Analytics',
+      summary: 'Handled large datasets in Snowflake and Python and built interactive Snowflake dashboards that made business trends easier to spot.',
+      meta: [
+        { label: 'Role', value: 'Data Science Intern' },
+        { label: 'Org', value: 'First Impression Technologies · Nagpur, India' },
+        { label: 'Timeline', value: 'July 2024 – August 2024' }
+      ],
+      links: [
+        { label: 'PDF proof', href: 'proofs/First Impression.pdf' }
+      ],
+      stack: ['Python', 'Snowflake', 'SQL', 'Data Visualisation', 'Dashboards'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'What I did at First Impression Technologies',
+          text: 'At First Impression Technologies I worked as a Data Science Intern on large datasets held in Snowflake and processed in Python. I cleaned and prepared the data, then built interactive Snowflake dashboards so the team could identify business trends and make decisions from the numbers instead of raw tables.'
+        },
+        {
+          type: 'diagram',
+          heading: 'How the data flows',
+          diagram: 'firstImpression',
+          caption: 'Raw business data is cleaned in Python, loaded into Snowflake, surfaced through interactive dashboards, and used by business units to spot trends.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I built',
+          items: [
+            'Cleaned and prepared large datasets using Python before analysis in Snowflake.',
+            'Worked with large datasets in Snowflake to explore and query business data.',
+            'Built interactive Snowflake dashboards that made business trends easier to identify.',
+            'Turned dashboard views into decision-ready insight for business units.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: 'Snowflake + Python', label: 'large dataset handling' },
+            { value: 'Interactive dashboards', label: 'business trend identification' },
+            { value: 'Business units', label: 'decision support through analytics' }
+          ]
+        },
+        {
+          type: 'links',
+          heading: 'Proof',
+          items: [
+            { label: 'Certificate proof (PDF)', href: 'proofs/First Impression.pdf' }
+          ]
+        }
+      ]
+    },
+
+    'experience:meta-craftlab': {
+      id: 'experience:meta-craftlab',
+      kind: 'experience',
+      title: 'Front-End Engineer Intern',
+      kicker: 'Experience · Front-End Engineering',
+      summary: 'Built SvelteKit components in an Agile team, connected frontend work to backend APIs, and worked through Git-managed workflows.',
+      meta: [
+        { label: 'Role', value: 'Front-End Engineer Intern' },
+        { label: 'Org', value: 'Meta Craftlab · Remote' },
+        { label: 'Timeline', value: 'June 2024 – July 2024' }
+      ],
+      links: [
+        { label: 'PDF proof', href: 'proofs/metacraftlab.pdf' }
+      ],
+      stack: ['SvelteKit', 'JavaScript', 'TypeScript', 'REST APIs', 'Git', 'Agile'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'What I did at Meta Craftlab',
+          text: 'At Meta Craftlab I worked as a Front-End Engineer Intern in an Agile team. I built SvelteKit components, connected the frontend to backend APIs, and kept changes moving through Git-managed workflows with the rest of the team.'
+        },
+        {
+          type: 'diagram',
+          heading: 'How the frontend fits together',
+          diagram: 'metaCraftlab',
+          caption: 'SvelteKit components call REST APIs that are handled by backend services, with the team working through Git-managed Agile workflows.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I built',
+          items: [
+            'Built reusable SvelteKit components as part of an Agile team.',
+            'Connected frontend components to backend APIs so the UI reflected real data.',
+            'Followed Git-managed workflows for branches, reviews and integration with teammates.',
+            'Contributed to an iterative Agile delivery cycle with regular check-ins and changes in scope.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: 'SvelteKit', label: 'component development' },
+            { value: 'Frontend ↔ backend APIs', label: 'data integration' },
+            { value: 'Git-managed workflows', label: 'collaboration and delivery' },
+            { value: 'Agile team', label: 'iterative development' }
+          ]
+        },
+        {
+          type: 'links',
+          heading: 'Proof',
+          items: [
+            { label: 'Certificate proof (PDF)', href: 'proofs/metacraftlab.pdf' }
+          ]
+        }
+      ]
+    },
+
+    'education:sit': {
+      id: 'education:sit',
+      kind: 'education',
+      title: 'Symbiosis International University, Nagpur',
+      kicker: 'Education · Computer Science & Engineering',
+      summary: 'B.Tech in Computer Science & Engineering at Symbiosis International University, Nagpur (2022–2026), graduated with a CGPA of 8.47 / 10.0 and the Best Student Award for AY 2025–26.',
+      meta: [
+        { label: 'Degree', value: 'B.Tech Computer Science & Engineering' },
+        { label: 'Institution', value: 'Symbiosis International University, Nagpur' },
+        { label: 'Timeline', value: '2022 – 2026 · Graduated' },
+        { label: 'CGPA', value: '8.47 / 10.0' }
+      ],
+      stack: ['Artificial Intelligence', 'Machine Learning', 'Data Science', 'Data Structures & Algorithms', 'Database Management Systems', 'Web Technologies'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'My degree',
+          text: 'I completed my B.Tech in Computer Science & Engineering at Symbiosis International University, Nagpur, from 2022 to 2026 and graduated with a CGPA of 8.47 / 10.0. The programme gave me the foundations I use daily as an AI Engineer and Data Analyst: algorithms, systems, databases, machine learning and software engineering. I was also recognised with the Best Student Award for Academic Year 2025–26.'
+        },
+        {
+          type: 'diagram',
+          heading: 'The journey at a glance',
+          diagram: 'educationPath',
+          caption: '2022 start of B.Tech CSE, 2024 IEEE Vice Chair, 2025 CSI Lead, and 2026 graduation with a CGPA of 8.47.'
+        },
+        {
+          type: 'bullets',
+          heading: 'Relevant coursework',
+          items: [
+            'Data Structures & Algorithms',
+            'Operating Systems',
+            'Computer Networks',
+            'Database Management Systems',
+            'Machine Learning',
+            'Web Technologies',
+            'Software Engineering',
+            'Artificial Intelligence',
+            'Data Science'
+          ]
+        },
+        {
+          type: 'bullets',
+          heading: 'Languages & recognition',
+          items: [
+            'Hindi — Native',
+            'English — Professional',
+            'Best Student Award, SIT Nagpur — Academic Year 2025–26'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: '8.47 / 10.0', label: 'CGPA' },
+            { value: '2022 – 2026', label: 'B.Tech Computer Science & Engineering' },
+            { value: 'Graduated', label: 'degree completed' },
+            { value: 'Best Student Award', label: 'Academic Year 2025–26' }
+          ]
+        }
+      ]
+    },
+
+    'leadership:csi': {
+      id: 'leadership:csi',
+      kind: 'leadership',
+      title: 'CSI Lead',
+      kicker: 'Leadership · Computer Society of India',
+      summary: 'Led the CSI chapter at SIT Nagpur, organising technical events, workshops and hackathons and training 200+ students.',
+      meta: [
+        { label: 'Role', value: 'CSI Lead' },
+        { label: 'Org', value: 'Computer Society of India, SIT Nagpur' },
+        { label: 'Timeline', value: '2024 – 2025' }
+      ],
+      stack: ['Event Organization', 'Technical Workshops', 'Hackathons', 'Chapter Leadership', 'Mentoring'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'Leading the CSI chapter',
+          text: 'As CSI Lead at the Computer Society of India chapter of Symbiosis Institute of Technology, Nagpur, I led the chapter across 2024–2025. The work was technical and organisational at the same time: running technical events, workshops and hackathons, and coordinating the student community\'s technical initiatives. Across the chapter\'s programmes we trained 200+ students.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I did',
+          items: [
+            'Led the CSI chapter at SIT Nagpur and coordinated the student community\'s technical initiatives.',
+            'Organised technical events that gave students a venue to learn and compete.',
+            'Ran workshops and hackathons, training 200+ students.',
+            'Worked with teams of students and faculty to plan and deliver activities end to end.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: '200+', label: 'students trained' },
+            { value: 'Technical events', label: 'organised as chapter lead' },
+            { value: 'Workshops', label: 'hands-on technical sessions' },
+            { value: 'Hackathons', label: 'organised for students' }
+          ]
+        }
+      ]
+    },
+
+    'leadership:ieee': {
+      id: 'leadership:ieee',
+      kind: 'leadership',
+      title: 'IEEE Vice Chair',
+      kicker: 'Leadership · IEEE Student Chapter',
+      summary: 'Served as IEEE Student Chapter Vice Chair at SIT Nagpur, acting as technical member across university clubs, heading competitions and facilitating industry–academia connections, boosting student participation by 40% across regional events.',
+      meta: [
+        { label: 'Role', value: 'IEEE Vice Chair' },
+        { label: 'Org', value: 'IEEE Student Chapter, SIT Nagpur' },
+        { label: 'Timeline', value: '2023 – 2024' }
+      ],
+      stack: ['Competition Management', 'Club Coordination', 'Industry–Academia Relations', 'Technical Leadership'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'Leading the IEEE Student Chapter',
+          text: 'As Vice Chair of the IEEE Student Chapter at SIT Nagpur in 2023–2024, I acted as a technical member in various university clubs, headed competitions, and facilitated industry–academia connections for students. The chapter\'s work boosted student participation by 40% across regional events.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I did',
+          items: [
+            'Served as Vice Chair of the IEEE Student Chapter, SIT Nagpur.',
+            'Acted as a technical member across various university clubs.',
+            'Headed competitions and coordinated their planning and delivery.',
+            'Facilitated industry–academia connections so students could meet practitioners and researchers.',
+            'Helped boost student participation by 40% across regional events.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: '40%', label: 'increase in student participation across regional events' },
+            { value: 'Vice Chair', label: 'IEEE Student Chapter, SIT Nagpur' },
+            { value: 'Competitions', label: 'headed and coordinated' },
+            { value: 'Industry–academia', label: 'connections facilitated for students' }
+          ]
+        }
+      ]
+    },
+
+    'volunteering:kara': {
+      id: 'volunteering:kara',
+      kind: 'volunteering',
+      title: 'Kara Foundation',
+      kicker: 'Volunteering · Community Service',
+      summary: 'Over 120 hours of community service with Kara Foundation in Nagpur across Fight Against Drugs, Women Safety & Empowerment and a Food Donation Drive.',
+      meta: [
+        { label: 'Role', value: 'Volunteer' },
+        { label: 'Org', value: 'Community Service Organization · Nagpur' },
+        { label: 'Timeline', value: 'July – November 2024' },
+        { label: 'Hours', value: '120+ hours' }
+      ],
+      links: [
+        { label: 'PDF proof', href: 'proofs/kara_foundation.pdf' }
+      ],
+      stack: ['Community Service', 'Awareness Campaigns', 'Event Coordination'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'Volunteering with Kara Foundation',
+          text: 'From July to November 2024 I volunteered with Kara Foundation, a community service organization in Nagpur, completing over 120 hours of direct community service. I participated in three major initiatives: Fight Against Drugs, Women Safety & Empowerment, and a Food Donation Drive for malnourished kids in the slums of Nagpur.'
+        },
+        {
+          type: 'bullets',
+          heading: 'Initiatives I worked on',
+          items: [
+            'Fight Against Drugs — community awareness work on substance abuse.',
+            'Women Safety & Empowerment — helping run activities focused on safety and empowerment.',
+            'Food Donation Drive — distributing food to malnourished children in the slums of Nagpur.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: '120+ hours', label: 'direct community service' },
+            { value: 'Fight Against Drugs', label: 'community initiative' },
+            { value: 'Women Safety & Empowerment', label: 'community initiative' },
+            { value: 'Food Donation Drive', label: 'support for malnourished children in Nagpur' }
+          ]
+        },
+        {
+          type: 'links',
+          heading: 'Proof',
+          items: [
+            { label: 'Certificate proof (PDF)', href: 'proofs/kara_foundation.pdf' }
+          ]
+        }
+      ]
+    },
+
+    'about:builder': {
+      id: 'about:builder',
+      kind: 'about',
+      title: 'Innovation-Driven Builder',
+      kicker: 'About · Builder',
+      summary: 'AI Engineer, Data Analyst and researcher: B.Tech CSE graduate with an 8.47 CGPA, 3 IEEE publications and 1 published patent, with 10+ projects across AI, ML, web and cloud.',
+      meta: [
+        { label: 'Identity', value: 'AI Engineer · Data Analyst · Researcher' },
+        { label: 'Education', value: 'B.Tech Computer Science & Engineering, Symbiosis International University, Nagpur' },
+        { label: 'CGPA', value: '8.47 / 10.0' },
+        { label: 'Research', value: '3 IEEE publications · 1 published patent' }
+      ],
+      stack: ['RAG', 'LLM Pipelines', 'Computer Vision', 'Data Analytics', 'Full-Stack Development', 'Python'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'Who I am',
+          text: 'I am an AI Engineer, Data Analyst and researcher. I am a B.Tech Computer Science & Engineering graduate from Symbiosis International University, Nagpur, with a CGPA of 8.47 / 10.0. I have 3 IEEE research publications and 1 published patent, and I have built 10+ projects across AI, machine learning, web and cloud solutions. What drives me is turning an idea into something that actually ships: GenAI systems, LLM pipelines, data analysis and real-world deployable AI.'
+        },
+        {
+          type: 'bullets',
+          heading: 'What I bring',
+          items: [
+            'B.Tech CSE graduate with an 8.47 / 10.0 CGPA at Symbiosis International University, Nagpur.',
+            'AI Engineer, Data Analyst and researcher — from RAG and computer vision to dashboards.',
+            '3 IEEE research publications and 1 published patent.',
+            '10+ projects across AI, ML models, web and cloud solutions.',
+            'Focus on GenAI, LLM systems and real-world deployable AI.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: '8.47', label: 'CGPA out of 10.0' },
+            { value: '3 IEEE publications', label: 'peer-reviewed research' },
+            { value: '1 published patent', label: 'AI-based website security' },
+            { value: '10+ projects', label: 'across AI, ML, web and cloud' }
+          ]
+        }
+      ]
+    },
+
+    'about:technical': {
+      id: 'about:technical',
+      kind: 'about',
+      title: 'Technical Depth',
+      kicker: 'About · Technical',
+      summary: 'Python, Java, JavaScript, TypeScript and SQL/PL-SQL; RAG, LLM pipelines and computer vision; Snowflake, GCP, MongoDB and ServiceNow; AWS Certified AI Practitioner and IBM Data Science Professional, currently at NHIT.',
+      meta: [
+        { label: 'Languages', value: 'Python, Java, JavaScript, TypeScript, SQL/PL-SQL' },
+        { label: 'AI focus', value: 'RAG, LLM pipelines, computer vision, machine learning' },
+        { label: 'Platforms', value: 'Snowflake, GCP, MongoDB, ServiceNow (CSA + CAD)' },
+        { label: 'Current role', value: 'Graduate Engineer Trainee (AI Engineering), National Highways Infra Trust (NHIT)' }
+      ],
+      stack: ['Python', 'Java', 'JavaScript', 'TypeScript', 'SQL', 'PL/SQL', 'RAG', 'LLM Pipelines', 'Computer Vision', 'Snowflake', 'GCP', 'MongoDB', 'ServiceNow', 'Microsoft Power Automate'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'How I work across the stack',
+          text: 'My technical foundation spans programming, applied AI and data platforms. I write Python, Java, JavaScript, TypeScript and SQL/PL-SQL. On the AI side I build RAG systems, LLM pipelines and computer vision applications. On the data side I work with Snowflake, GCP and MongoDB, and I hold ServiceNow CSA and CAD. I am an AWS Certified AI Practitioner and an IBM Data Science Professional. Today I am a Graduate Engineer Trainee (AI Engineering) at National Highways Infra Trust (NHIT), building RAG pipelines and Power Automate workflows with LLM orchestration.'
+        },
+        {
+          type: 'bullets',
+          heading: 'Core toolkit',
+          items: [
+            'Languages: Python, Java, JavaScript, TypeScript, SQL and PL/SQL.',
+            'AI & ML: RAG, LLM pipelines, prompt engineering, Hugging Face Transformers, computer vision.',
+            'Data & cloud: Snowflake, GCP, MongoDB, interactive dashboards and SQL analytics.',
+            'Enterprise platforms: ServiceNow (CSA + CAD), Microsoft Power Automate.',
+            'Certifications: AWS Certified AI Practitioner; IBM Data Science Professional.',
+            'Current role: Graduate Engineer Trainee (AI Engineering) at NHIT, building RAG pipelines across highway infrastructure documentation, regulatory compliances and contracts.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: 'AWS Certified AI Practitioner', label: 'certification' },
+            { value: 'IBM Data Science Professional', label: 'certification' },
+            { value: 'ServiceNow', label: 'CSA + CAD certified' },
+            { value: 'Present', label: 'current role at NHIT' }
+          ]
+        }
+      ]
+    },
+
+    'about:leadership': {
+      id: 'about:leadership',
+      kind: 'about',
+      title: 'Leadership & Impact',
+      kicker: 'About · Leadership',
+      summary: 'CSI Lead and IEEE Vice Chair at SIT Nagpur (2023–2026), engineering experience across NHIT, HCL, Baseraa, HumanizeIQ, Infosys and more, Best Student Award AY 2025–26 and 120+ volunteering hours.',
+      meta: [
+        { label: 'Leadership', value: 'CSI Lead & IEEE Vice Chair, SIT Nagpur' },
+        { label: 'Timeline', value: '2023 – 2026' },
+        { label: 'Recognition', value: 'Best Student Award, Academic Year 2025–26' },
+        { label: 'Community', value: '120+ volunteering hours' }
+      ],
+      stack: ['Technical Leadership', 'Event Management', 'Community Engagement', 'Mentoring'],
+      blocks: [
+        {
+          type: 'prose',
+          heading: 'Leading and giving back',
+          text: 'Leadership and impact sit alongside my engineering work. I served as IEEE Vice Chair and then CSI Lead at SIT Nagpur between 2023 and 2026, coordinating clubs, competitions, technical events, workshops and hackathons. I bring engineering experience across NHIT, HCL, Baseraa, HumanizeIQ, Infosys and more. I was honoured with the Best Student Award for Academic Year 2025–26 at SIT Nagpur, and I have contributed 120+ hours of volunteering in community development initiatives.'
+        },
+        {
+          type: 'bullets',
+          heading: 'Highlights',
+          items: [
+            'CSI Lead and IEEE Vice Chair at SIT Nagpur (2023–2026), leading technical events, workshops, hackathons and competitions.',
+            'Trained 200+ students through CSI programmes and boosted student participation by 40% across regional events as IEEE Vice Chair.',
+            'Engineering experience across NHIT, HCL, Baseraa, HumanizeIQ, Infosys and more.',
+            'Best Student Award, SIT Nagpur — Academic Year 2025–26.',
+            '120+ volunteering hours with Kara Foundation in Nagpur across Fight Against Drugs, Women Safety & Empowerment and a Food Donation Drive.'
+          ]
+        },
+        {
+          type: 'metrics',
+          heading: 'At a glance',
+          items: [
+            { value: 'CSI Lead & IEEE Vice Chair', label: 'SIT Nagpur, 2023–2026' },
+            { value: '200+', label: 'students trained' },
+            { value: '40%', label: 'increase in student participation across regional events' },
+            { value: 'Best Student Award', label: 'Academic Year 2025–26' },
+            { value: '120+ hours', label: 'volunteering in community development' },
+            { value: '6+ roles', label: 'engineering experience across NHIT, HCL, Baseraa, HumanizeIQ, Infosys and more' }
+          ]
+        }
+      ]
     }
   };
 
