@@ -284,7 +284,7 @@ body[data-theme="dark"] .navbar {
   font-size: .7rem;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .hero-image {
@@ -329,7 +329,7 @@ body[data-theme="dark"] .navbar {
   font-weight: 500;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 .portrait-label {
@@ -391,7 +391,7 @@ body[data-theme="dark"] .navbar {
   font-weight: 500;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 /* ── Sections ────────────────────────────────────── */
@@ -446,7 +446,7 @@ section:not(.hero) {
 .section-subtitle {
   font-family: var(--font-body);
   font-size: 1.05rem;
-  color: var(--ink-3);
+  color: var(--ink-2);
 }
 
 /* ── Buttons & links ────────────────────────────── */
@@ -501,7 +501,7 @@ section:not(.hero) {
   border: 1px solid var(--line);
   border-radius: 8px;
   box-shadow: none;
-  transition: transform .25s ease, border-color .25s ease, background-color .25s ease;
+  transition: transform .25s ease, border-color .25s ease, background-color .25s ease, box-shadow .25s ease, opacity .45s ease, translate .45s ease;
 }
 
 .project-card:hover,
@@ -520,15 +520,17 @@ section:not(.hero) {
 }
 
 /* ── Reveal on scroll ───────────────────────────── */
-.fade-in {
+/* Zero-specificity reveal using the individual `translate` property so it
+   never overrides card hover `transform` or card transition rules. */
+:where(.fade-in) {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity .45s ease, transform .45s ease;
+  translate: 0 14px;
+  transition: opacity .45s ease, translate .45s ease;
 }
 
-.fade-in.is-visible {
+:where(.fade-in.is-visible) {
   opacity: 1;
-  transform: none;
+  translate: 0 0;
 }
 
 /* ── Scroll progress & skip link ────────────────── */
