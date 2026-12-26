@@ -10,10 +10,17 @@
   <meta name="robots" content="index, follow">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
   <link href="portfolio-refresh.css" rel="stylesheet">
+  <link href="interactive.css" rel="stylesheet">
 </head>
 <body>
+
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <div id="scrollProgress" aria-hidden="true"><div id="scrollProgressBar"></div></div>
 
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
@@ -32,7 +39,7 @@
         <a href="#certificates" class="nav-link">Certs</a>
         <a href="#contact"      class="nav-link">Contact</a>
       </div>
-      <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme" style="background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 0.5rem; display: flex; align-items: center; justify-content: center; margin-left: 1rem; color: var(--text-primary); transition: var(--transition);">
+      <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
         <i class="fas fa-moon"></i>
       </button>
       <div class="nav-toggle" id="navToggle">
@@ -143,7 +150,9 @@
     <div class="detail-head"><span>THE DETAILS</span><button type="button" id="detailClose" aria-label="Close details">×</button></div>
     <h2 id="detailTitle"></h2><div id="detailBody"></div>
   </dialog>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
   <script src="script.js"></script>
+  <script src="motion.js"></script>
   <script src="portfolio-refresh.js"></script>
 </body>
 </html>

@@ -344,33 +344,6 @@ window.onSectionsLoaded(function () {
         });
     });
 
-    // Timeline animation
-    const timelineItems = document.querySelectorAll('.timeline-item');
-
-    function animateTimeline() {
-        timelineItems.forEach((item, index) => {
-            const itemTop = item.getBoundingClientRect().top;
-            const windowHeight = window.innerHeight;
-
-            if (itemTop < windowHeight - 100) {
-                setTimeout(() => {
-                    item.style.opacity = '1';
-                    item.style.transform = 'translateX(0)';
-                }, index * 200);
-            }
-        });
-    }
-
-    // Initialize timeline items as hidden
-    timelineItems.forEach(item => {
-        item.style.opacity = '0';
-        item.style.transform = 'translateX(-50px)';
-        item.style.transition = 'all 0.6s ease';
-    });
-
-    window.addEventListener('scroll', animateTimeline);
-    window.addEventListener('load', animateTimeline);
-
     // Typing and cycling animation for hero roles
     const roleCycler = document.getElementById('roleCycler');
     if (roleCycler) {
