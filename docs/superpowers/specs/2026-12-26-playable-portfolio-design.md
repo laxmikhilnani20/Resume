@@ -494,3 +494,11 @@ Legacy variables used by `style.css` (`--bg-primary`, `--bg-secondary`, `--bg-te
 ### 7.14 Left to the builder
 
 Exact SVG drawings, case-study prose, lab formulas and sample text (pinned in §7.5), KB wording, tour steps (pinned in §7.7), schema field names, final design token values, and performance tuning.
+
+## 8. Builder check resolutions
+
+Three questions came back from a fresh builder review; all were settled by the author (these are calls, not Laxmi's):
+
+1. **Case-study triggers on achievements / certificates / skills:** No. Only the 24 cases in §7.2 get the `[data-case]` trigger and deep case study. `sections/achievements.html`, `sections/certificates.html` and `sections/skills.html` keep their existing interactions (certificate cards keep the PDF/verify modal; skill tags keep the `#skillModal` proof modal; achievement cards stay plain cards). Education (`education:sit`) gets a trigger.
+2. **Theme on first visit:** Keep the existing `script.js` logic — a saved `localStorage.theme` choice wins; otherwise follow `prefers-color-scheme`; otherwise light. Toggling persists to `localStorage.theme`. The refresh CSS must simply stop forcing light.
+3. **RAG lab placement:** Only inside `project:compliance-checker` (block `{ type: "lab", lab: "rag" }`). The NHIT case study has the `nhitRag` diagram but no lab. The tour's step 5 opens `project:compliance-checker`, and the RAG lab counts once in `lk-explore-v1`.
