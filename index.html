@@ -39,10 +39,13 @@
         <a href="#certificates" class="nav-link">Certs</a>
         <a href="#contact"      class="nav-link">Contact</a>
       </div>
-      <button type="button" id="paletteTrigger" class="nav-icon-btn" aria-label="Open command palette" title="Command palette (⌘K)">⌘K</button>
-      <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
-        <i class="fas fa-moon"></i>
-      </button>
+      <div class="nav-tools">
+        <button type="button" id="progressChip" class="progress-chip" aria-expanded="false" aria-controls="progressPopover">Explored 0/12</button>
+        <button type="button" id="paletteTrigger" class="nav-icon-btn" aria-label="Open command palette" title="Command palette (⌘K)">⌘K</button>
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
       <div class="nav-toggle" id="navToggle">
         <span></span><span></span><span></span>
       </div>
@@ -148,6 +151,11 @@
     </div>
   </div>
 
+  <div id="progressPopover" class="progress-popover" role="region" aria-label="Exploration progress" hidden>
+    <div class="progress-popover-head"><strong>Your exploration</strong><button type="button" id="progressReset" class="text-link">Reset</button></div>
+    <div id="progressBody"></div>
+  </div>
+
   <dialog id="paletteDialog" class="palette-dialog" aria-label="Command palette">
     <input id="paletteInput" type="text" placeholder="Jump to a section, case study or action…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
     <ul id="paletteList" role="listbox" aria-label="Commands"></ul>
@@ -182,5 +190,6 @@
   <script src="labs.js"></script>
   <script src="palette.js"></script>
   <script src="tour.js"></script>
+  <script src="progress.js"></script>
 </body>
 </html>
