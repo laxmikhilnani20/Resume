@@ -277,7 +277,7 @@ Lab UI (all: framed block with a `INTERACTIVE SIMULATION` badge, short descripti
 - SVG chart with fixed illustrative history (2019–2026: `62, 68, 71, 66, 78, 85, 92, 98`) + 2027 forecast point from `forecastValue` with a ±8% confidence band; readout of the forecast value; model chips `Random Forest · Gradient Boosting · XGBoost · Ridge · SVR · +30 more`; note "Illustrative simplified model — the full project is on Streamlit"; link `https://ds-mini-project.streamlit.app`.
 
 **ALPR lab** (inside `project:license-plate`):
-- Text input default `MH 31 AB 2024` (maxlength 12), blur slider `0..1` step `0.05` default `0.1`, `Run detection` button.
+- Text input default `MH 31 AB 2024` (maxlength 13 — the default plate is 13 characters), blur slider `0..1` step `0.05` default `0.1`, `Run detection` button.
 - SVG plate + animated detection box; readouts: confidence (`alprConfidence`) and OCR text (`alprRead`); warning when confidence < 0.6.
 
 ### 7.6 Command palette — `palette.js`
