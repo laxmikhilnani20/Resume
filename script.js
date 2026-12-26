@@ -1415,9 +1415,217 @@ window.onSectionsLoaded(function () {
         },
         "IoT": {
             certificates: [
-                { name: "IEEE Research: Advanced Technology in Energy-Efficient Dew Computing", file: "proofs/AI and Blockchain.pdf", issuer: "IEEE ICSD 2024 — Uttaranchal University", date: "May 2–3, 2024", id: "None" }
+                { name: "IEEE Research: Advanced Technology in Energy-Efficient Dew Computing", file: "AI and Blockchain.pdf", issuer: "IEEE ICSD 2024 — Uttaranchal University", date: "May 2–3, 2024", id: "None" }
             ],
             projects: [],
+            experience: []
+        },
+        "TypeScript": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Built SvelteKit components in an Agile team using JavaScript/TypeScript, connecting frontend work with backend APIs through Git-managed workflows."
+                }
+            ]
+        },
+        "PL/SQL": {
+            certificates: [
+                { name: "Database Foundations (Oracle Academy)", file: "Oracle- database foundations.pdf", issuer: "Oracle Academy", date: "August 26, 2024", id: "None" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "Academic Trainee",
+                    company: "HCL Technologies",
+                    bullet: "Writing PL/SQL stored procedures, functions, and triggers to support database workflows in a production environment."
+                }
+            ]
+        },
+        "RAG Pipelines": {
+            certificates: [
+                { name: "Infosys Springboard AI Completion Letter", file: "infosys.pdf", issuer: "Infosys", date: "March 4, 2025", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI", "Streamlit"],
+                    desc: "Built a legal compliance checker using RAG: set up the vector knowledge base, wrote the retrieval and generation prompts, and built a full-stack interface for end users.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "Graduate Engineer Trainee (AI Engineering)",
+                    company: "National Highways Infra Trust (NHIT)",
+                    bullet: "Architecting domain-specific RAG pipelines to streamline querying across highway infrastructure documentation, regulatory compliances, and contracts."
+                },
+                {
+                    role: "Springboard Intern",
+                    company: "Infosys",
+                    bullet: "Built a legal compliance checker using RAG backed by a vector knowledge base and retrieval + generation prompts."
+                }
+            ]
+        },
+        "Agentic Workflows": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Deployed multi-agent AI systems (interactive 3D tutor and automated LinkedIn outreach bots), reducing manual operational time across internal workflows using Dify, n8n, and Hugging Face Transformers."
+                }
+            ]
+        },
+        "LLM Chaining": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Developed a sales outreach tool with a chained LLM pipeline — takes a product + LinkedIn profile, generates a tailored message, and sends it via Dify and n8n automatically."
+                }
+            ]
+        },
+        "Prompt Engineering": {
+            certificates: [],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "Prompt Engineering", "Streamlit"],
+                    desc: "Wrote the retrieval and generation prompts that turn a legal question into a grounded, cited compliance answer.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "Graduate Engineer Trainee (AI Engineering)",
+                    company: "National Highways Infra Trust (NHIT)",
+                    bullet: "Integrating LLM orchestration to extract and validate operational metrics from highway infrastructure documents."
+                }
+            ]
+        },
+        "Hugging Face Transformers": {
+            certificates: [
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built an interactive 3D AI tutoring platform (Project Aura) using Google GenAI Studio and Hugging Face Transformers for real-time, personalised student interaction."
+                }
+            ]
+        },
+        "LangChain": {
+            certificates: [],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "LangChain", "Vector Database"],
+                    desc: "Built the retrieval-augmented answering flow for the legal compliance checker: vector knowledge base, retriever and prompt chain.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "Springboard Intern",
+                    company: "Infosys",
+                    bullet: "Wired the vector knowledge base, retriever and generation prompt chain for the legal compliance checker."
+                }
+            ]
+        },
+        "Dify": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built and deployed multi-agent workflows with Dify and n8n, including a chained LLM outreach pipeline and an interactive 3D tutor."
+                }
+            ]
+        },
+        "n8n": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Automated the sales outreach flow end-to-end with n8n — from product + LinkedIn profile input to a generated, tailored message sent automatically."
+                }
+            ]
+        },
+        "GCP": {
+            certificates: [
+                { name: "GDG Code Vipassana - Postgres AI Applications", file: "code_vipasana.pdf", issuer: "GDG Cloud Kochi", date: "Season 13", id: "None" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built the interactive 3D AI tutor (Project Aura) on Google GenAI Studio and Hugging Face Transformers."
+                }
+            ]
+        },
+        "Snowflake": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "Academic Trainee",
+                    company: "HCL Technologies",
+                    bullet: "Designed advanced Snowflake schemas, configured virtual warehouses and optimised queries for production-scale structured datasets."
+                },
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Handled large datasets in Snowflake and Python; built dashboards that made it easier for the team to spot trends and make decisions."
+                }
+            ]
+        },
+        "REST APIs": {
+            certificates: [],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users with real-time scoring, dynamic leaderboards, and optimised SQL schemas.",
+                    github: "https://github.com/laxmikhilnani20/ifsd-project"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Connected frontend work with backend APIs through Git-managed workflows."
+                }
+            ]
+        },
+        "Streamlit": {
+            certificates: [],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI", "Streamlit"],
+                    desc: "Built a legal compliance checker using RAG: set up the vector knowledge base, wrote the retrieval and generation prompts, and built a full-stack interface for end users.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                },
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML"],
+                    desc: "Shipped 35+ benchmarked ensemble models as an interactive Streamlit app with live scenario simulation.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                }
+            ],
             experience: []
         }
     };
