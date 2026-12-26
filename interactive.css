@@ -1,4 +1,16 @@
 /* New interactive UI layer — Editorial Lab */
+
+/* Status tokens tuned for AA text contrast in both themes. */
+:root {
+  --ok: #14663c;
+  --danger: #b3261e;
+}
+
+[data-theme="dark"] {
+  --ok: #6fd6a3;
+  --danger: #ff9389;
+}
+
 .toast-region {
   position: fixed;
   left: 50%;

@@ -1065,7 +1065,7 @@
       var plateInput = el('input', 'lab-input');
       plateInput.type = 'text';
       plateInput.id = plateId;
-      plateInput.maxLength = 12;
+      plateInput.maxLength = 13;
       plateInput.autocomplete = 'off';
       plateInput.spellcheck = false;
       plateInput.value = ALPR_DEFAULT_PLATE;

@@ -19,7 +19,7 @@
   --accent-soft: #e9f1f6;
   --accent-2: #b45309;
   --accent-2-soft: #fbeedd;
-  --ok: #1a7f4b;
+  --ok: #14663c;
   --danger: #b3261e;
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-sans: 'Plus Jakarta Sans', 'Inter', sans-serif;
@@ -57,6 +57,8 @@
   --accent-soft: #14293b;
   --accent-2: #e8a15e;
   --accent-2-soft: #2d2013;
+  --ok: #6fd6a3;
+  --danger: #ff9389;
 
   /* Legacy aliases used across style.css */
   --bg-primary: var(--paper);
