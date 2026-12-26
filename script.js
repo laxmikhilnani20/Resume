@@ -347,7 +347,7 @@ window.onSectionsLoaded(function () {
     // Typing and cycling animation for hero roles
     const roleCycler = document.getElementById('roleCycler');
     if (roleCycler) {
-        const roles = ["AI Engineer", "Full-Stack Developer", "Data Scientist", "Research Scholar"];
+        const roles = ["AI Engineer", "Data Analyst", "Full-Stack Developer", "Researcher"];
         let roleIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
