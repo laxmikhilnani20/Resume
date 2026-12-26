@@ -1,0 +1,77 @@
+/* A restrained, editorial visual system for the portfolio. */
+:root, [data-theme="dark"] {
+  --bg-primary:#fff; --bg-secondary:#f5f7fa; --bg-tertiary:#eaf0f5;
+  --border:#dce3eb; --text-primary:#14263a; --text-secondary:#526477;
+  --primary:#14263a; --accent:#245d83; --accent-hover:#173f5d; --accent-light:#e8f1f7;
+  --card-accent-1:#245d83; --card-accent-2:#62869e; --card-accent-3:#9cb5c6;
+}
+body { background:#fff; color:var(--text-secondary); }
+.navbar { background:rgba(255,255,255,.96)!important; backdrop-filter:blur(16px); border-bottom:1px solid var(--border); }
+.nav-brand a { color:#173f5d; font-size:1.45rem; font-weight:800; letter-spacing:-.05em; }
+.nav-link { color:#31495f; }
+#themeToggle { display:none!important; }
+.hero { background:#f5f8fb; min-height:auto; padding:150px 0 70px; }
+.hero-bg { overflow:hidden; }
+.hero-grid-overlay { opacity:.24; mask-image:linear-gradient(90deg,transparent 30%,black); }
+.hero-orb.orb-1 { background:#b9d6e7; opacity:.2; filter:blur(100px); }
+.hero-container { max-width:1200px; }
+.hero-content { grid-template-columns:minmax(0,1.3fr) minmax(240px,.7fr); gap:6rem; margin-bottom:4.5rem; }
+.hero-eyebrow { background:none; border:0; padding:0; color:#245d83; font-size:.78rem; letter-spacing:.13em; margin-bottom:1.25rem; }
+.hero-eyebrow .dot { display:none; }
+.hero-title { font-size:clamp(3.3rem,5.8vw,5.6rem); line-height:1.04; letter-spacing:-.055em; margin:0 0 1.35rem; }
+.name-gradient { color:#245d83; text-decoration:none; }
+.hero-intro { font-size:1.25rem; color:#14263a; font-weight:700; margin-bottom:.35rem; }
+.hero-role-line { color:#245d83; font-size:.95rem; margin-bottom:1.2rem; }
+.hero-description { font-size:1.08rem; line-height:1.8; max-width:37rem; margin-bottom:1.8rem; }
+.hero-actions .btn { min-height:50px; padding:.8rem 1.3rem; border-radius:6px; }
+.hero-actions .btn-primary { background:#173f5d; border-color:#173f5d; color:#fff; }
+.hero-actions .btn-secondary { background:transparent; border-color:#aebfce; color:#173f5d; }
+.hero-note { margin-top:1.7rem; font-size:.9rem; color:#526477; }
+.hero-image { display:flex; flex-direction:column; width:100%; max-width:330px; justify-self:end; }
+.profile-ring { width:100%; padding:8px; background:#fff; border-radius:12px; box-shadow:0 20px 55px rgba(32,66,90,.12); }
+.profile-inner { width:100%; height:auto; aspect-ratio:4/5; border-radius:6px; }
+.profile-inner img { width:100%; height:100%; object-fit:cover; }
+.portrait-label,.portrait-caption { display:flex; justify-content:space-between; width:100%; font-size:.7rem; letter-spacing:.12em; font-weight:700; color:#687c8e; }
+.portrait-label { margin-bottom:.75rem; }
+.portrait-label span { color:#9badbc; }
+.portrait-caption { margin-top:.75rem; }
+.hero-stats { border-top:1px solid #d9e2ea; gap:0; padding-top:1.7rem; }
+.stat-item { background:transparent; border:0; border-right:1px solid #d9e2ea; border-radius:0; box-shadow:none; text-align:left; padding:.5rem 1.5rem; }
+.stat-item:first-child { padding-left:0; }
+.stat-item:last-child { border-right:0; }
+.stat-item:hover { background:transparent; border-color:#d9e2ea; }
+.stat-number { color:#173f5d; font-size:2rem; }
+.stat-label { color:#526477; font-size:.9rem; }
+section:not(.hero) { padding-top:100px; padding-bottom:100px; }
+.section-eyebrow { color:#245d83; text-transform:uppercase; letter-spacing:.13em; }
+.section-title { letter-spacing:-.045em; }
+.about-card,.skill-card,.project-card,.timeline-content,.research-card,.leadership-card,.volunteering-card { border:1px solid #dce3eb; background:#fff; box-shadow:0 8px 28px rgba(22,49,70,.04); }
+.project-card,.timeline-content,.about-card,.research-card,.leadership-card,.volunteering-card { transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.project-card:hover,.timeline-content:hover,.about-card:hover,.research-card:hover,.leadership-card:hover,.volunteering-card:hover { transform:translateY(-4px); border-color:#a9c2d3; box-shadow:0 15px 35px rgba(22,49,70,.09); }
+.project-card > .detail-trigger { margin:0 1.75rem 1.4rem; align-self:flex-start; }
+.detail-trigger { display:inline-flex; margin-top:1rem; padding:.5rem 0; color:#245d83; background:none; border:0; font:inherit; font-weight:700; cursor:pointer; }
+.detail-trigger:hover { color:#102e45; text-decoration:underline; }
+.detail-trigger:focus-visible,.detail-dialog button:focus-visible,a:focus-visible { outline:3px solid #4b8db7; outline-offset:4px; }
+.detail-dialog { position:fixed; inset:0; margin:auto; width:min(92vw,650px); max-height:85vh; overflow:auto; padding:2.25rem; border:1px solid #dce3eb; border-radius:12px; background:#fff; color:#526477; box-shadow:0 30px 100px #0a223a55; }
+.detail-dialog::backdrop { background:rgba(15,34,51,.6); backdrop-filter:blur(4px); }
+.detail-head { display:flex; align-items:center; justify-content:space-between; color:#245d83; letter-spacing:.13em; font-size:.75rem; font-weight:700; }
+.detail-head button { border:1px solid #dce3eb; background:#fff; color:#14263a; border-radius:50%; width:42px; height:42px; font-size:1.7rem; cursor:pointer; }
+.detail-dialog h2 { font-size:clamp(1.8rem,4vw,2.5rem); line-height:1.15; margin:1rem 0 1.5rem; }
+.detail-dialog p,.detail-dialog li { line-height:1.75; margin-bottom:.7rem; }
+.detail-dialog ul { padding-left:1.2rem; }
+.detail-dialog a { color:#245d83; }
+@media(max-width:768px) {
+ .hero { padding:115px 0 55px; }
+ .hero-content { grid-template-columns:1fr; gap:2.5rem; margin-bottom:3rem; }
+ .hero-text { text-align:left; }
+ .hero-eyebrow,.hero-role-line,.hero-actions { justify-content:flex-start; }
+ .hero-title { font-size:clamp(3rem,11vw,4.5rem); }
+ .hero-image { order:0; width:min(70%,280px); justify-self:start; margin:0; }
+ .hero-stats { grid-template-columns:repeat(2,1fr); gap:1rem 0; }
+ .stat-item { padding:.5rem 1rem; }
+ .stat-item:nth-child(odd) { padding-left:0; }
+ .stat-item:nth-child(even) { border-right:0; }
+ .hero-description { font-size:1rem; }
+ .detail-dialog { padding:1.5rem; }
+}
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; } }

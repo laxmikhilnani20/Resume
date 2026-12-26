@@ -4,13 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laxmi Khilnani — AI Engineer &amp; Full-Stack Developer</title>
-  <meta name="description" content="Portfolio of Laxmi Khilnani — AI/ML Engineer, Full-Stack Developer, Data Scientist. CGPA 8.47 | HCL, Infosys, HumanizeIQ | 3 IEEE Publications.">
+  <meta name="description" content="Portfolio of Laxmi Khilnani — AI/ML Engineer, Full-Stack Developer, Data Scientist. CGPA 8.47 | NHIT, HCL, Infosys, HumanizeIQ | 3 IEEE Publications.">
   <meta name="keywords" content="Laxmi Khilnani, AI Engineer, Data Scientist, Full-Stack Developer, Machine Learning, Blockchain, Computer Vision">
   <meta name="author" content="Laxmi Khilnani">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
+  <link href="portfolio-refresh.css" rel="stylesheet">
 </head>
 <body>
 
@@ -138,6 +139,11 @@
     </div>
   </div>
 
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">
+    <div class="detail-head"><span>THE DETAILS</span><button type="button" id="detailClose" aria-label="Close details">×</button></div>
+    <h2 id="detailTitle"></h2><div id="detailBody"></div>
+  </dialog>
   <script src="script.js"></script>
+  <script src="portfolio-refresh.js"></script>
 </body>
 </html>

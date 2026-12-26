@@ -1243,6 +1243,17 @@ document.addEventListener('sectionsLoaded', function () {
                 }
             ]
         },
+        "Microsoft Power Automate": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "Graduate Engineer Trainee (AI Engineering)",
+                    company: "National Highways Infra Trust (NHIT)",
+                    bullet: "Engineering automated workflows via Microsoft Power Automate, integrating LLM orchestration to extract and validate operational metrics."
+                }
+            ]
+        },
         "Tableau": {
             certificates: [
                 { name: "Data Science Intern Certificate of Completion", file: "First Impression.pdf", issuer: "First Impression Technologies", date: "July – August 2024", id: "None" }
