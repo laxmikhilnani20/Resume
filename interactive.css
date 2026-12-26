@@ -33,3 +33,50 @@
 .hero-tour {
   margin-top: 1.25rem;
 }
+
+.diagram {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.dg-box {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.dg-box--accent {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+}
+
+.dg-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  fill: var(--ink);
+}
+
+.dg-sub {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  fill: var(--ink-3);
+}
+
+.dg-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+  fill: var(--ink-3);
+  text-transform: uppercase;
+}
+
+.dg-arrow {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.dg-danger {
+  stroke: var(--danger);
+}
