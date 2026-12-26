@@ -148,14 +148,25 @@
   </div>
 
   <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">
-    <div class="detail-head"><span>THE DETAILS</span><button type="button" id="detailClose" aria-label="Close details">×</button></div>
-    <h2 id="detailTitle"></h2><div id="detailBody"></div>
+    <div class="detail-head">
+      <span id="detailKicker" class="detail-kicker">CASE STUDY</span>
+      <button type="button" id="detailClose" aria-label="Close details">×</button>
+    </div>
+    <h2 id="detailTitle"></h2>
+    <dl id="detailMeta" class="detail-meta"></dl>
+    <div id="detailLinks" class="detail-links"></div>
+    <div id="detailBody"></div>
+    <div class="detail-footer">
+      <button type="button" id="detailPrev" class="detail-nav">← Previous</button>
+      <button type="button" id="detailCopyLink" class="detail-nav">Copy link</button>
+      <button type="button" id="detailNext" class="detail-nav">Next →</button>
+    </div>
   </dialog>
   <div id="toastRegion" class="toast-region" aria-live="polite"></div>
   <script src="data/case-studies.js"></script>
   <script src="data/diagrams.js"></script>
   <script src="script.js"></script>
   <script src="motion.js"></script>
-  <script src="portfolio-refresh.js"></script>
+  <script src="case-studies.js"></script>
 </body>
 </html>
