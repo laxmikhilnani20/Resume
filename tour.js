@@ -148,8 +148,12 @@
   function hasLayerAbove() {
     if (typeof document === 'undefined') return false;
     if (document.querySelector('.modal.show')) return true;
+    if (document.querySelector('dialog[open]')) return true;
     var palette = document.getElementById('paletteDialog');
     if (palette && palette.open) return true;
+    var assistant = document.getElementById('assistantPanel');
+    if (assistant && (assistant.classList.contains('open') ||
+        assistant.getAttribute('aria-hidden') === 'false')) return true;
     return false;
   }
 

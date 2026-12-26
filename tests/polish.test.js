@@ -3,12 +3,43 @@ const assert = require('node:assert');
 const { read } = require('./helpers');
 
 const CASES = require('../data/case-studies.js');
+const palette = require('../palette.js');
+const progress = require('../progress.js');
+const tour = require('../tour.js');
 
-test('case-study content fixes', () => {
+// Extract the body of the first CSS rule whose selector matches exactly.
+function ruleBody(css, selector) {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = css.match(new RegExp(escaped + '\\s*\\{([^}]*)\\}'));
+  return match ? match[1] : null;
+}
+
+// Extract the body of a named function declaration, matching nested braces.
+function functionBody(src, name) {
+  const start = src.indexOf('function ' + name + '(');
+  assert.notStrictEqual(start, -1, `function ${name}() must exist`);
+  const brace = src.indexOf('{', start);
+  let depth = 0;
+  for (let i = brace; i < src.length; i++) {
+    if (src[i] === '{') depth++;
+    else if (src[i] === '}') {
+      depth--;
+      if (depth === 0) return src.slice(brace + 1, i);
+    }
+  }
+  throw new Error('unbalanced braces in ' + name);
+}
+
+test('A1 case-study content fixes', () => {
   const eVoting = JSON.stringify(CASES['research:e-voting']);
   assert.ok(!eVoting.includes('u5HHmVD_uO8C'), 'e-voting no longer duplicates the dew-computing Scholar link');
   assert.ok(!eVoting.includes('distributed ledger + cryptographic'), 'e-voting prose uses the rewritten phrase');
+  assert.ok(eVoting.includes('combining distributed ledger technology with cryptographic verification'));
   assert.ok(eVoting.includes('AI and Blockchain.pdf'), 'e-voting keeps its PDF proof');
+  assert.strictEqual(eVoting.split('Google Scholar').length - 1, 0, 'no Google Scholar links remain on e-voting');
+
+  // The dew-computing paper keeps its own Scholar link.
+  assert.ok(JSON.stringify(CASES['research:dew-computing']).includes('u5HHmVD_uO8C'));
 
   const patent = JSON.stringify(CASES['patent:website-security']);
   assert.ok(!patent.includes('Status: Published, with'), 'patent bullets no longer repeat the status line');
@@ -17,88 +48,281 @@ test('case-study content fixes', () => {
   const macro = JSON.stringify(CASES['project:macro-forecast']);
   assert.ok(macro.includes('visualization types'));
   assert.ok(macro.includes('"value":"15+"'));
+  assert.ok(macro.includes('"label":"visualization types"'));
 });
 
-test('case-studies.js security and dataset fixes', () => {
+test('A2 case-studies.js proof links and dataset', () => {
   const js = read('case-studies.js');
-  assert.ok(js.includes("anchor.rel = 'noopener noreferrer';"));
-  assert.ok(!js.includes("anchor.rel = 'noopener';"), 'proof PDF links use noopener noreferrer');
-  assert.ok(js.includes('dialog.dataset.caseId = id;'));
+  const decorate = functionBody(js, 'decorateLink');
+  assert.ok(decorate.includes("anchor.rel = 'noopener noreferrer';"));
+  assert.ok(!decorate.includes("anchor.rel = 'noopener';"), 'proof PDF links use noopener noreferrer');
+  assert.match(decorate, /proofs\\\/\.\*\\\.pdf/);
+
+  const open = functionBody(js, 'openCase');
+  const datasetIndex = open.indexOf('dialog.dataset.caseId = id;');
+  const renderIndex = open.indexOf('renderCase(CASES[id]);');
+  assert.ok(datasetIndex !== -1, 'openCase sets dialog.dataset.caseId');
+  assert.ok(renderIndex !== -1);
+  assert.ok(datasetIndex < renderIndex, 'dataset.caseId is set before rendering');
 });
 
-test('CSS polish fixes', () => {
+test('A3 CSS exact values for polish rules', () => {
   const css = read('interactive.css');
-  assert.ok(css.includes('.detail-dialog .case-links'));
-  assert.ok(css.includes('.detail-trigger span'));
-  assert.match(css, /\.detail-dialog\s*\{[^}]*padding:\s*0 2\.25rem 1\.75rem;/);
-  const desktopHead = css.match(/\.detail-head\s*\{([^}]*)\}/);
+
+  const dialogRule = ruleBody(css, '.detail-dialog');
+  assert.ok(dialogRule, '.detail-dialog rule exists');
+  assert.match(dialogRule, /padding:\s*0 2\.25rem 1\.75rem;/);
+
+  const desktopHead = ruleBody(css, '.detail-head');
   assert.ok(desktopHead, 'desktop .detail-head rule exists');
-  assert.match(desktopHead[1], /margin:\s*0 -2\.25rem;/);
-  assert.match(desktopHead[1], /padding:\s*1\.05rem 2\.25rem;/);
+  assert.match(desktopHead, /margin:\s*0 -2\.25rem;/);
+  assert.match(desktopHead, /padding:\s*1\.05rem 2\.25rem;/);
+
   const mobileBlock = css.match(/@media \(max-width: 640px\)\s*\{([\s\S]*?)\n\}/);
   assert.ok(mobileBlock, 'mobile media block exists');
+  const mobileDialog = mobileBlock[1].match(/\.detail-dialog\s*\{([^}]*)\}/);
+  assert.ok(mobileDialog);
+  assert.match(mobileDialog[1], /padding:\s*0 1\.15rem 1rem;/);
   const mobileHead = mobileBlock[1].match(/\.detail-head\s*\{([^}]*)\}/);
   assert.ok(mobileHead, 'mobile .detail-head rule exists');
   assert.match(mobileHead[1], /margin:\s*0 -1\.15rem;/);
   assert.match(mobileHead[1], /padding:\s*\.95rem 1\.15rem;/);
-  assert.match(css, /\.palette-dialog::backdrop\s*\{[^}]*-webkit-backdrop-filter:\s*blur\(4px\);[^}]*backdrop-filter:\s*blur\(4px\);/);
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?\.assistant-form \.btn,/);
+
+  const caseLinks = ruleBody(css, '.detail-dialog .case-links');
+  assert.ok(caseLinks, '.detail-dialog .case-links rule exists');
+  assert.match(caseLinks, /padding-left:\s*0;/);
+
+  const triggerSpan = ruleBody(css, '.detail-trigger span');
+  assert.ok(triggerSpan, '.detail-trigger span rule exists');
+  assert.match(triggerSpan, /margin-left:\s*\.3rem;/);
+
+  const backdrop = ruleBody(css, '.palette-dialog::backdrop');
+  assert.ok(backdrop, '.palette-dialog::backdrop rule exists');
+  assert.match(backdrop, /-webkit-backdrop-filter:\s*blur\(4px\);/);
+  assert.match(backdrop, /backdrop-filter:\s*blur\(4px\);/);
+
+  const reducedMotion = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/g) || [];
+  const assistantReduced = reducedMotion.find((block) => block.includes('.assistant-form .btn'));
+  assert.ok(assistantReduced, 'assistant reduced-motion block includes .assistant-form .btn');
+  assert.ok(assistantReduced.includes('.assistant-toggle'));
 
   const refresh = read('portfolio-refresh.css');
   assert.ok(!/\.stat-item\s*\{[^}]*transition:\s*none;/.test(refresh), 'stat-item must not suppress the fade-in reveal');
-  assert.match(refresh, /\.stat-item\s*\{[^}]*transition:\s*opacity \.45s ease, translate \.45s ease;/);
+  const statItem = ruleBody(refresh, '.stat-item');
+  assert.ok(statItem);
+  assert.match(statItem, /transition:\s*opacity \.45s ease, translate \.45s ease;/);
 });
 
-test('palette polish fixes', () => {
+test('A4 palette: groupHeaders emits each group header once for interleaved input', () => {
+  assert.strictEqual(typeof palette.groupHeaders, 'function');
+  assert.deepStrictEqual(
+    palette.groupHeaders([
+      { group: 'A' }, { group: 'B' }, { group: 'A' }, { group: 'C' }
+    ]),
+    [0, 1, 3]
+  );
+  assert.deepStrictEqual(
+    palette.groupHeaders([
+      { group: 'A' }, { group: 'A' }, { group: 'A' }
+    ]),
+    [0]
+  );
+  assert.deepStrictEqual(palette.groupHeaders([]), []);
+
+  // Interleaved filter result: score 2 label matches (A, B) followed by score 1 keyword matches (A, C).
+  const items = [
+    { group: 'A', label: 's one', keywords: 'x' },
+    { group: 'B', label: 's two', keywords: 'x' },
+    { group: 'A', label: 'gamma', keywords: 's' },
+    { group: 'C', label: 'delta', keywords: 's' }
+  ];
+  const filtered = palette.filterCommands('s', items);
+  assert.deepStrictEqual(filtered.map((i) => i.label), ['s one', 's two', 'gamma', 'delta']);
+  assert.deepStrictEqual(palette.groupHeaders(filtered), [0, 1, 3]);
+});
+
+test('A4 palette polish fixes', () => {
   const js = read('palette.js');
-  assert.ok(js.includes('.modal.show'));
-  assert.ok(js.includes('stopPropagation'));
-  assert.ok(js.includes('aria-expanded'));
-  assert.ok(js.includes('execCommand'));
-  assert.ok(js.includes('console.error(err)'));
+
+  const isLayerOpen = functionBody(js, 'isLayerOpen');
+  assert.ok(isLayerOpen.includes("document.querySelector('.modal.show')"));
+
+  const render = functionBody(js, 'render');
+  assert.ok(render.includes("input.setAttribute('aria-expanded', visible.length ? 'true' : 'false');"));
+  assert.ok(render.includes('groupHeaders(visible)'));
+
+  assert.ok(js.includes("event.stopPropagation();"));
+  assert.match(js, /key === 'Escape'\)\s*\{\s*event\.preventDefault\(\);\s*event\.stopPropagation\(\);\s*close\(\);/);
+
+  const runItem = functionBody(js, 'runItem');
+  assert.ok(runItem.includes('console.error(err)'));
+
+  const fallback = functionBody(js, 'copyEmailFallback');
+  assert.ok(fallback.includes("document.createElement('textarea')"));
+  assert.ok(fallback.includes("document.execCommand('copy')"));
+  assert.ok(fallback.includes('COPY_SUCCESS_MESSAGE'));
+  assert.ok(fallback.includes('COPY_FAILED_MESSAGE'));
+
+  const emailMatch = js.match(/var EMAIL = '([^']+)';/);
+  assert.ok(emailMatch, 'EMAIL constant exists');
+  assert.strictEqual(emailMatch[1], 'laxmikhilnani04@gmail.com');
+  assert.ok(js.includes("var COPY_SUCCESS_MESSAGE = 'Email copied';"));
+  assert.ok(js.includes("var COPY_FAILED_MESSAGE = 'Copy failed — email: laxmikhilnani04@gmail.com';"));
+  assert.ok(js.includes('Copy failed — email: ' + emailMatch[1]));
 
   const html = read('index.html');
-  assert.ok(html.includes('id="paletteInput"'));
-  assert.ok(html.includes('aria-label="Search commands"'));
+  assert.match(html, /id="paletteInput"[^>]*aria-label="Search commands"/);
+  assert.match(html, /id="paletteInput"[^>]*aria-expanded="false"/);
 });
 
-test('tour polish fixes', () => {
+test('A5 tour: guard keys, active guard, and layers above', () => {
   const js = read('tour.js');
-  assert.ok(js.includes('event.metaKey'));
-  assert.ok(js.includes('event.repeat'));
-  assert.match(js, /function next\(\)\s*\{[^}]*if \(!active\) return false;/);
-  assert.match(js, /function prev\(\)\s*\{[^}]*if \(!active\) return false;/);
-  assert.ok(js.includes('.modal.show'));
+
+  const onKeydown = functionBody(js, 'onKeydown');
+  assert.ok(onKeydown.includes('event.metaKey'));
+  assert.ok(onKeydown.includes('event.ctrlKey'));
+  assert.ok(onKeydown.includes('event.altKey'));
+  assert.ok(onKeydown.includes('event.repeat'));
+  assert.match(onKeydown, /if \(event\.metaKey \|\| event\.ctrlKey \|\| event\.altKey \|\| event\.repeat\) return;/);
+  assert.match(onKeydown, /else if \(key === 'Escape'\)\s*\{\s*if \(hasLayerAbove\(\)\) return;\s*event\.preventDefault\(\);\s*stop\(\);/);
+
+  const hasLayerAbove = functionBody(js, 'hasLayerAbove');
+  assert.ok(hasLayerAbove.includes("document.querySelector('.modal.show')"));
+  assert.ok(hasLayerAbove.includes("document.querySelector('dialog[open]')"));
+  assert.ok(hasLayerAbove.includes("document.getElementById('paletteDialog')"));
+  assert.ok(hasLayerAbove.includes("document.getElementById('assistantPanel')"));
+  assert.ok(hasLayerAbove.includes("assistant.classList.contains('open')"));
+  assert.ok(hasLayerAbove.includes("assistant.getAttribute('aria-hidden') === 'false'"));
+
+  assert.match(functionBody(js, 'next'), /^\s*if \(!active\) return false;/);
+  assert.match(functionBody(js, 'prev'), /^\s*if \(!active\) return false;/);
+
+  const api = globalThis.PORTFOLIO_TOUR;
+  assert.ok(api, 'PORTFOLIO_TOUR is registered');
+  assert.strictEqual(api.isActive(), false);
+  assert.strictEqual(api.next(), false);
+  assert.strictEqual(api.prev(), false);
 });
 
-test('progress polish fixes', () => {
+test('A6 progress: source checks for deep links, status text, focus and popover close', () => {
   const js = read('progress.js');
-  assert.ok(js.includes('parseCaseHash'));
-  assert.ok(js.includes("Object.defineProperty(API, 'state'"));
-  assert.ok(js.includes('apiIsComplete'));
-  assert.ok(js.includes('tabindex') || read('index.html').includes('tabindex="-1"'));
+
+  assert.ok(js.includes("' — explored'"));
+  assert.ok(js.includes("' — not explored'"));
+  const makeRow = functionBody(js, 'makeCheckRow');
+  assert.ok(makeRow.includes(".className = 'sr-only'"));
+  assert.ok(makeRow.includes("done ? ' — explored' : ' — not explored'"));
+
+  const setPopover = functionBody(js, 'setPopoverOpen');
+  assert.match(setPopover, /if \(open\)\s*\{[^}]*popover\.focus\(\);/);
+  assert.match(setPopover, /else\s*\{[^}]*chip\.focus\(\);/);
+  assert.ok(setPopover.includes("document.getElementById('progressChip')"));
+
+  const onClick = functionBody(js, 'onDocumentClick');
+  assert.ok(onClick.includes("closest('a[href]')"));
+  assert.match(onClick, /if \(link\) setPopoverOpen\(false\);/);
+
+  const init = functionBody(js, 'init');
+  assert.ok(init.includes("location.hash.indexOf('#case/') === 0"));
+  assert.ok(init.includes('root.PortfolioUI.parseCaseHash(location.hash)'));
+  assert.ok(init.includes('if (deepLinkedCase) markCase(deepLinkedCase);'));
+  assert.match(init, /render\(\);\s*maybeComplete\(\);/);
 
   const html = read('index.html');
   assert.match(html, /id="progressPopover"[^>]*tabindex="-1"/);
 });
 
-test('assistant polish fixes', () => {
+test('A6 progress: window API accessor and state behavior in Node', () => {
+  const api = globalThis.PORTFOLIO_PROGRESS;
+  assert.ok(api, 'PORTFOLIO_PROGRESS is registered');
+
+  const descriptor = Object.getOwnPropertyDescriptor(api, 'state');
+  assert.ok(descriptor, 'state descriptor exists');
+  assert.strictEqual(typeof descriptor.get, 'function', 'state is an accessor getter');
+  assert.strictEqual(descriptor.value, undefined, 'state is not a data property');
+
+  api.reset();
+  try {
+    assert.strictEqual(api.isComplete(), false);
+    assert.strictEqual(api.state.sections.length, 0);
+
+    for (const id of progress.SECTIONS) api.markSection(id);
+    for (const id of progress.LABS) api.markLab(id);
+
+    assert.strictEqual(api.isComplete(), true, 'no-arg isComplete checks current state');
+    assert.strictEqual(api.state.sections.length, 12);
+    assert.strictEqual(api.state.labs.length, 4);
+    assert.strictEqual(api.isComplete({}), false, 'explicit candidate still overrides state');
+    assert.strictEqual(progress.isComplete(api.state), true);
+
+    const copy = api.state;
+    copy.sections.push('__probe__');
+    assert.ok(!api.state.sections.includes('__probe__'), 'state getter returns a copy');
+  } finally {
+    api.reset();
+  }
+  assert.strictEqual(api.state.sections.length, 0);
+  assert.strictEqual(api.isComplete(), false);
+});
+
+test('A7 assistant: focus ordering, Escape layers and input clearing', () => {
   const js = read('assistant.js');
-  assert.ok(js.includes('.modal.show'));
+
+  const onKeydown = functionBody(js, 'onDocumentKeydown');
+  assert.ok(onKeydown.includes("document.querySelector('.modal.show')"));
+
+  const close = functionBody(js, 'close');
+  const revealIndex = close.indexOf("toggle.setAttribute('aria-expanded', 'false')");
+  const focusIndex = close.indexOf('toggle.focus()');
+  const hideAriaIndex = close.indexOf("panel.setAttribute('aria-hidden', 'true')");
+  const removeOpenIndex = close.indexOf("panel.classList.remove('open')");
+  assert.ok(revealIndex !== -1, 'close reveals toggle with aria-expanded=false');
+  assert.ok(focusIndex !== -1, 'close focuses toggle');
+  assert.ok(hideAriaIndex !== -1, 'close sets aria-hidden=true');
+  assert.ok(removeOpenIndex !== -1, 'close removes .open');
+  assert.ok(revealIndex < focusIndex, 'toggle is revealed before focus()');
+  assert.ok(focusIndex < hideAriaIndex, 'focus moves before aria-hidden=true');
+  assert.ok(focusIndex < removeOpenIndex, 'focus moves before .open is removed');
+
+  const ask = functionBody(js, 'ask');
+  assert.ok(!ask.includes("input.value = ''"), 'ask() does not clear the input');
 
   const clears = js.match(/input\.value\s*=\s*''/g) || [];
-  assert.strictEqual(clears.length, 1, 'input is cleared only in the form submit handler');
-  assert.match(js, /ask\(input\.value\);\s*input\.value = '';/);
+  assert.strictEqual(clears.length, 1, 'input is cleared once, in the submit handler');
+  const init = functionBody(js, 'init');
+  assert.match(init, /ask\(input\.value\);\s*input\.value = '';/);
+
+  const css = read('interactive.css');
+  const reduced = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?\n\}/g)
+    .find((block) => block.includes('.assistant-toggle'));
+  assert.ok(reduced.includes('.assistant-form .btn'));
+  assert.ok(reduced.includes('.assistant-toggle'));
 });
 
-test('contact form uses mailto and encodeURIComponent', () => {
+test('A8 contact form builds a mailto URL, shows the notice and resets', () => {
   const js = read('script.js');
-  assert.ok(js.includes('mailto:laxmikhilnani04@gmail.com'));
-  assert.ok(js.includes('encodeURIComponent'));
-  assert.ok(js.includes('Opening your email app to send the message…'));
+  const start = js.indexOf("const contactForm = document.getElementById('contactForm');");
+  const end = js.indexOf('// Email validation helper', start);
+  assert.ok(start !== -1 && end > start, 'contact form handler block found');
+  const handler = js.slice(start, end);
+
+  assert.ok(handler.includes('mailto:laxmikhilnani04@gmail.com'));
+  assert.ok(handler.includes('encodeURIComponent(subjectLine)'));
+  assert.ok(handler.includes('encodeURIComponent(bodyText)'));
+  assert.ok(
+    handler.includes("const bodyText = 'Name: ' + String(name) + '\\nEmail: ' + String(email) + '\\n\\n' + String(message);"),
+    'mailto body includes Name, Email and the message'
+  );
+  assert.match(handler, /window\.location\.href\s*=\s*mailtoHref;/);
+  assert.ok(handler.includes("showNotification('Opening your email app to send the message…', 'success')"));
+  assert.ok(handler.includes('this.reset();'));
+
+  // Existing validation stays intact.
+  assert.ok(handler.includes("showNotification('Please fill in all fields', 'error')"));
+  assert.ok(handler.includes("showNotification('Please enter a valid email address', 'error')"));
 });
 
-test('.dockerignore excludes dev docs, tests and SDD workspace', () => {
+test('A9 .dockerignore excludes dev docs, tests and SDD workspace', () => {
   const ignore = read('.dockerignore').split(/\r?\n/).map((line) => line.trim());
   for (const entry of ['docs/', 'tests/', '.superpowers/']) {
     assert.ok(ignore.includes(entry), `.dockerignore missing ${entry}`);

@@ -47,6 +47,8 @@
   ];
 
   var EMAIL = 'laxmikhilnani04@gmail.com';
+  var COPY_SUCCESS_MESSAGE = 'Email copied';
+  var COPY_FAILED_MESSAGE = 'Copy failed — email: laxmikhilnani04@gmail.com';
 
   var EXTERNAL_LINKS = [
     {
@@ -147,11 +149,11 @@
         copied = false;
       }
       if (area.parentNode) area.parentNode.removeChild(area);
-      toast(copied ? 'Email copied' : 'Copy failed — email: ' + EMAIL);
+      toast(copied ? COPY_SUCCESS_MESSAGE : COPY_FAILED_MESSAGE);
       return copied;
     } catch (err) {
       if (area && area.parentNode) area.parentNode.removeChild(area);
-      toast('Copy failed — email: ' + EMAIL);
+      toast(COPY_FAILED_MESSAGE);
       return false;
     }
   }
@@ -162,9 +164,9 @@
       if (clipboard && typeof clipboard.writeText === 'function') {
         var result = clipboard.writeText(EMAIL);
         if (result && typeof result.then === 'function') {
-          result.then(function () { toast('Email copied'); }, function () { copyEmailFallback(); });
+          result.then(function () { toast(COPY_SUCCESS_MESSAGE); }, function () { copyEmailFallback(); });
         } else {
-          toast('Email copied');
+          toast(COPY_SUCCESS_MESSAGE);
         }
         return;
       }
@@ -317,6 +319,23 @@
     }
   }
 
+  // Indices at which a group header should be rendered. Each group name is
+  // emitted at most once, even when filtering interleaves groups by score.
+  function groupHeaders(visibleItems) {
+    var entries = Array.isArray(visibleItems) ? visibleItems : [];
+    var seen = {};
+    var indices = [];
+    for (var i = 0; i < entries.length; i++) {
+      var item = entries[i];
+      if (!item) continue;
+      var name = item.group == null ? '' : String(item.group);
+      if (seen[name]) continue;
+      seen[name] = true;
+      indices.push(i);
+    }
+    return indices;
+  }
+
   function render(query) {
     if (typeof document === 'undefined') return;
     var list = document.getElementById('paletteList');
@@ -339,11 +358,12 @@
       return;
     }
 
-    var shownGroups = {};
+    var headerIndices = groupHeaders(visible);
+    var headerSet = {};
+    headerIndices.forEach(function (idx) { headerSet[idx] = true; });
+
     visible.forEach(function (item, index) {
-      var groupName = item.group == null ? '' : String(item.group);
-      if (!shownGroups[groupName]) {
-        shownGroups[groupName] = true;
+      if (headerSet[index]) {
         var group = document.createElement('li');
         group.className = 'palette-group';
         group.setAttribute('role', 'presentation');
@@ -551,7 +571,7 @@
   };
 
   root.PORTFOLIO_PALETTE = API;
-  if (typeof module !== 'undefined' && module.exports) module.exports = { filterCommands: filterCommands };
+  if (typeof module !== 'undefined' && module.exports) module.exports = { filterCommands: filterCommands, groupHeaders: groupHeaders };
 
   if (typeof window !== 'undefined' && typeof root.onSectionsLoaded === 'function') {
     root.onSectionsLoaded(init);
