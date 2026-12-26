@@ -4,6 +4,8 @@
 (function (root) {
   'use strict';
 
+  var VIEW_W = 780;
+
   function esc(value) {
     return String(value)
       .replace(/&/g, '&amp;')
@@ -13,19 +15,19 @@
 
   function svg(name, title, width, height, inner) {
     return '<svg class="diagram" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-labelledby="dg-title-' + name + '" xmlns="http://www.w3.org/2000/svg">' +
-      '<title id="dg-title-' + name + '">' + title + '</title>' +
+      '<title id="dg-title-' + name + '">' + esc(title) + '</title>' +
       '<defs><marker id="dg-arrow-' + name + '" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="var(--accent)"/></marker></defs>' +
       inner + '</svg>';
   }
 
   function textLines(cx, cy, lines) {
     var out = '';
-    var lineHeight = 13;
+    var lineHeight = 16;
     var start = cy - ((lines.length - 1) * lineHeight) / 2;
     for (var i = 0; i < lines.length; i++) {
       var item = lines[i];
       var text = typeof item === 'string' ? item : item.t;
-      var cls = typeof item === 'string' ? 'dg-text' : (item.cls || 'dg-sub');
+      var cls = typeof item === 'string' ? 'dg-text' : (item.cls || 'dg-text');
       out += '<text class="' + cls + '" x="' + cx + '" y="' + (start + i * lineHeight) + '" text-anchor="middle" dominant-baseline="middle">' + esc(text) + '</text>';
     }
     return out;
@@ -49,15 +51,41 @@
     return '<text class="dg-label" x="' + x + '" y="' + y + '">' + esc(text) + '</text>';
   }
 
-  // Horizontal chain of boxes with arrows between consecutive boxes.
-  function chain(name, x0, y, w, h, gap, items, accentIndexes) {
+  // Grid of boxes (up to perRow per row) with arrows between neighbours and
+  // wrap-around connectors that continue the flow from one row to the next.
+  function grid(name, items, opts) {
+    opts = opts || {};
+    var width = opts.width || VIEW_W;
+    var perRow = opts.perRow || Math.min(4, items.length);
+    var boxW = opts.boxW != null ? opts.boxW : (perRow >= 4 ? 172 : 224);
+    var gap = opts.gap != null ? opts.gap : (perRow >= 4 ? 20 : 24);
+    var cols = Math.min(perRow, items.length);
+    var startX = opts.startX != null ? opts.startX : Math.round((width - (cols * boxW + (cols - 1) * gap)) / 2);
+    var y0 = opts.y0 != null ? opts.y0 : 32;
+    var boxH = opts.boxH || 72;
+    var rowGap = opts.rowGap != null ? opts.rowGap : 48;
+    var accent = opts.accent || [];
+    var danger = opts.danger || [];
+    var rows = Math.ceil(items.length / perRow);
     var out = '';
-    for (var i = 0; i < items.length; i++) {
-      var x = x0 + i * (w + gap);
-      var accent = !!(accentIndexes && accentIndexes.indexOf(i) !== -1);
-      out += box(x, y, w, h, items[i], accent);
-      if (i < items.length - 1) {
-        out += arrow(name, x + w, y + h / 2, x + w + gap - 2, y + h / 2);
+
+    for (var r = 0; r < rows; r++) {
+      var rowItems = items.slice(r * perRow, (r + 1) * perRow);
+      var y = y0 + r * (boxH + rowGap);
+      for (var i = 0; i < rowItems.length; i++) {
+        var x = startX + i * (boxW + gap);
+        var index = r * perRow + i;
+        out += box(x, y, boxW, boxH, rowItems[i], accent.indexOf(index) !== -1, danger.indexOf(index) !== -1);
+        if (i < rowItems.length - 1) {
+          out += arrow(name, x + boxW, y + boxH / 2, x + boxW + gap - 2, y + boxH / 2);
+        }
+      }
+      if (r < rows - 1) {
+        var lastX = startX + (rowItems.length - 1) * (boxW + gap) + boxW / 2;
+        var firstX = startX + boxW / 2;
+        var midY = y + boxH + rowGap / 2;
+        var nextY = y + boxH + rowGap;
+        out += '<path class="dg-arrow" d="M ' + lastX + ' ' + (y + boxH) + ' L ' + lastX + ' ' + midY + ' L ' + firstX + ' ' + midY + ' L ' + firstX + ' ' + nextY + '" marker-end="url(#dg-arrow-' + name + ')"/>';
       }
     }
     return out;
@@ -65,7 +93,7 @@
 
   var DIAGRAMS = {
     nhitRag: function () {
-      var inner = chain('nhitRag', 18, 68, 128, 76, 20, [
+      var inner = grid('nhitRag', [
         ['Highway docs', 'contracts', 'regulations'],
         ['Ingest & chunk'],
         ['Embed'],
@@ -74,58 +102,60 @@
         ['LLM orchestration'],
         ['Validated', 'operational', 'metrics'],
         ['Power Automate', 'workflows']
-      ], [7]);
-      return svg('nhitRag', 'NHIT: domain-specific RAG pipeline with Power Automate', 1200, 210, inner);
+      ], { accent: [7] });
+      return svg('nhitRag', 'NHIT: domain-specific RAG pipeline with Power Automate', VIEW_W, 248, inner);
     },
 
     hclData: function () {
-      var inner = chain('hclData', 10, 68, 140, 76, 36, [
+      var inner = grid('hclData', [
         ['Source systems'],
-        ['Snowflake staging'],
+        ['Snowflake', 'staging'],
         ['Schemas &', 'warehouses'],
         ['PL/SQL procedures', '· triggers'],
         ['Python validation'],
         ['Production', 'datasets']
-      ], [5]);
-      return svg('hclData', 'HCL: Snowflake data warehouse and validation pipeline', 1040, 210, inner);
+      ], { perRow: 3, accent: [5] });
+      return svg('hclData', 'HCL: Snowflake data warehouse and validation pipeline', VIEW_W, 248, inner);
     },
 
     baseraaAlpr: function () {
-      var inner = chain('baseraaAlpr', 30, 52, 150, 68, 32, [
+      var name = 'baseraaAlpr';
+      var inner = grid(name, [
         ['Camera / video'],
         ['Detect plate', '(YOLO)'],
         ['Crop +', 'preprocess'],
         ['OCR', '(Tesseract)'],
         ['Plate text'],
         ['PARKQ parking flow']
-      ], [5]);
-      inner += labelStart(30, 152, 'Ad creatives');
-      inner += box(30, 166, 150, 60, ['Product brief']);
-      inner += arrow('baseraaAlpr', 180, 196, 210, 196);
-      inner += box(212, 166, 180, 60, ['Generative', 'ad creatives'], true);
-      return svg('baseraaAlpr', 'Baseraa: ANPR plate recognition and generative ad creatives', 1120, 250, inner);
+      ], { perRow: 3, accent: [5] });
+      inner += labelStart(30, 256, 'Ad creatives');
+      inner += box(30, 272, 224, 72, ['Product brief']);
+      inner += arrow(name, 254, 308, 276, 308);
+      inner += box(278, 272, 224, 72, ['Generative', 'ad creatives'], true);
+      return svg(name, 'Baseraa: ANPR plate recognition and generative ad creatives', VIEW_W, 368, inner);
     },
 
     humanizeiq: function () {
-      var inner = labelStart(30, 32, 'AI tutor');
-      inner += chain('humanizeiq', 30, 46, 220, 68, 80, [
+      var name = 'humanizeiq';
+      var inner = labelStart(30, 22, 'AI tutor');
+      inner += grid(name, [
         ['Student'],
         ['3D AI tutor', '"Aura"'],
         ['Google GenAI Studio', '+ HF Transformers']
-      ], [1]);
-      inner += labelStart(30, 152, 'Outreach');
-      inner += chain('humanizeiq', 30, 166, 176, 68, 34, [
+      ], { perRow: 3, accent: [1] });
+      inner += labelStart(30, 148, 'Outreach');
+      inner += grid(name, [
         ['Product +', 'LinkedIn profile'],
         ['Chained LLM', 'pipeline'],
         ['Tailored message'],
         ['Dify + n8n'],
         ['Outreach sent']
-      ], [4]);
-      return svg('humanizeiq', 'HumanizeIQ: 3D AI tutor and chained LLM outreach pipeline', 1080, 270, inner);
+      ], { perRow: 3, y0: 160, accent: [4] });
+      return svg(name, 'HumanizeIQ: 3D AI tutor and chained LLM outreach pipeline', VIEW_W, 376, inner);
     },
 
     infosysRag: function () {
-      var inner = chain('infosysRag', 14, 68, 132, 76, 28, [
+      var inner = grid('infosysRag', [
         ['Legal documents'],
         ['Chunk + embed'],
         ['Vector', 'knowledge base'],
@@ -133,168 +163,169 @@
         ['Prompt + LLM'],
         ['Compliance check'],
         ['Streamlit UI']
-      ], [6]);
-      return svg('infosysRag', 'Infosys: RAG pipeline for legal and compliance documents', 1120, 210, inner);
+      ], { accent: [6] });
+      return svg('infosysRag', 'Infosys: RAG pipeline for legal and compliance documents', VIEW_W, 248, inner);
     },
 
     firstImpression: function () {
-      var inner = chain('firstImpression', 20, 68, 160, 76, 40, [
+      var inner = grid('firstImpression', [
         ['Raw business data'],
         ['Python cleaning'],
         ['Snowflake'],
         ['Interactive', 'dashboards'],
         ['Business units']
-      ], [4]);
-      return svg('firstImpression', 'First Impression: business analytics dashboard pipeline', 1000, 210, inner);
+      ], { perRow: 3, accent: [4] });
+      return svg('firstImpression', 'First Impression: business analytics dashboard pipeline', VIEW_W, 248, inner);
     },
 
     metaCraftlab: function () {
-      var inner = chain('metaCraftlab', 40, 60, 220, 76, 80, [
+      var inner = grid('metaCraftlab', [
         ['SvelteKit', 'components'],
         ['REST APIs'],
         ['Backend services']
-      ], [2]);
-      inner += label(600, 172, 'Git workflow · Agile');
-      return svg('metaCraftlab', 'Meta Craftlab: SvelteKit frontend and backend services', 900, 220, inner);
+      ], { perRow: 3, accent: [2] });
+      inner += label(390, 132, 'Git workflow · Agile');
+      return svg('metaCraftlab', 'Meta Craftlab: SvelteKit frontend and backend services', VIEW_W, 152, inner);
     },
 
     missingPerson: function () {
-      var inner = chain('missingPerson', 34, 56, 152, 76, 28, [
+      var inner = grid('missingPerson', [
         ['IP cameras · RTSP'],
         ['Frame capture'],
         ['MTCNN face', 'detection'],
         ['FaceNet', 'embeddings'],
         ['Match vs', 'missing-person DB'],
         ['Alert + Flask', 'dashboard']
-      ], [5]);
-      inner += label(1010, 160, 'Dockerized · multi-threaded');
-      return svg('missingPerson', 'Missing person identification: face detection, embeddings and matching', 1120, 200, inner);
+      ], { perRow: 3, accent: [5] });
+      inner += label(638, 244, 'Dockerized · multi-threaded');
+      return svg('missingPerson', 'Missing person identification: face detection, embeddings and matching', VIEW_W, 260, inner);
     },
 
     macroForecast: function () {
-      var inner = chain('macroForecast', 20, 68, 150, 76, 36, [
+      var inner = grid('macroForecast', [
         ['African trade', 'datasets'],
         ['EDA & feature', 'engineering'],
         ['35+ ensemble', 'models'],
         ['Best model'],
         ['Streamlit app'],
         ['Scenario simulation']
-      ], [5]);
-      return svg('macroForecast', 'Macro forecast: African trade data and ensemble models', 1120, 210, inner);
+      ], { perRow: 3, accent: [5] });
+      return svg('macroForecast', 'Macro forecast: African trade data and ensemble models', VIEW_W, 248, inner);
     },
 
     complianceRag: function () {
-      var inner = chain('complianceRag', 10, 68, 150, 76, 36, [
+      var inner = grid('complianceRag', [
         ['Legal documents'],
         ['Vector', 'knowledge base'],
         ['Retrieval'],
         ['Generation prompts'],
         ['Compliance answer'],
         ['Full-stack UI']
-      ], [5]);
-      return svg('complianceRag', 'Compliance RAG: legal retrieval and answer generation', 1100, 210, inner);
+      ], { perRow: 3, accent: [5] });
+      return svg('complianceRag', 'Compliance RAG: legal retrieval and answer generation', VIEW_W, 248, inner);
     },
 
     blockchainEvents: function () {
-      var inner = chain('blockchainEvents', 40, 56, 140, 64, 30, [
+      var name = 'blockchainEvents';
+      var inner = grid(name, [
         ['Event record'],
         ['Hash'],
         ['Block'],
         ['Chain'],
         ['Verify portal']
-      ], [4]);
-      inner += labelStart(40, 160, 'Tampered path');
-      inner += box(40, 174, 140, 56, ['Tampered record'], false, true);
-      inner += arrow('blockchainEvents', 180, 202, 208, 202, true);
-      inner += box(210, 174, 140, 56, ['Hash mismatch'], false, true);
-      return svg('blockchainEvents', 'Blockchain event verification: hash chain and tamper detection', 960, 250, inner);
+      ], { perRow: 3, accent: [4] });
+      inner += labelStart(30, 256, 'Tampered path');
+      inner += box(30, 272, 224, 72, ['Tampered record'], false, true);
+      inner += arrow(name, 254, 308, 276, 308, true);
+      inner += box(278, 272, 224, 72, ['Hash mismatch'], false, true);
+      return svg(name, 'Blockchain event verification: hash chain and tamper detection', VIEW_W, 368, inner);
     },
 
     quizApp: function () {
-      var inner = chain('quizApp', 20, 68, 160, 76, 40, [
+      var inner = grid('quizApp', [
         ['React frontend'],
         ['REST API'],
         ['Python backend'],
         ['SQL schemas'],
         ['Live scoring +', 'leaderboards']
-      ], [4]);
-      return svg('quizApp', 'Quiz app: React frontend, Python backend and live leaderboards', 1000, 210, inner);
+      ], { perRow: 3, accent: [4] });
+      return svg('quizApp', 'Quiz app: React frontend, Python backend and live leaderboards', VIEW_W, 248, inner);
     },
 
     aiFinance: function () {
-      var inner = chain('aiFinance', 40, 56, 170, 70, 55, [
+      var inner = grid('aiFinance', [
         ['AI models'],
         ['Trading & risk', 'signals'],
         ['Risk control'],
         ['Business outcomes']
-      ], [3]);
-      inner += '<path class="dg-arrow" d="M 800 126 C 800 192, 125 192, 125 128" marker-end="url(#dg-arrow-aiFinance)"/>';
-      inner += label(462, 202, 'Governance feedback');
-      return svg('aiFinance', 'AI finance: models, risk control and governance feedback', 960, 220, inner);
+      ], { y0: 44, accent: [3] });
+      inner += '<path class="dg-arrow" d="M 678 116 C 678 172, 102 172, 102 120" marker-end="url(#dg-arrow-aiFinance)"/>';
+      inner += label(390, 198, 'Governance feedback');
+      return svg('aiFinance', 'AI finance: models, risk control and governance feedback', VIEW_W, 220, inner);
     },
 
     dewComputing: function () {
       var name = 'dewComputing';
-      var xs = [35, 275, 515, 755];
-      var w = 170;
-      var h = 76;
-      var y = 68;
+      var y = 44;
+      var h = 72;
+      var w = 172;
+      var gap = 20;
+      var x0 = 16;
       var cy = y + h / 2;
       var items = [['Cloud'], ['Dew layer'], ['Edge'], ['IoT devices']];
       var inner = '';
       for (var i = 0; i < items.length; i++) {
-        inner += box(xs[i], y, w, h, items[i], i === 1);
+        var x = x0 + i * (w + gap);
+        inner += box(x, y, w, h, items[i], i === 1);
         if (i < items.length - 1) {
-          var left = xs[i] + w;
-          var right = xs[i + 1];
-          inner += arrow(name, left, cy - 6, right - 2, cy - 6);
-          inner += arrow(name, right, cy + 6, left + 2, cy + 6);
+          inner += arrow(name, x + w, cy - 6, x + w + gap - 2, cy - 6);
+          inner += arrow(name, x + w + gap, cy + 6, x + w + 2, cy + 6);
         }
       }
-      return svg(name, 'Dew computing: cloud, dew layer, edge and IoT devices', 960, 210, inner);
+      return svg(name, 'Dew computing: cloud, dew layer, edge and IoT devices', VIEW_W, 160, inner);
     },
 
     eVoting: function () {
-      var inner = chain('eVoting', 20, 68, 160, 76, 40, [
+      var inner = grid('eVoting', [
         ['Voter'],
         ['Encrypted vote'],
         ['Distributed', 'ledger'],
         ['Consensus'],
         ['Verified tally']
-      ], [4]);
-      return svg('eVoting', 'E-voting: encrypted vote, distributed ledger and verified tally', 1000, 210, inner);
+      ], { perRow: 3, accent: [4] });
+      return svg('eVoting', 'E-voting: encrypted vote, distributed ledger and verified tally', VIEW_W, 248, inner);
     },
 
     patentSecurity: function () {
-      var inner = chain('patentSecurity', 30, 68, 180, 76, 60, [
+      var inner = grid('patentSecurity', [
         ['Website traffic'],
         ['AI vulnerability', 'detection'],
         ['Threat', 'classification'],
         ['Automated', 'mitigation']
-      ], [3]);
-      return svg('patentSecurity', 'Patent: AI-driven web vulnerability detection and mitigation', 960, 210, inner);
+      ], { accent: [3] });
+      return svg('patentSecurity', 'Patent: AI-driven web vulnerability detection and mitigation', VIEW_W, 140, inner);
     },
 
     educationPath: function () {
-      var inner = chain('educationPath', 30, 68, 200, 76, 40, [
+      var inner = grid('educationPath', [
         [{ t: '2022', cls: 'dg-label' }, 'B.Tech CSE'],
         [{ t: '2024', cls: 'dg-label' }, 'IEEE Vice Chair'],
         [{ t: '2025', cls: 'dg-label' }, 'CSI Lead'],
-        [{ t: '2026', cls: 'dg-label' }, 'Graduate · CGPA 8.47']
-      ], [3]);
-      return svg('educationPath', 'Education and leadership path from 2022 to 2026', 980, 210, inner);
+        [{ t: '2026', cls: 'dg-label' }, 'Graduate ·', 'CGPA 8.47']
+      ], { accent: [3] });
+      return svg('educationPath', 'Education and leadership path from 2022 to 2026', VIEW_W, 140, inner);
     },
 
     anpr: function () {
-      var inner = chain('anpr', 10, 68, 150, 76, 32, [
+      var inner = grid('anpr', [
         ['Input frame'],
         ['YOLOv5 ONNX', 'plate detection'],
         ['Crop plate'],
         ['Preprocess'],
         ['Tesseract OCR'],
         ['Plate text']
-      ], [5]);
-      return svg('anpr', 'ANPR: YOLOv5 ONNX plate detection and Tesseract OCR', 1080, 210, inner);
+      ], { perRow: 3, accent: [5] });
+      return svg('anpr', 'ANPR: YOLOv5 ONNX plate detection and Tesseract OCR', VIEW_W, 248, inner);
     }
   };
 
