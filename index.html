@@ -39,6 +39,7 @@
         <a href="#certificates" class="nav-link">Certs</a>
         <a href="#contact"      class="nav-link">Contact</a>
       </div>
+      <button type="button" id="paletteTrigger" class="nav-icon-btn" aria-label="Open command palette" title="Command palette (⌘K)">⌘K</button>
       <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
         <i class="fas fa-moon"></i>
       </button>
@@ -147,6 +148,10 @@
     </div>
   </div>
 
+  <dialog id="paletteDialog" class="palette-dialog" aria-label="Command palette">
+    <input id="paletteInput" type="text" placeholder="Jump to a section, case study or action…" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+    <ul id="paletteList" role="listbox" aria-label="Commands"></ul>
+  </dialog>
   <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">
     <div class="detail-head">
       <span id="detailKicker" class="detail-kicker">CASE STUDY</span>
@@ -169,5 +174,6 @@
   <script src="motion.js"></script>
   <script src="case-studies.js"></script>
   <script src="labs.js"></script>
+  <script src="palette.js"></script>
 </body>
 </html>
