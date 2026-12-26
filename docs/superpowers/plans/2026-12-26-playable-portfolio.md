@@ -1034,7 +1034,7 @@ test('index.html loads data, script.js, motion.js and case-studies.js in order a
   const order = ['data/case-studies.js', 'data/diagrams.js', 'script.js', 'motion.js', 'case-studies.js'];
   let last = -1;
   for (const s of order) {
-    const i = html.indexOf(s);
+    const i = html.indexOf(s, last + 1);
     assert.ok(i > last, `${s} present and in order`);
     last = i;
   }
