@@ -21,6 +21,7 @@
 
   var welcomeRendered = false;
   var pendingTimer = null;
+  var requestSeq = 0;
 
   function normalize(text) {
     return String(text == null ? '' : text)
@@ -255,6 +256,7 @@
 
   function reset() {
     if (typeof document === 'undefined') return false;
+    requestSeq++;
     if (pendingTimer !== null) {
       root.clearTimeout(pendingTimer);
       pendingTimer = null;
@@ -285,13 +287,17 @@
     var entry = match(value, root.ASSISTANT_KB || []);
     var delay = prefersReducedMotion() ? 0 : TYPING_DELAY;
 
-    pendingTimer = root.setTimeout(function () {
-      pendingTimer = null;
+    requestSeq++;
+    var requestId = requestSeq;
+    var timerId = root.setTimeout(function () {
+      if (pendingTimer === timerId) pendingTimer = null;
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+      if (requestId !== requestSeq) return;
       if (entry) appendAnswer(entry.answer, entry.links);
       else appendAnswer(FALLBACK, FALLBACK_LINKS, { topics: 3 });
       scrollMessages();
     }, delay);
+    pendingTimer = timerId;
 
     scrollMessages();
     if (input && typeof input.focus === 'function') input.focus();

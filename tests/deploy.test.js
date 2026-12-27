@@ -29,7 +29,7 @@ function escapeRegExp(value) {
 
 test('_config.yml excludes dev files while CNAME stays served', () => {
   const config = read('_config.yml');
-  const excludes = ['tests', 'docs', '.superpowers', 'README.md', 'Dockerfile', '.dockerignore', 'nginx.conf', '.gitignore', '.vscode'];
+  const excludes = ['tests', 'docs', '.superpowers', 'README.md', 'Dockerfile', '.dockerignore', 'nginx.conf', '.gitignore', '.vscode', 'Proof Submission - Laxmi'];
   for (const entry of excludes) {
     assert.match(
       config,
@@ -104,15 +104,56 @@ test('portfolio-refresh.css caps portrait labels at 300px on mobile', () => {
   assert.match(labelRule[1], /max-width:\s*300px;/);
 });
 
+test('portfolio-refresh.css portrait label has gap and wraps its spans', () => {
+  const refresh = read('portfolio-refresh.css');
+  const labelRule = ruleBody(refresh, '.portrait-label');
+  assert.ok(labelRule, '.portrait-label rule exists');
+  assert.match(labelRule, /gap:\s*\.75rem;/);
+  assert.match(labelRule, /flex-wrap:\s*wrap;/);
+});
+
+test('portfolio-refresh.css switches hero stats to two columns at 1024px and below', () => {
+  const refresh = read('portfolio-refresh.css');
+  const block = refresh.match(/@media \(max-width: 1024px\)\s*\{([\s\S]*?)\n\}/);
+  assert.ok(block, '@media (max-width: 1024px) block exists');
+  const stats = block[1].match(/\.hero-stats\s*\{([^}]*)\}/);
+  assert.ok(stats, '.hero-stats rule exists in 1024px block');
+  assert.match(stats[1], /grid-template-columns:\s*repeat\(2,\s*1fr\);/);
+  assert.match(stats[1], /gap:\s*1rem 0;/);
+
+  const lastChild = block[1].match(/\.hero-stats \.stat-item:last-child\s*\{([^}]*)\}/);
+  assert.ok(lastChild);
+  assert.match(lastChild[1], /grid-column:\s*1 \/ -1;/);
+  assert.match(lastChild[1], /border-right:\s*0;/);
+
+  const odd = block[1].match(/\.hero-stats \.stat-item:nth-child\(odd\)\s*\{([^}]*)\}/);
+  assert.ok(odd);
+  assert.match(odd[1], /padding-left:\s*0;/);
+
+  const even = block[1].match(/\.hero-stats \.stat-item:nth-child\(even\)\s*\{([^}]*)\}/);
+  assert.ok(even);
+  assert.match(even[1], /border-right:\s*0;/);
+
+  const idx1024 = refresh.indexOf('@media (max-width: 1024px)');
+  const idx768 = refresh.indexOf('@media (max-width: 768px)');
+  assert.ok(idx1024 !== -1 && idx1024 < idx768, '1024px block precedes the 768px block');
+});
+
 test('assistant.js tracks and clears the pending typing timer on reset', () => {
   const js = read('assistant.js');
   assert.match(js, /var pendingTimer = null;/);
+  assert.match(js, /var requestSeq = 0;/);
 
   const ask = functionBody(js, 'ask');
-  assert.match(ask, /pendingTimer = root\.setTimeout\(function \(\) \{/);
-  assert.match(ask, /pendingTimer = null;/);
+  assert.match(ask, /requestSeq\+\+;/);
+  assert.match(ask, /var requestId = requestSeq;/);
+  assert.match(ask, /var timerId = root\.setTimeout\(function \(\) \{/);
+  assert.match(ask, /if \(pendingTimer === timerId\) pendingTimer = null;/);
+  assert.match(ask, /if \(requestId !== requestSeq\) return;/);
+  assert.match(ask, /pendingTimer = timerId;/);
 
   const reset = functionBody(js, 'reset');
+  assert.match(reset, /requestSeq\+\+;/);
   assert.match(reset, /if \(pendingTimer !== null\)\s*\{/);
   assert.match(reset, /root\.clearTimeout\(pendingTimer\);/);
   assert.match(reset, /pendingTimer = null;/);
@@ -133,6 +174,13 @@ test('assistant knowledge base resolves nagpur to location and strengths agrees 
 
   assert.ok(strengths.answer.includes('engineering experience across 7 roles on the portfolio'));
   assert.ok(!strengths.answer.includes('engineering experience across 6 roles'));
+
+  const patent = KB.find((entry) => entry.id === 'patent');
+  assert.ok(patent.keywords.includes('patent published'), 'patent entry has the multi-word keyword');
+  assert.ok(patent.keywords.includes('published patent'), 'patent entry keeps published patent');
+  assert.strictEqual(match('is the patent published', KB).id, 'patent');
+  assert.strictEqual(match('is her patent published', KB).id, 'patent');
+  assert.strictEqual(match('what has she published', KB).id, 'research');
 });
 
 test('interactive.css assistant topic chips use the surface token', () => {

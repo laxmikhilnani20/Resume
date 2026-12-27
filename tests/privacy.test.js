@@ -1,21 +1,40 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const { read } = require('./helpers');
+const fs = require('node:fs');
+const path = require('node:path');
+const zlib = require('node:zlib');
+const { read, exists, ROOT } = require('./helpers');
 
-const PHONE_RE = /82378|8237841489/;
+const PHONE_RE = /82378|8237841489|\+91|tel:/;
 
 test('phone number is removed from contact section, assistant knowledge and docs', () => {
+  const sectionFiles = fs.readdirSync(path.join(ROOT, 'sections'))
+    .filter((file) => file.endsWith('.html'))
+    .sort()
+    .map((file) => 'sections/' + file);
+  assert.ok(sectionFiles.length >= 12, 'all section partials scanned');
+
   const files = [
-    'sections/contact.html',
-    'data/assistant-knowledge.js',
     'index.html',
     'script.js',
+    ...sectionFiles,
+    'cards.css',
+    'portfolio-refresh.css',
+    'interactive.css',
+    'data/assistant-knowledge.js',
+    'data/case-studies.js',
+    'data/diagrams.js',
+    'resume.html',
+    '_config.yml',
     'docs/superpowers/specs/2026-12-26-playable-portfolio-design.md',
     'docs/superpowers/plans/2026-12-26-playable-portfolio.md'
   ];
   for (const file of files) {
-    assert.ok(!PHONE_RE.test(read(file)), `${file} still contains the phone number`);
+    const contents = read(file);
+    assert.ok(!/82378|8237841489|\+91/.test(contents), `${file} still contains the phone number`);
+    assert.ok(!contents.includes('tel:'), `${file} still contains a tel: link`);
   }
+
   const contact = read('sections/contact.html');
   assert.ok(!contact.includes('tel:'), 'no tel: link');
   assert.ok(!contact.includes('<h4>Phone</h4>'), 'no Phone block');
@@ -35,11 +54,6 @@ test('assistant still answers phone questions with email only', () => {
   assert.ok(!/82378|\+91/.test(avail.answer));
 });
 
-const fs = require('node:fs');
-const path = require('node:path');
-const zlib = require('node:zlib');
-const { exists, ROOT } = require('./helpers');
-
 test('resume HTML source and regenerated PDF contain no phone number', () => {
   assert.ok(exists('resume.html'), 'resume.html exists');
   const src = read('resume.html');
@@ -52,17 +66,19 @@ test('resume HTML source and regenerated PDF contain no phone number', () => {
   const buf = fs.readFileSync(path.join(ROOT, 'Laxmi_Khilnani_Resume.pdf'));
   assert.strictEqual(buf.subarray(0, 5).toString('latin1'), '%PDF-');
   const latin1 = buf.toString('latin1');
-  assert.ok(!latin1.includes('82378'), 'raw PDF contains no phone digits');
+  const hasPhone = (text) => text.includes('82378') || text.includes('+91');
+  assert.ok(!hasPhone(latin1), 'raw PDF contains no phone digits');
+  assert.ok(!latin1.includes('tel:'), 'raw PDF contains no tel: link');
 
   let foundPhone = false;
   const re = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
   let m;
   while ((m = re.exec(latin1)) !== null) {
     const chunk = Buffer.from(m[1], 'latin1');
-    if (chunk.toString('latin1').includes('82378')) foundPhone = true;
+    if (hasPhone(chunk.toString('latin1'))) foundPhone = true;
     try {
       const inflated = zlib.inflateSync(chunk);
-      if (inflated.toString('latin1').includes('82378')) foundPhone = true;
+      if (hasPhone(inflated.toString('latin1'))) foundPhone = true;
     } catch (err) {
       /* not a Flate stream */
     }

@@ -336,6 +336,8 @@ body[data-theme="dark"] .navbar {
 
 .portrait-label {
   margin-bottom: .75rem;
+  gap: .75rem;
+  flex-wrap: wrap;
 }
 
 .portrait-label span {
@@ -736,6 +738,20 @@ a:focus-visible {
   }
   .hero-image {
     order: 0;
+  }
+  .hero-stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 0;
+  }
+  .hero-stats .stat-item:last-child {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
+  .hero-stats .stat-item:nth-child(odd) {
+    padding-left: 0;
+  }
+  .hero-stats .stat-item:nth-child(even) {
+    border-right: 0;
   }
 }
 

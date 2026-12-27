@@ -478,6 +478,7 @@
         'patent',
         'patents',
         'published patent',
+        'patent published',
         'inventor',
         'invention',
         'website security',
