@@ -55,3 +55,25 @@ test('skills: Data & Analytics is the first, featured, full-width card', () => {
   assert.ok(read('cards.css').includes('.skill-card--featured'));
   assert.ok(read('cards.css').includes('grid-column: 1 / -1'));
 });
+
+test('experience cards have meta rows with dates and definitions', () => {
+  const html = read('sections/experience.html');
+  assert.strictEqual((html.match(/class="card-meta"/g) || []).length, 7);
+  assert.strictEqual((html.match(/class="card-definition"/g) || []).length, 7);
+  assert.ok(!html.includes('timeline-date">October 2026 – Present</span></div>'), 'date moved out of header');
+});
+
+test('project cards use Font Awesome icon tiles instead of emoji', () => {
+  const html = read('sections/projects.html');
+  assert.strictEqual((html.match(/<div class="project-icon-area"><i class="fas fa-[a-z-]+"><\/i><\/div>/g) || []).length, 6);
+  assert.strictEqual((html.match(/class="card-meta"/g) || []).length, 6);
+  for (const emoji of ['🔍', '📈', '⚖️', '🔗', '🚗', '🎯']) {
+    assert.ok(!html.includes(emoji), `emoji ${emoji} should be replaced`);
+  }
+});
+
+test('research cards have meta rows with a status', () => {
+  const html = read('sections/research.html');
+  assert.strictEqual((html.match(/class="card-meta"/g) || []).length, 4);
+  assert.ok(html.includes('card-status'));
+});
