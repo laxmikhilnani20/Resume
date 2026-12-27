@@ -86,3 +86,13 @@ test('achievements, education, leadership and volunteering have meta rows', () =
   assert.strictEqual((read('sections/leadership.html').match(/class="card-meta"/g) || []).length, 2);
   assert.strictEqual((read('sections/volunteering.html').match(/class="card-meta"/g) || []).length, 1);
 });
+
+test('certificates and contact are structured', () => {
+  const certs = read('sections/certificates.html');
+  assert.strictEqual((certs.match(/class="card-meta"/g) || []).length, 22);
+  const contact = read('sections/contact.html');
+  assert.ok(!contact.includes('<h4'), 'no h4 headings in contact');
+  assert.strictEqual((contact.match(/class="contact-label"/g) || []).length, 6);
+  assert.strictEqual((contact.match(/class="contact-item"/g) || []).length, 6);
+  assert.ok(contact.includes('class="contact-form-title"'));
+});
