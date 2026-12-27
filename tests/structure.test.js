@@ -24,3 +24,34 @@ test('hero CSS defines the spec list and five-column stats', () => {
   assert.ok(css.includes('.status-dot'));
   assert.ok(css.includes('repeat(5, 1fr)'));
 });
+
+test('cards.css is linked and defines the shared card anatomy', () => {
+  const html = read('index.html');
+  const p = html.indexOf('portfolio-refresh.css');
+  const c = html.indexOf('cards.css');
+  const i = html.indexOf('interactive.css');
+  assert.ok(p !== -1 && c > p && i > c, 'cards.css loads between portfolio-refresh.css and interactive.css');
+  const css = read('cards.css');
+  for (const sel of ['.card-meta', '.card-index', '.card-type', '.card-definition', '.card-facts', '[data-case] > .detail-trigger']) {
+    assert.ok(css.includes(sel), `cards.css defines ${sel}`);
+  }
+  assert.match(css, /\[data-case\]\s*>\s*\.detail-trigger\s*\{[^}]*margin-top:\s*auto/);
+  assert.match(css, /\[data-case\]\s*\{[^}]*flex-direction:\s*column/);
+});
+
+test('about cards have meta rows, definitions and fact chips', () => {
+  const html = read('sections/about.html');
+  assert.strictEqual((html.match(/class="card-meta"/g) || []).length, 3);
+  assert.strictEqual((html.match(/class="card-definition"/g) || []).length, 3);
+  assert.strictEqual((html.match(/class="card-facts"/g) || []).length, 3);
+});
+
+test('skills: Data & Analytics is the first, featured, full-width card', () => {
+  const html = read('sections/skills.html');
+  const titles = [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(m => m[1]);
+  assert.strictEqual(titles[0], 'Data &amp; Analytics');
+  assert.ok(html.includes('skill-card--featured'));
+  assert.strictEqual((html.match(/class="card-meta"/g) || []).length, 7);
+  assert.ok(read('cards.css').includes('.skill-card--featured'));
+  assert.ok(read('cards.css').includes('grid-column: 1 / -1'));
+});

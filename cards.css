@@ -1,0 +1,100 @@
+/* =========================================================
+   Unified card system
+   Shared anatomy for every section card:
+   meta row · definition · body · fact chips · pinned footer.
+   Colors come from the Editorial Lab tokens in portfolio-refresh.css
+   so light and dark themes stay in sync.
+   ========================================================= */
+
+[data-case] {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: .7rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-index {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.card-type {
+  color: var(--accent);
+}
+
+.card-status {
+  color: var(--ink-2);
+}
+
+.card-count {
+  color: var(--ink-2);
+}
+
+.card-definition {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0 0 .9rem;
+}
+
+.card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: 1rem;
+}
+
+.card-facts span {
+  font-family: var(--font-mono);
+  font-size: .64rem;
+  letter-spacing: .04em;
+  padding: .28rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+[data-case] > .detail-trigger {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+[data-case] > .detail-trigger span {
+  margin-left: 0;
+}
+
+.project-card > .detail-trigger {
+  margin: auto 1.75rem 1.4rem;
+  width: auto;
+  align-self: stretch;
+}
+
+.skill-card--featured {
+  grid-column: 1 / -1;
+}
