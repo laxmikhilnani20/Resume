@@ -596,7 +596,7 @@
         'reach out',
         'nagpur'
       ],
-      answer: "You can reach Laxmi by email at laxmikhilnani04@gmail.com or by phone at +91 82378 41489. She is based in Nagpur, India, and is also on LinkedIn, GitHub and Google Scholar.",
+      answer: "You can reach Laxmi by email at laxmikhilnani04@gmail.com. She is based in Nagpur, India, and is also on LinkedIn, GitHub and Google Scholar.",
       links: [
         { label: 'Email laxmikhilnani04@gmail.com', href: 'mailto:laxmikhilnani04@gmail.com' },
         { label: 'LinkedIn', href: 'https://www.linkedin.com/in/laxmi-khilnani20' },
@@ -624,7 +624,7 @@
         'research collaborations',
         'collaboration'
       ],
-      answer: "Yes. Laxmi is open to full-time roles, internships and research collaborations. You can reach her at laxmikhilnani04@gmail.com or +91 82378 41489, and her résumé is available as a PDF on the portfolio.",
+      answer: "Yes. Laxmi is open to full-time roles, internships and research collaborations. You can reach her at laxmikhilnani04@gmail.com, and her résumé is available as a PDF on the portfolio.",
       links: [
         { label: 'Go to Contact', section: 'contact' },
         { label: 'Download résumé', href: 'Laxmi_Khilnani_Resume.pdf' }

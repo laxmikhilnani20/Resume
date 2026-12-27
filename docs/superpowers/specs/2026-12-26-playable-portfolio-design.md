@@ -438,7 +438,7 @@ Legacy variables used by `style.css` (`--bg-primary`, `--bg-secondary`, `--bg-te
 
 ### 7.11 Content map (facts to write from)
 
-**Latest resume facts:** CS graduate, CGPA 8.47/10.0, 6 engineering roles, Nagpur, India, laxmikhilnani04@gmail.com, +91 82378 41489.
+**Latest resume facts:** CS graduate, CGPA 8.47/10.0, 6 engineering roles, Nagpur, India, laxmikhilnani04@gmail.com (phone removed from the public site).
 
 **Experience (site has 7; resume has 6 + Meta Craftlab kept):**
 

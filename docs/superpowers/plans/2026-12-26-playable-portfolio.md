@@ -1678,7 +1678,7 @@ Create exactly these 30 entries (ids listed in the test plus `project-*`), with 
 - `leadership` — CSI Lead (200+ students trained; workshops, hackathons) and IEEE Vice Chair (+40% student participation across regional events), SIT Nagpur
 - `volunteering` — Kara Foundation, Nagpur, Jul–Nov 2024, 120+ hours; Fight Against Drugs, Women Safety & Empowerment, Food Donation Drive
 - `awards` — Best Student Award (SIT Nagpur, AY 2025–26), ACM Hack-O-Week 3.0 (1st position), Tech-Kruti 2K25 Krutiverse Hackathon
-- `contact` — email laxmikhilnani04@gmail.com, phone +91 82378 41489, LinkedIn, GitHub, Google Scholar, Nagpur
+- `contact` — email laxmikhilnani04@gmail.com, LinkedIn, GitHub, Google Scholar, Nagpur
 - `availability` — open to full-time roles, internships and research collaborations; contact details
 - `resume` — one-page résumé PDF link `Laxmi_Khilnani_Resume.pdf`
 
