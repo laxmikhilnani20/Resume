@@ -20,6 +20,7 @@
   var TYPING_DELAY = 450;
 
   var welcomeRendered = false;
+  var pendingTimer = null;
 
   function normalize(text) {
     return String(text == null ? '' : text)
@@ -254,6 +255,10 @@
 
   function reset() {
     if (typeof document === 'undefined') return false;
+    if (pendingTimer !== null) {
+      root.clearTimeout(pendingTimer);
+      pendingTimer = null;
+    }
     var messages = document.getElementById('assistantMessages');
     if (messages) {
       while (messages.firstChild) messages.removeChild(messages.firstChild);
@@ -280,7 +285,8 @@
     var entry = match(value, root.ASSISTANT_KB || []);
     var delay = prefersReducedMotion() ? 0 : TYPING_DELAY;
 
-    root.setTimeout(function () {
+    pendingTimer = root.setTimeout(function () {
+      pendingTimer = null;
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
       if (entry) appendAnswer(entry.answer, entry.links);
       else appendAnswer(FALLBACK, FALLBACK_LINKS, { topics: 3 });

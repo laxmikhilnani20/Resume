@@ -788,7 +788,7 @@ git commit -m "feat: structure certificate cards and contact section"
 - Create: `tests/contact-assistant.test.js`
 
 **Interfaces:**
-- Produces: `.contact-info` single-column list of 6 compact `.contact-item` rows, each with `.contact-icon`, `<h3 class="contact-label">`, and one line (`.contact-link` or, for Location & Status, `.contact-value` + `.availability-status`). No filler `<p>` descriptions.
+- Produces: `.contact-info` single-column list of 6 compact `.contact-item` rows, each with `.contact-icon`, `<h3 class="contact-label">`, and one line (`.contact-link` or, for Location & Status, `.contact-details .contact-value` + `.availability-status`). No filler `<p>` descriptions.
 
 - [ ] **Step 1: Write the failing test `tests/contact-assistant.test.js`**
 
@@ -858,7 +858,7 @@ Replace the whole `.contact-info` block with:
             <a href="Laxmi_Khilnani_Resume.pdf" class="contact-link" download>Download PDF →</a>
           </div>
         </div>
-        <div class="contact-item contact-item--status">
+        <div class="contact-item">
           <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
           <div class="contact-details">
             <h3 class="contact-label">Location &amp; Status</h3>
@@ -906,12 +906,12 @@ Replace the whole `.contact-info` block with:
   color: var(--accent);
   text-decoration: underline;
 }
-.contact-value {
+.contact-details .contact-value {
   margin: 0;
   font-size: .9rem;
   color: var(--ink-2);
 }
-.contact-item--status {
+.contact-info > .contact-item:last-child {
   border-bottom: 0;
 }
 ```

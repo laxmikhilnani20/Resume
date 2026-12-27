@@ -596,8 +596,7 @@
         'github',
         'google scholar',
         'scholar',
-        'reach out',
-        'nagpur'
+        'reach out'
       ],
       answer: "You can reach Laxmi by email at laxmikhilnani04@gmail.com. She is based in Nagpur, India, and is also on LinkedIn, GitHub and Google Scholar.",
       links: [
@@ -665,7 +664,7 @@
         'good candidate',
         'best fit'
       ],
-      answer: "Laxmi combines hands-on AI engineering with data analytics. She has engineering experience across 6 roles, including her current role as Graduate Engineer Trainee (AI Engineering) at NHIT, and has authored 3 IEEE research papers plus a published patent. She graduated with a CGPA of 8.47/10.0 and holds AWS Certified AI Practitioner and IBM Data Science Professional certifications. She also served as CSI Lead and IEEE Vice Chair at SIT Nagpur.",
+      answer: "Laxmi combines hands-on AI engineering with data analytics. She has engineering experience across 7 roles on the portfolio, including her current role as Graduate Engineer Trainee (AI Engineering) at NHIT, and has authored 3 IEEE research papers plus a published patent. She graduated with a CGPA of 8.47/10.0 and holds AWS Certified AI Practitioner and IBM Data Science Professional certifications. She also served as CSI Lead and IEEE Vice Chair at SIT Nagpur.",
       links: [
         { label: 'See technical depth', case: 'about:technical' },
         { label: 'Open the NHIT case study', case: 'experience:nhit' },

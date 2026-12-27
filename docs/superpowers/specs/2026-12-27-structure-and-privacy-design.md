@@ -126,7 +126,7 @@ Every card in the affected sections gets a `.card-meta` row: `<span class="card-
 | `sections/leadership.html` | 2 | Move `.leadership-duration` into a `.card-meta` row (`01 Leadership` + duration), add `.card-meta` to IEEE card too. |
 | `sections/volunteering.html` | 1 | Move `.volunteering-duration` into a `.card-meta` row (`01 Volunteering` + duration). |
 | `sections/certificates.html` | 22 | Add `.card-meta` to every certificate card: index `01`..`22`, type `Certification` / `Internship` / `Award` matching `cert-type-cert` / `cert-type-intern` / `cert-type-award`. Keep existing title, issuer/date/id lines and buttons. |
-| `sections/contact.html` | 6 items + form | Phone removed (Task 1). Change every `<h4>` to `<h3 class="contact-label">` (fixes Lighthouse heading-order). Add `<h3 class="contact-form-title">Send a message</h3>` above the form. Style `.contact-label` and `.contact-form-title` in `cards.css` (mono uppercase `.66rem` accent for labels; display serif 1.5rem for form title). |
+| `sections/contact.html` | 6 items + form | Phone removed (Task 1). Change every `<h4>` to `<h3 class="contact-label">` (fixes Lighthouse heading-order). Add `<h3 class="contact-form-title">Send a message</h3>` above the form. Style `.contact-label` and `.contact-form-title` in `cards.css` (mono uppercase `.66rem` accent for labels; display serif 1.6rem for form title). |
 
 ### Remaining CSS adjustments (in `cards.css`)
 
@@ -159,7 +159,7 @@ After the card pass was rendered, Laxmi gave two more notes:
   - Google Scholar: `View profile →`
   - Résumé: `Download PDF →`
   - Location & Status: `<p class="contact-value">Nagpur, Maharashtra, India</p>` + `<span class="availability-status">Available for Full-time Roles</span>`
-- `cards.css` overrides: `.contact-icon { flex: 0 0 38px; margin-bottom: 0; }`, `.contact-details` flex column, `.contact-link` `.95rem` 600 `var(--ink)`, `.contact-value`, `.contact-item--status { border-bottom: 0; }`.
+- `cards.css` overrides: `.contact-icon { flex: 0 0 38px; margin-bottom: 0; }`, `.contact-details` flex column, `.contact-link` `.95rem` 600 `var(--ink)`, `.contact-details .contact-value`, `.contact-info > .contact-item:last-child { border-bottom: 0; }` (the last row has no divider; every row keeps the shared `.contact-item` class).
 
 Exact markup and CSS are in Task 8 of `docs/superpowers/plans/2026-12-27-structure-and-privacy.md`.
 

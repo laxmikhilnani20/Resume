@@ -423,7 +423,7 @@ window.onSectionsLoaded(function () {
         const startTime = performance.now();
         
         function updateCounter(currentTime) {
-            const elapsed = currentTime - startTime;
+            const elapsed = Math.max(0, currentTime - startTime);
             const progress = Math.min(elapsed / duration, 1);
             
             // Use easing function for smooth animation

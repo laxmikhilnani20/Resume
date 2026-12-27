@@ -790,6 +790,10 @@ a:focus-visible {
   .hero-image .profile-ring {
     max-width: 300px;
   }
+  .portrait-label,
+  .portrait-caption {
+    max-width: 300px;
+  }
   .hero-stats {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem 0;

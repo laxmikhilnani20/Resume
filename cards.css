@@ -44,6 +44,37 @@
   color: var(--ink-2);
 }
 
+/* Dates moved into .card-meta must not inherit pill/italic/margin styles. */
+.card-meta .timeline-date {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-2);
+  align-self: center;
+}
+
+.card-meta .achievement-date {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-2);
+  display: inline;
+}
+
+.card-meta .leadership-duration,
+.card-meta .volunteering-duration {
+  margin: 0;
+  font-style: normal;
+  font-size: inherit;
+  color: var(--ink-2);
+}
+
 .card-definition {
   font-family: var(--font-sans);
   font-weight: 600;
@@ -108,7 +139,7 @@
   font-size: 1.05rem;
 }
 .project-tech span {
-  font-family: var(--font-mono); font-size: .64rem; letter-spacing: .04em;
+  font-family: var(--font-mono); font-size: .64rem; font-weight: 400; letter-spacing: .04em;
   padding: .28rem .5rem; border: 1px solid var(--line); border-radius: 3px;
   background: var(--surface-2); color: var(--ink-2);
 }
@@ -124,6 +155,11 @@
   border-radius: 8px;
   padding: 1.5rem 2rem;
   margin-top: 1.5rem;
+  box-shadow: none;
+}
+
+.education-highlights h4 {
+  text-align: left;
 }
 
 .leadership-content {

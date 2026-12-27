@@ -3,3 +3,14 @@ description: Portfolio showcasing skills, projects, and achievements of Laxmi Kh
 theme: minima
 author: Laxmi Khilnani
 url: https://laxmikhilnani.github.io
+
+exclude:
+  - tests
+  - docs
+  - .superpowers
+  - README.md
+  - Dockerfile
+  - .dockerignore
+  - nginx.conf
+  - .gitignore
+  - .vscode
