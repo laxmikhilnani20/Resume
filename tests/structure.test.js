@@ -79,3 +79,10 @@ test('research cards have meta rows with a status', () => {
   assert.strictEqual((html.match(/class="card-meta"/g) || []).length, 4);
   assert.ok(html.includes('card-status'));
 });
+
+test('achievements, education, leadership and volunteering have meta rows', () => {
+  assert.strictEqual((read('sections/achievements.html').match(/class="card-meta"/g) || []).length, 6);
+  assert.strictEqual((read('sections/education.html').match(/class="card-meta"/g) || []).length, 3);
+  assert.strictEqual((read('sections/leadership.html').match(/class="card-meta"/g) || []).length, 2);
+  assert.strictEqual((read('sections/volunteering.html').match(/class="card-meta"/g) || []).length, 1);
+});

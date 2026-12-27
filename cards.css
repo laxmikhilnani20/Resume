@@ -112,3 +112,28 @@
   padding: .28rem .5rem; border: 1px solid var(--line); border-radius: 3px;
   background: var(--surface-2); color: var(--ink-2);
 }
+
+.lang-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.education-highlights {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.leadership-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.volunteering-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
