@@ -204,7 +204,11 @@
   <button type="button" id="assistantToggle" class="assistant-toggle" aria-controls="assistantPanel" aria-expanded="false">Ask Laxmi</button>
   <aside id="assistantPanel" class="assistant-panel" role="dialog" aria-labelledby="assistantTitle" aria-hidden="true">
     <div class="assistant-head">
-      <h2 id="assistantTitle">Ask Laxmi</h2>
+      <div class="assistant-head-text">
+        <h2 id="assistantTitle">Ask Laxmi</h2>
+        <p class="assistant-subtitle">Answers from Laxmi's portfolio</p>
+      </div>
+      <button type="button" id="assistantReset" class="assistant-reset">New chat</button>
       <button type="button" id="assistantClose" aria-label="Close assistant">×</button>
     </div>
     <div id="assistantMessages" class="assistant-messages" aria-live="polite"></div>

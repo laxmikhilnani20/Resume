@@ -1,5 +1,5 @@
 // "Ask Laxmi" local assistant.
-// Exposes window.PORTFOLIO_ASSISTANT = { open, close, toggle, ask, match }
+// Exposes window.PORTFOLIO_ASSISTANT = { open, close, toggle, ask, match, reset }
 // and module.exports = { match } in Node.
 (function (root) {
   'use strict';
@@ -83,10 +83,14 @@
     if (!messages) return null;
     var bubble = document.createElement('div');
     bubble.className = 'assistant-msg assistant-msg--' + role;
-    var body = document.createElement('p');
-    body.className = 'assistant-msg-text';
-    body.textContent = text == null ? '' : String(text);
-    bubble.appendChild(body);
+    var lines = (text == null ? '' : String(text)).split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      if (!lines[i].trim()) continue;
+      var body = document.createElement('p');
+      body.className = 'assistant-msg-text';
+      body.textContent = lines[i];
+      bubble.appendChild(body);
+    }
     messages.appendChild(bubble);
     scrollMessages();
     return bubble;
@@ -153,10 +157,31 @@
     return list.childNodes.length ? list : null;
   }
 
-  function appendAnswer(answer, links) {
+  function buildTopics(count) {
+    if (typeof document === 'undefined') return null;
+    var topics = SUGGESTIONS.slice(0, count);
+    if (!topics.length) return null;
+    var list = document.createElement('div');
+    list.className = 'assistant-topics';
+    topics.forEach(function (text) {
+      var chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'assistant-topic';
+      chip.textContent = text;
+      chip.addEventListener('click', function () { ask(text); });
+      list.appendChild(chip);
+    });
+    return list;
+  }
+
+  function appendAnswer(answer, links, options) {
     if (typeof document === 'undefined') return null;
     var bubble = appendMessage('bot', answer);
     if (!bubble) return null;
+    if (options && options.topics) {
+      var topicsRow = buildTopics(options.topics);
+      if (topicsRow) bubble.appendChild(topicsRow);
+    }
     var linksRow = buildLinks(links);
     if (linksRow) bubble.appendChild(linksRow);
     scrollMessages();
@@ -227,6 +252,19 @@
     return isOpen() ? close() : open();
   }
 
+  function reset() {
+    if (typeof document === 'undefined') return false;
+    var messages = document.getElementById('assistantMessages');
+    if (messages) {
+      while (messages.firstChild) messages.removeChild(messages.firstChild);
+    }
+    welcomeRendered = false;
+    ensureWelcome();
+    var input = document.getElementById('assistantInput');
+    if (input && typeof input.focus === 'function') input.focus();
+    return true;
+  }
+
   function ask(text) {
     if (typeof document === 'undefined') return false;
     var value = text == null ? '' : String(text).trim();
@@ -245,7 +283,7 @@
     root.setTimeout(function () {
       if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
       if (entry) appendAnswer(entry.answer, entry.links);
-      else appendAnswer(FALLBACK, FALLBACK_LINKS);
+      else appendAnswer(FALLBACK, FALLBACK_LINKS, { topics: 3 });
       scrollMessages();
     }, delay);
 
@@ -283,6 +321,7 @@
 
     var toggleBtn = document.getElementById('assistantToggle');
     var closeBtn = document.getElementById('assistantClose');
+    var resetBtn = document.getElementById('assistantReset');
     var form = document.getElementById('assistantForm');
     var input = document.getElementById('assistantInput');
 
@@ -291,6 +330,9 @@
     }
     if (closeBtn) {
       closeBtn.addEventListener('click', function () { close(); });
+    }
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () { reset(); });
     }
     if (form && input) {
       form.addEventListener('submit', function (event) {
@@ -308,7 +350,8 @@
     close: close,
     toggle: toggle,
     ask: ask,
-    match: match
+    match: match,
+    reset: reset
   };
 
   root.PORTFOLIO_ASSISTANT = API;

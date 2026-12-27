@@ -18,10 +18,7 @@
         'profile',
         'overview',
         'ai engineer',
-        'summary',
-        'where is she based',
-        'based',
-        'nagpur'
+        'summary'
       ],
       answer: "Laxmi Khilnani is a B.Tech Computer Science and Engineering graduate from Symbiosis International University, Nagpur, with a CGPA of 8.47/10.0. She works as an AI Engineer, Data Analyst and Researcher, and is currently a Graduate Engineer Trainee (AI Engineering) at National Highways Infra Trust (NHIT). She is based in Nagpur, India, and has engineering experience across NHIT, HCL Technologies, Baseraa, HumanizeIQ, Infosys, First Impression Technologies and Meta Craftlab, along with 3 IEEE publications and a published patent.",
       links: [
@@ -176,7 +173,9 @@
         'roles',
         'career history',
         'jobs',
-        'where has she worked'
+        'where has she worked',
+        'employers',
+        'internships'
       ],
       answer: "Laxmi has 7 roles on the portfolio: Graduate Engineer Trainee (AI Engineering) at NHIT (Oct 2026–Present); Academic Trainee (Data Engineering) at HCL Technologies (Mar–Oct 2026); Part-time AI Intern at Baseraa (Dec 2025–Mar 2026); AI Engineer Intern at HumanizeIQ (Jul–Oct 2025); Springboard Intern at Infosys (Dec 2024–Feb 2025); Data Science Intern at First Impression Technologies (Jul–Aug 2024); and Front-End Engineer Intern at Meta Craftlab (Jun–Jul 2024).",
       links: [
@@ -223,7 +222,8 @@
         'tableau',
         'ibm spss',
         'spss',
-        'data visualization'
+        'data visualization',
+        'analytics'
       ],
       answer: "Yes — Laxmi works as a Data Analyst alongside her AI engineering and research work, with hands-on experience in SQL, PL/SQL, Pandas, NumPy, Power BI, Tableau, Snowflake, Streamlit and IBM SPSS. She built the Macro-Economic Predictive Engine with 35+ ensemble models and a Streamlit dashboard, created interactive Snowflake dashboards at First Impression Technologies, and worked on Snowflake schemas and PL/SQL at HCL Technologies. She also holds the IBM Data Science Professional certification.",
       links: [
@@ -460,6 +460,7 @@
         'publications',
         'ieee',
         'papers',
+        'published',
         'academic research'
       ],
       answer: "Laxmi has authored 3 IEEE research papers: \"Effect of AI on the Financial Sector: Risk Control and Business Outcome\" at ICRITO 2024 (Amity University, Noida, March 14–15, 2024); \"Advanced Technology in Energy-Efficient Dew Computing\" at IEEE ICSD 2024 (Uttaranchal University, May 2–3, 2024); and \"AI and Blockchain for Decentralised E-Voting\" at IEEE ICECCT 2024 (CSVTU Bhilai, June 26–28, 2024).",
@@ -498,8 +499,10 @@
         'certified',
         'certificates',
         'credentials',
+        'aws',
         'aws certified ai practitioner',
         'machine learning specialization',
+        'ibm data science',
         'ibm data science professional',
         'servicenow',
         'servicenow csa',
@@ -645,6 +648,45 @@
       answer: "Yes. Laxmi's one-page résumé is available as a PDF: Laxmi_Khilnani_Resume.pdf. It is linked from the navigation and the contact section of the portfolio.",
       links: [
         { label: 'Download résumé (PDF)', href: 'Laxmi_Khilnani_Resume.pdf' },
+        { label: 'Go to Contact', section: 'contact' }
+      ]
+    },
+    {
+      id: 'strengths',
+      question: 'What makes Laxmi a strong candidate?',
+      keywords: [
+        'strong candidate',
+        'strengths',
+        'strength',
+        'why hire',
+        'hire her',
+        'standout',
+        'qualifications',
+        'good candidate',
+        'best fit'
+      ],
+      answer: "Laxmi combines hands-on AI engineering with data analytics. She has engineering experience across 6 roles, including her current role as Graduate Engineer Trainee (AI Engineering) at NHIT, and has authored 3 IEEE research papers plus a published patent. She graduated with a CGPA of 8.47/10.0 and holds AWS Certified AI Practitioner and IBM Data Science Professional certifications. She also served as CSI Lead and IEEE Vice Chair at SIT Nagpur.",
+      links: [
+        { label: 'See technical depth', case: 'about:technical' },
+        { label: 'Open the NHIT case study', case: 'experience:nhit' },
+        { label: 'Open the AI-Powered Compliance Checker', case: 'project:compliance-checker' },
+        { label: 'Go to Contact', section: 'contact' }
+      ]
+    },
+    {
+      id: 'location',
+      question: 'Where is Laxmi based?',
+      keywords: [
+        'where is she based',
+        'location',
+        'based',
+        'nagpur',
+        'city',
+        'where does she live',
+        'remote'
+      ],
+      answer: "Laxmi is based in Nagpur, Maharashtra, India. You can reach her at laxmikhilnani04@gmail.com.",
+      links: [
         { label: 'Go to Contact', section: 'contact' }
       ]
     }
