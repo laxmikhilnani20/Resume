@@ -203,16 +203,14 @@
   text-decoration: underline;
 }
 
-.contact-value {
+.contact-details .contact-value {
   margin: 0;
   font-size: .9rem;
   color: var(--ink-2);
 }
 
-.contact-item--status {
-  border-bottom: 0;
-}
-
+/* Last row has no divider. Every row keeps the shared .contact-item class so
+   existing markup counts stay at 6. */
 .contact-info > .contact-item:last-child {
   border-bottom: 0;
 }
