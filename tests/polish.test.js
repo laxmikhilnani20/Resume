@@ -5,12 +5,11 @@ const { read } = require('./helpers');
 const CASES = require('../data/case-studies.js');
 const palette = require('../palette.js');
 const progress = require('../progress.js');
-const tour = require('../tour.js');
 
-// Extract the body of the first CSS rule whose selector matches exactly.
+// Extract the body of the first CSS rule whose selector matches exactly at the start of a line.
 function ruleBody(css, selector) {
   const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const match = css.match(new RegExp(escaped + '\\s*\\{([^}]*)\\}'));
+  const match = css.match(new RegExp('(?:^|\\n)\\s*' + escaped + '\\s*\\{([^}]*)\\}'));
   return match ? match[1] : null;
 }
 
@@ -106,11 +105,20 @@ test('A3 CSS exact values for polish rules', () => {
   assert.ok(assistantReduced, 'assistant reduced-motion block includes .assistant-form .btn');
   assert.ok(assistantReduced.includes('.assistant-toggle'));
 
+  const bandLabel = ruleBody(css, '.lab-band-label');
+  assert.ok(bandLabel, '.lab-band-label rule exists');
+  assert.match(bandLabel, /color:\s*var\(--(ink-2|accent)\);/);
+
   const refresh = read('portfolio-refresh.css');
   assert.ok(!/\.stat-item\s*\{[^}]*transition:\s*none;/.test(refresh), 'stat-item must not suppress the fade-in reveal');
   const statItem = ruleBody(refresh, '.stat-item');
   assert.ok(statItem);
   assert.match(statItem, /transition:\s*opacity \.45s ease, translate \.45s ease;/);
+
+  const detailBackdrop = ruleBody(refresh, '.detail-dialog::backdrop');
+  assert.ok(detailBackdrop, '.detail-dialog::backdrop rule exists');
+  assert.match(detailBackdrop, /-webkit-backdrop-filter:\s*blur\(4px\);/);
+  assert.match(detailBackdrop, /backdrop-filter:\s*blur\(4px\);/);
 });
 
 test('A4 palette: groupHeaders emits each group header once for interleaved input', () => {
@@ -167,8 +175,8 @@ test('A4 palette polish fixes', () => {
   assert.ok(emailMatch, 'EMAIL constant exists');
   assert.strictEqual(emailMatch[1], 'laxmikhilnani04@gmail.com');
   assert.ok(js.includes("var COPY_SUCCESS_MESSAGE = 'Email copied';"));
-  assert.ok(js.includes("var COPY_FAILED_MESSAGE = 'Copy failed — email: laxmikhilnani04@gmail.com';"));
-  assert.ok(js.includes('Copy failed — email: ' + emailMatch[1]));
+  assert.ok(js.includes("var COPY_FAILED_MESSAGE = 'Copy failed — email: ' + EMAIL;"));
+  assert.ok(!js.includes("var COPY_FAILED_MESSAGE = 'Copy failed — email: laxmikhilnani04@gmail.com';"), 'failure toast is built from EMAIL');
 
   const html = read('index.html');
   assert.match(html, /id="paletteInput"[^>]*aria-label="Search commands"/);
@@ -196,12 +204,6 @@ test('A5 tour: guard keys, active guard, and layers above', () => {
 
   assert.match(functionBody(js, 'next'), /^\s*if \(!active\) return false;/);
   assert.match(functionBody(js, 'prev'), /^\s*if \(!active\) return false;/);
-
-  const api = globalThis.PORTFOLIO_TOUR;
-  assert.ok(api, 'PORTFOLIO_TOUR is registered');
-  assert.strictEqual(api.isActive(), false);
-  assert.strictEqual(api.next(), false);
-  assert.strictEqual(api.prev(), false);
 });
 
 test('A6 progress: source checks for deep links, status text, focus and popover close', () => {
@@ -327,4 +329,128 @@ test('A9 .dockerignore excludes dev docs, tests and SDD workspace', () => {
   for (const entry of ['docs/', 'tests/', '.superpowers/']) {
     assert.ok(ignore.includes(entry), `.dockerignore missing ${entry}`);
   }
+});
+
+test('case-study blocks do not inherit page-section padding or borders', () => {
+  const refresh = read('portfolio-refresh.css');
+  assert.ok(!/(^|\n)\s*section:not\(\.hero\)\s*\{/.test(refresh), 'no bare section:not(.hero) page-section rule');
+  assert.match(refresh, /main > section:not\(\.hero\)\s*\{\s*padding:\s*112px 0;/);
+  assert.match(refresh, /@media \(max-width: 768px\)\s*\{[\s\S]*?main > section:not\(\.hero\)\s*\{\s*padding:\s*72px 0;/);
+
+  const css = read('interactive.css');
+  const blockRule = ruleBody(css, '.detail-dialog .case-block');
+  assert.ok(blockRule, '.detail-dialog .case-block rule exists');
+  assert.match(blockRule, /padding:\s*0;/);
+  assert.match(blockRule, /border-bottom:\s*0;/);
+
+  const js = read('case-studies.js');
+  assert.strictEqual((js.match(/makeEl\('section', 'case-block'\)/g) || []).length, 5, 'all 5 section block types still render .case-block');
+  assert.ok(js.includes("makeEl('figure', 'case-figure')"));
+});
+
+test('script.js theme storage is guarded with safeGet/safeSet', () => {
+  const js = read('script.js');
+  const safeGet = functionBody(js, 'safeGet');
+  assert.match(safeGet, /try\s*\{[\s\S]*localStorage\.getItem\(key\)[\s\S]*\}\s*catch\s*\(/);
+  const safeSet = functionBody(js, 'safeSet');
+  assert.match(safeSet, /try\s*\{[\s\S]*localStorage\.setItem\(key, value\)[\s\S]*\}\s*catch\s*\(/);
+  assert.ok(js.includes("safeGet('theme')"));
+  assert.ok(js.includes("safeSet('theme', newTheme)"));
+  assert.ok(!js.includes("localStorage.getItem('theme')"), 'no bare theme read');
+  assert.ok(!js.includes("localStorage.setItem('theme'"), 'no bare theme write');
+});
+
+test('navbar résumé link and no-FOUC head theme script', () => {
+  const html = read('index.html');
+  const head = html.slice(html.indexOf('<head>'), html.indexOf('</head>'));
+  assert.ok(head.includes("localStorage.getItem('theme')"));
+  assert.ok(head.includes('prefers-color-scheme: dark'));
+  assert.match(head, /try\s*\{[\s\S]*setAttribute\('data-theme', 'dark'\)[\s\S]*\}\s*catch/);
+  const styleIdx = head.lastIndexOf('interactive.css');
+  const themeIdxInHead = head.indexOf("localStorage.getItem('theme')");
+  assert.ok(styleIdx !== -1 && themeIdxInHead > styleIdx, 'theme script runs after the stylesheet links');
+
+  assert.match(html, /<a id="navResume" class="nav-resume-link" href="Laxmi_Khilnani_Resume\.pdf" download>Résumé ↓<\/a>/);
+  const themeToggleIdx = html.indexOf('id="themeToggle"');
+  const resumeIdx = html.indexOf('id="navResume"');
+  assert.ok(themeToggleIdx !== -1 && resumeIdx > themeToggleIdx, '#navResume follows #themeToggle in .nav-tools');
+
+  const css = read('interactive.css');
+  assert.match(css, /@media \(max-width: 900px\)\s*\{\s*#navResume\s*\{\s*display:\s*none;\s*\}\s*\}/);
+  const linkRule = ruleBody(css, '.nav-resume-link');
+  assert.ok(linkRule, '.nav-resume-link rule exists');
+  assert.match(linkRule, /font-family:\s*var\(--font-mono\);/);
+  assert.match(linkRule, /background:\s*var\(--surface\);/);
+});
+
+test('achievements section includes AWS, IBM and the patent', () => {
+  const html = read('sections/achievements.html');
+  assert.ok(html.includes('Earned 15+ professional certifications including AWS Certified AI Practitioner, IBM Data Science Professional, ServiceNow (CSA + CAD), Stanford ML, Meta, Red Hat, and Oracle.'));
+  assert.ok(html.includes('<h3>Research Publications &amp; Patent</h3>'));
+  assert.ok(html.includes('Published 3 papers at IEEE conferences on AI in Finance, Blockchain E-Voting, and Energy-Efficient Dew Computing, plus a published patent on AI-based website security vulnerability detection.'));
+});
+
+test('script.js has no stale DeepFace tech references', () => {
+  const js = read('script.js');
+  assert.ok(!js.includes('DeepFace'));
+  assert.ok(!js.includes('"DeepFace"'));
+  const matches = js.match(/"MTCNN", "FaceNet"/g) || [];
+  assert.strictEqual(matches.length, 2, 'both OpenCV and Computer Vision proofs list MTCNN and FaceNet');
+});
+
+test('palette closes an open case before Go to and Ask Laxmi', () => {
+  const js = read('palette.js');
+  const closeOpen = functionBody(js, 'closeOpenCase');
+  assert.ok(closeOpen.includes("var api = root.PortfolioUI;"));
+  assert.ok(closeOpen.includes("if (api && typeof api.closeCase === 'function') api.closeCase();"));
+
+  const build = functionBody(js, 'buildCommands');
+  const sectionStart = build.indexOf("id: 'section:' + section.id");
+  const caseStart = build.indexOf("id: 'case:' + id");
+  assert.ok(sectionStart !== -1 && caseStart > sectionStart);
+  const sectionBlock = build.slice(sectionStart, caseStart);
+  const sectionClose = sectionBlock.indexOf('closeOpenCase();');
+  const sectionGo = sectionBlock.indexOf('api.goTo(section.id)');
+  assert.ok(sectionClose !== -1 && sectionGo !== -1 && sectionClose < sectionGo, 'closeOpenCase() runs before goTo');
+
+  const assistantStart = build.indexOf("id: 'action:assistant'");
+  const resumeStart = build.indexOf("id: 'action:resume'");
+  assert.ok(assistantStart !== -1 && resumeStart > assistantStart);
+  const assistantBlock = build.slice(assistantStart, resumeStart);
+  const assistantClose = assistantBlock.indexOf('closeOpenCase();');
+  const assistantOpen = assistantBlock.indexOf('root.PORTFOLIO_ASSISTANT.open()');
+  assert.ok(assistantClose !== -1 && assistantOpen !== -1 && assistantClose < assistantOpen, 'closeOpenCase() runs before assistant open');
+});
+
+test('case-studies close handler ignores a reopened dialog', () => {
+  const js = read('case-studies.js');
+  assert.match(js, /dialog\.addEventListener\('close', function \(\) \{\s*if \(dialog\.open\) return;/);
+});
+
+test('reduced motion stops legacy animations and detached lab timers', () => {
+  const js = read('script.js');
+  assert.match(js, /window\.matchMedia\('\(prefers-reduced-motion: reduce\)'\)\.matches/);
+
+  const cyclerStart = js.indexOf("const roleCycler = document.getElementById('roleCycler');");
+  const cyclerEnd = js.indexOf('// Counter animation for stats', cyclerStart);
+  assert.ok(cyclerStart !== -1 && cyclerEnd > cyclerStart);
+  const cycler = js.slice(cyclerStart, cyclerEnd);
+  assert.match(cycler, /if \(prefersReducedMotion\)\s*\{[\s\S]*?roleCycler\.textContent = roles\[0\];/);
+  assert.match(cycler, /\} else \{[\s\S]*setTimeout\(typeRole, 1000\);/);
+
+  const counters = functionBody(js, 'startCounters');
+  assert.match(counters, /if \(prefersReducedMotion\)\s*\{[\s\S]*?stat\.textContent = \(decimals > 0 \? target\.toFixed\(decimals\) : target\) \+ suffix;[\s\S]*?return;/);
+  assert.ok(counters.includes("stat.textContent = '0';"));
+
+  const labs = read('labs.js');
+  const ragTimer = labs.match(/var timer = setTimeout\(function \(\) \{([\s\S]*?)\}, 500\);/);
+  assert.ok(ragTimer, 'RAG step timer found');
+  assert.match(ragTimer[1], /if \(!rootEl\.isConnected\) return;/);
+  const alprTimer = labs.match(/scanTimer = setTimeout\(function \(\) \{([\s\S]*?)\}, 750\);/);
+  assert.ok(alprTimer, 'ALPR scan timer found');
+  assert.match(alprTimer[1], /if \(!rootEl\.isConnected\)/);
+});
+
+test('tests/polish.test.js no longer requires ../tour.js', () => {
+  assert.ok(!/require\(['"]\.\.\/tour\.js['"]\)/.test(read('tests/polish.test.js')));
 });

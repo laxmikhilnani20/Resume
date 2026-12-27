@@ -407,6 +407,7 @@
     });
 
     dialog.addEventListener('close', function () {
+      if (dialog.open) return;
       if (location.hash.indexOf('#case/') === 0) {
         try {
           root.history.replaceState(null, '', location.pathname + location.search);

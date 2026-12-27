@@ -48,7 +48,7 @@
 
   var EMAIL = 'laxmikhilnani04@gmail.com';
   var COPY_SUCCESS_MESSAGE = 'Email copied';
-  var COPY_FAILED_MESSAGE = 'Copy failed — email: laxmikhilnani04@gmail.com';
+  var COPY_FAILED_MESSAGE = 'Copy failed — email: ' + EMAIL;
 
   var EXTERNAL_LINKS = [
     {
@@ -176,6 +176,11 @@
     copyEmailFallback();
   }
 
+  function closeOpenCase() {
+    var api = root.PortfolioUI;
+    if (api && typeof api.closeCase === 'function') api.closeCase();
+  }
+
   function buildCommands() {
     var commands = [];
     var ui = root.PortfolioUI;
@@ -187,6 +192,7 @@
         label: section.label,
         keywords: 'go to section ' + section.id + ' ' + section.label,
         action: function () {
+          closeOpenCase();
           var api = root.PortfolioUI;
           if (api && typeof api.goTo === 'function') api.goTo(section.id);
         }
@@ -247,6 +253,7 @@
       label: 'Ask Laxmi',
       keywords: 'ask laxmi assistant chat question help',
       action: function () {
+        closeOpenCase();
         if (root.PORTFOLIO_ASSISTANT && typeof root.PORTFOLIO_ASSISTANT.open === 'function') {
           root.PORTFOLIO_ASSISTANT.open();
         }

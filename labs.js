@@ -595,6 +595,7 @@
             step.classList.toggle('is-done', index < current);
           });
           var timer = setTimeout(function () {
+            if (!rootEl.isConnected) return;
             if (current < stepEls.length - 1) {
               current += 1;
               runStep();
@@ -1161,6 +1162,10 @@
         void svg.getBoundingClientRect();
         svg.classList.add('is-scanning');
         scanTimer = setTimeout(function () {
+          if (!rootEl.isConnected) {
+            scanTimer = null;
+            return;
+          }
           svg.classList.remove('is-scanning');
           scanTimer = null;
         }, 750);

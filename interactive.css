@@ -256,6 +256,12 @@
   margin: 0 0 1.75rem;
 }
 
+/* Blocks are <section> elements; reset the page-section spacing inside the dialog. */
+.detail-dialog .case-block {
+  padding: 0;
+  border-bottom: 0;
+}
+
 .case-block-title {
   font-family: var(--font-mono);
   font-size: .72rem;
@@ -951,7 +957,7 @@
 .lab-band-label {
   font-family: var(--font-mono);
   font-size: .68rem;
-  color: var(--accent-2);
+  color: var(--ink-2);
 }
 
 .lab-chart-wrap {
@@ -1475,8 +1481,46 @@
 }
 
 .nav-tools .nav-icon-btn,
-.nav-tools #themeToggle.theme-toggle-btn {
+.nav-tools #themeToggle.theme-toggle-btn,
+.nav-tools .nav-resume-link {
   margin-left: 0;
+}
+
+.nav-resume-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 .65rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+
+.nav-resume-link:hover {
+  border-color: var(--ink);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.nav-resume-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  #navResume {
+    display: none;
+  }
 }
 
 .progress-chip {

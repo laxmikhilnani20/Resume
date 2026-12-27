@@ -79,8 +79,27 @@ window.onSectionsLoaded = function (fn) {
 // Dynamic year update
 window.onSectionsLoaded(function () {
     // ── Theme Logic: System preference → localStorage → toggle ──────────────
+    function safeGet(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function safeSet(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (e) {
+            // Storage may be blocked; the theme still applies for this session.
+        }
+    }
+
+    const prefersReducedMotion = typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const themeToggleBtn = document.getElementById('themeToggle');
-    const savedTheme     = localStorage.getItem('theme');                          // explicit user choice
+    const savedTheme     = safeGet('theme');                          // explicit user choice
     const systemDark     = window.matchMedia('(prefers-color-scheme: dark)').matches; // OS setting
 
     // Priority: saved preference > system setting > default light
@@ -104,13 +123,13 @@ window.onSectionsLoaded(function () {
             const isDark = document.documentElement.hasAttribute('data-theme');
             const newTheme = isDark ? 'light' : 'dark';
             applyTheme(newTheme);
-            localStorage.setItem('theme', newTheme);
+            safeSet('theme', newTheme);
         });
     }
 
     // Auto-switch when OS preference changes (only if user never manually toggled)
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-        if (!localStorage.getItem('theme')) {
+        if (!safeGet('theme')) {
             applyTheme(e.matches ? 'dark' : 'light');
         }
     });
@@ -355,37 +374,42 @@ window.onSectionsLoaded(function () {
     const roleCycler = document.getElementById('roleCycler');
     if (roleCycler) {
         const roles = ["AI Engineer", "Data Analyst", "Full-Stack Developer", "Researcher"];
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typeSpeed = 100;
+        if (prefersReducedMotion) {
+            // Show the first role statically and skip the typing timer.
+            roleCycler.textContent = roles[0];
+        } else {
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typeSpeed = 100;
 
-        function typeRole() {
-            const currentRole = roles[roleIndex];
-            
-            if (isDeleting) {
-                roleCycler.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-                typeSpeed = 50;
-            } else {
-                roleCycler.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
-                typeSpeed = 100;
+            function typeRole() {
+                const currentRole = roles[roleIndex];
+                
+                if (isDeleting) {
+                    roleCycler.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                    typeSpeed = 50;
+                } else {
+                    roleCycler.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                    typeSpeed = 100;
+                }
+
+                if (!isDeleting && charIndex === currentRole.length) {
+                    isDeleting = true;
+                    typeSpeed = 2000; // Wait 2s on full text
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    typeSpeed = 500; // Wait 0.5s before typing next
+                }
+
+                setTimeout(typeRole, typeSpeed);
             }
 
-            if (!isDeleting && charIndex === currentRole.length) {
-                isDeleting = true;
-                typeSpeed = 2000; // Wait 2s on full text
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                typeSpeed = 500; // Wait 0.5s before typing next
-            }
-
-            setTimeout(typeRole, typeSpeed);
+            setTimeout(typeRole, 1000);
         }
-
-        setTimeout(typeRole, 1000);
     }
 
     // Counter animation for stats
@@ -427,6 +451,12 @@ window.onSectionsLoaded(function () {
         statNumbers.forEach(stat => {
             const target = parseFloat(stat.getAttribute('data-target'));
             if (!isNaN(target)) {
+                if (prefersReducedMotion) {
+                    const suffix = stat.getAttribute('data-suffix') || '';
+                    const decimals = parseInt(stat.getAttribute('data-decimal')) || 0;
+                    stat.textContent = (decimals > 0 ? target.toFixed(decimals) : target) + suffix;
+                    return;
+                }
                 // Reset to 0 before animation
                 stat.textContent = '0';
                 // Small delay for staggered effect
@@ -1074,7 +1104,7 @@ window.onSectionsLoaded(function () {
             projects: [
                 {
                     name: "Real-Time Missing Person Detection",
-                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "DeepFace"],
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "MTCNN", "FaceNet"],
                     desc: "Face-matching system that processes live IP camera feeds in real time using OpenCV frame reading and preprocessing pipelines, designed for law enforcement use-cases.",
                     github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
                 },
@@ -1381,7 +1411,7 @@ window.onSectionsLoaded(function () {
             projects: [
                 {
                     name: "Real-Time Missing Person Detection",
-                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "DeepFace"],
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "MTCNN", "FaceNet"],
                     desc: "Designed sub-second face matching pipelines extracting facial keypoints and comparing against a verification database. Built for law enforcement with multi-threaded IP camera processing.",
                     github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
                 },
