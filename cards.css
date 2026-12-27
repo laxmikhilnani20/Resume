@@ -144,6 +144,50 @@
   border-top: 1px solid var(--line);
 }
 
-.contact-item { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.contact-label { font-family: var(--font-mono); font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .15rem; }
-.contact-form-title { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: var(--ink); margin-bottom: 1.25rem; }
+.contact-item {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.contact-item:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--line);
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .15rem;
+  margin-top: 0;
+  font-weight: 500;
+}
+
+.contact-form-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  margin-top: 0;
+}
+
+.certificate-card > .card-meta {
+  margin: 1.25rem 1.75rem 1rem;
+}
+
+.certificate-card .certificate-icon-badge {
+  top: 3.3rem;
+  right: 1.75rem;
+}

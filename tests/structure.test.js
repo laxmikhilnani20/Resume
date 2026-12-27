@@ -96,3 +96,25 @@ test('certificates and contact are structured', () => {
   assert.strictEqual((contact.match(/class="contact-item"/g) || []).length, 6);
   assert.ok(contact.includes('class="contact-form-title"'));
 });
+
+test('cards.css overrides the old contact card look and insets certificate meta', () => {
+  const css = read('cards.css');
+  const rule = (selector) => {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const match = css.match(new RegExp(escaped + '\\s*\\{([^}]*)\\}'));
+    assert.ok(match, `cards.css defines ${selector}`);
+    return match[1];
+  };
+  const contactItem = rule('.contact-item');
+  for (const decl of ['flex-direction: row', 'background: transparent', 'border-radius: 0', 'box-shadow: none']) {
+    assert.ok(contactItem.includes(decl), `.contact-item has ${decl}`);
+  }
+  const hover = rule('.contact-item:hover');
+  assert.ok(hover.includes('transform: none'), '.contact-item:hover resets transform');
+  assert.ok(hover.includes('box-shadow: none'), '.contact-item:hover resets box-shadow');
+  const certMeta = rule('.certificate-card > .card-meta');
+  assert.ok(certMeta.includes('margin: 1.25rem 1.75rem 1rem'), 'certificate meta is inset');
+  const certBadge = rule('.certificate-card .certificate-icon-badge');
+  assert.ok(certBadge.includes('top: 3.3rem'), 'certificate badge top offset');
+  assert.ok(certBadge.includes('right: 1.75rem'), 'certificate badge right offset');
+});
