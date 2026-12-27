@@ -60,7 +60,9 @@ test('experience cards have meta rows with dates and definitions', () => {
   const html = read('sections/experience.html');
   assert.strictEqual((html.match(/class="card-meta"/g) || []).length, 7);
   assert.strictEqual((html.match(/class="card-definition"/g) || []).length, 7);
-  assert.ok(!html.includes('timeline-date">October 2026 – Present</span></div>'), 'date moved out of header');
+  const headers = html.match(/<div class="timeline-header">[\s\S]*?<\/div>/g) || [];
+  assert.strictEqual(headers.length, 7);
+  for (const h of headers) assert.ok(!h.includes('timeline-date'), 'date moved out of timeline-header');
 });
 
 test('project cards use Font Awesome icon tiles instead of emoji', () => {
