@@ -780,12 +780,301 @@ git commit -m "feat: structure certificate cards and contact section"
 
 ---
 
-### Task 8: Final integration, browser verification and Lighthouse
+### Task 8: Contact section simplification
+
+**Files:**
+- Modify: `sections/contact.html`
+- Modify: `cards.css`
+- Create: `tests/contact-assistant.test.js`
+
+**Interfaces:**
+- Produces: `.contact-info` single-column list of 6 compact `.contact-item` rows, each with `.contact-icon`, `<h3 class="contact-label">`, and one line (`.contact-link` or, for Location & Status, `.contact-value` + `.availability-status`). No filler `<p>` descriptions.
+
+- [ ] **Step 1: Write the failing test `tests/contact-assistant.test.js`**
+
+```js
+const test = require('node:test');
+const assert = require('node:assert');
+const { read } = require('./helpers');
+
+test('contact info is a compact list without filler descriptions', () => {
+  const html = read('sections/contact.html');
+  assert.strictEqual((html.match(/class="contact-item/g) || []).length, 6);
+  assert.strictEqual((html.match(/class="contact-label"/g) || []).length, 6);
+  for (const filler of ['Professional Network', 'Code &amp; Projects', 'Research Publications', 'Latest one-page PDF']) {
+    assert.ok(!html.includes(filler), `filler "${filler}" removed`);
+  }
+  assert.strictEqual((html.match(/<p>/g) || []).length, 0, 'no plain <p> descriptions remain');
+  assert.strictEqual((html.match(/class="contact-value"/g) || []).length, 1);
+  assert.strictEqual((html.match(/class="contact-link"/g) || []).length, 5);
+  const css = read('cards.css');
+  assert.match(css, /\.contact-info\s*\{[^}]*grid-template-columns:\s*1fr/);
+});
+```
+
+- [ ] **Step 2: Run the test to verify it fails**
+
+Run: `node --test tests/contact-assistant.test.js`
+Expected: FAIL — contact.html still has 6 `<p>` descriptions, no `contact-value`, only some items have `contact-link`, and cards.css has no `.contact-info` rule.
+
+- [ ] **Step 3: Rewrite `.contact-info` in `sections/contact.html`**
+
+Replace the whole `.contact-info` block with:
+
+```html
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div class="contact-details">
+            <h3 class="contact-label">Email</h3>
+            <a href="mailto:laxmikhilnani04@gmail.com" class="contact-link">laxmikhilnani04@gmail.com →</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-linkedin"></i></div>
+          <div class="contact-details">
+            <h3 class="contact-label">LinkedIn</h3>
+            <a href="https://www.linkedin.com/in/laxmi-khilnani20" target="_blank" rel="noopener" class="contact-link">Connect →</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-github"></i></div>
+          <div class="contact-details">
+            <h3 class="contact-label">GitHub</h3>
+            <a href="https://github.com/laxmikhilnani20" target="_blank" rel="noopener" class="contact-link">View repos →</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="contact-details">
+            <h3 class="contact-label">Google Scholar</h3>
+            <a href="https://scholar.google.com/citations?user=XkvpwXAAAAAJ&hl=en" target="_blank" rel="noopener" class="contact-link">View profile →</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-file-pdf"></i></div>
+          <div class="contact-details">
+            <h3 class="contact-label">Résumé</h3>
+            <a href="Laxmi_Khilnani_Resume.pdf" class="contact-link" download>Download PDF →</a>
+          </div>
+        </div>
+        <div class="contact-item contact-item--status">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div class="contact-details">
+            <h3 class="contact-label">Location &amp; Status</h3>
+            <p class="contact-value">Nagpur, Maharashtra, India</p>
+            <span class="availability-status">Available for Full-time Roles</span>
+          </div>
+        </div>
+      </div>
+```
+
+- [ ] **Step 4: Add the contact list styles to `cards.css`**
+
+```css
+.contact-info {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.contact-icon {
+  flex: 0 0 38px;
+  margin-bottom: 0;
+}
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .15rem;
+  min-width: 0;
+}
+.contact-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.contact-link {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+.contact-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.contact-value {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--ink-2);
+}
+.contact-item--status {
+  border-bottom: 0;
+}
+```
+
+- [ ] **Step 5: Run the tests to verify they pass**
+
+Run: `node --test tests/`
+Expected: all tests pass (`ℹ fail 0`).
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add sections/contact.html cards.css tests/contact-assistant.test.js
+git commit -m "feat: simplify contact section into a compact list"
+```
+
+---
+
+### Task 9: "Ask Laxmi" upgrade — reset, compact links, richer KB
+
+**Files:**
+- Modify: `index.html` (assistant header markup)
+- Modify: `assistant.js`
+- Modify: `data/assistant-knowledge.js`
+- Modify: `interactive.css`
+- Modify: `tests/contact-assistant.test.js` (append tests)
+
+**Interfaces:**
+- Produces: `window.PORTFOLIO_ASSISTANT = { open, close, toggle, ask, match, reset }`; `module.exports = { match }` unchanged.
+- Produces: `#assistantReset` button, `.assistant-subtitle`, `.assistant-head-text`, `.assistant-topic` fallback chips, `.assistant-msg-text` paragraphs.
+
+- [ ] **Step 1: Append the failing tests to `tests/contact-assistant.test.js`**
+
+```js
+test('assistant has reset, subtitle and compact link UI', () => {
+  const html = read('index.html');
+  assert.ok(html.includes('id="assistantReset"'));
+  assert.ok(html.includes('class="assistant-subtitle"'));
+  assert.ok(html.includes('class="assistant-head-text"'));
+  const js = read('assistant.js');
+  assert.ok(js.includes('assistantReset'));
+  assert.match(js, /function reset\s*\(/);
+  const css = read('interactive.css');
+  assert.ok(css.includes('.assistant-subtitle'));
+  assert.ok(css.includes('.assistant-reset'));
+  assert.match(css, /\.assistant-link\s*\{[^}]*border-radius:\s*999px/);
+});
+
+test('knowledge base covers strengths and location and new synonyms', () => {
+  const KB = require('../data/assistant-knowledge.js');
+  const { match } = require('../assistant.js');
+  assert.ok(KB.length >= 32);
+  const ids = new Set(KB.map(e => e.id));
+  assert.ok(ids.has('strengths') && ids.has('location'));
+  assert.strictEqual(match('where is she based', KB).id, 'location');
+  assert.strictEqual(match('why hire her', KB).id, 'strengths');
+  assert.strictEqual(match('is she a good fit for a data analyst role', KB).id, 'data-analyst');
+  assert.strictEqual(match('where has she worked', KB).id, 'experience-list');
+  assert.strictEqual(match('what publications does she have', KB).id, 'research');
+});
+```
+
+- [ ] **Step 2: Run the test to verify it fails**
+
+Run: `node --test tests/contact-assistant.test.js`
+Expected: FAIL — no `#assistantReset`, no `.assistant-subtitle`, no `reset()` function, KB has 30 entries and no `strengths`/`location`.
+
+- [ ] **Step 3: Update the assistant header markup in `index.html`**
+
+Replace the `.assistant-head` block with:
+
+```html
+    <div class="assistant-head">
+      <div class="assistant-head-text">
+        <h2 id="assistantTitle">Ask Laxmi</h2>
+        <p class="assistant-subtitle">Answers from Laxmi's portfolio</p>
+      </div>
+      <button type="button" id="assistantReset" class="assistant-reset">New chat</button>
+      <button type="button" id="assistantClose" aria-label="Close assistant">×</button>
+    </div>
+```
+
+- [ ] **Step 4: Update `assistant.js`**
+
+1. Add `reset()`:
+```js
+  function reset() {
+    if (typeof document === 'undefined') return false;
+    var messages = document.getElementById('assistantMessages');
+    if (messages) {
+      while (messages.firstChild) messages.removeChild(messages.firstChild);
+    }
+    welcomeRendered = false;
+    ensureWelcome();
+    var input = document.getElementById('assistantInput');
+    if (input && typeof input.focus === 'function') input.focus();
+    return true;
+  }
+```
+2. In `init()`, wire `#assistantReset` click → `reset()`.
+3. Add `reset` to the `API` object: `window.PORTFOLIO_ASSISTANT = { open, close, toggle, ask, match, reset }`.
+4. In `appendMessage`, split text on `\n` into multiple `<p class="assistant-msg-text">` elements (one per non-empty line; keep the existing class name on each).
+5. In `ask()`, when no entry matched, render the fallback answer and then append 3 topic chips (first 3 `SUGGESTIONS`) inside the bot bubble: buttons with class `assistant-topic` whose click calls `ask(text)`. Keep the fallback links (`Contact`, `Download résumé`) after the chips.
+
+- [ ] **Step 5: Update the knowledge base (`data/assistant-knowledge.js`)**
+
+Add these two entries (third-person, concrete, facts from the portfolio only):
+- `strengths` — question `What makes Laxmi a strong candidate?`, keywords at least `['strong candidate', 'strengths', 'strength', 'why hire', 'hire her', 'standout', 'qualifications', 'good candidate', 'best fit']`, answer about her combination of AI engineering + data analytics, 6 engineering roles incl. current NHIT GET, 3 IEEE papers + published patent, 8.47 CGPA, AWS Certified AI Practitioner + IBM Data Science Professional, CSI Lead / IEEE Vice Chair. Links: `about:technical`, `experience:nhit`, `project:compliance-checker`, section `contact`.
+- `location` — question `Where is Laxmi based?`, keywords at least `['where is she based', 'location', 'based', 'nagpur', 'city', 'where does she live', 'remote']`, answer `Laxmi is based in Nagpur, Maharashtra, India. You can reach her at laxmikhilnani04@gmail.com.` Links: section `contact`.
+
+Add synonyms without breaking existing matches (avoid bare 2-letter keywords like `ai`/`ml` that match inside other words):
+- `research`: add `publications`, `papers`, `published`
+- `experience-list`: add `where has she worked`, `companies`, `employers`, `internships`
+- `certifications`: add `certified`, `aws`, `servicenow`, `ibm data science`
+- `awards`: add `best student award`, `hackathon`
+- `data-analyst`: add `data analysis`, `analytics`
+
+- [ ] **Step 6: Add assistant styles to `interactive.css`**
+
+- `.assistant-head { align-items: flex-start; }` (or add to existing rule), `.assistant-head-text { flex: 1; min-width: 0; }`
+- `.assistant-subtitle { margin: .15rem 0 0; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }`
+- `.assistant-reset { border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-family: var(--font-mono); font-size: .64rem; letter-spacing: .04em; padding: .32rem .5rem; border-radius: 4px; cursor: pointer; }` + hover `border-color: var(--ink); color: var(--ink);`
+- Override `.assistant-links` to `display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.65rem;`
+- Override `.assistant-link` to `display:inline-flex; align-items:center; width:auto; text-align:left; padding:.3rem .6rem; border:1px solid var(--line); border-radius:999px; background:var(--surface); color:var(--accent); font-family:var(--font-mono); font-size:.66rem; letter-spacing:.02em; text-decoration:none; cursor:pointer;` with hover `background: var(--accent-soft); border-color: var(--accent);`
+- `.assistant-msg-text + .assistant-msg-text { margin-top: .5rem; }`
+- `.assistant-topic` chips: same compact pill style as `.assistant-link`, `background: var(--surface-2)`.
+- `.assistant-suggestions .assistant-chip` compact: `font-size: .7rem; padding: .32rem .55rem;`
+- Mobile: keep the existing bottom-sheet rules; ensure the header (title + subtitle + New chat + close) fits at 375px (title may shrink, no overflow).
+
+- [ ] **Step 7: Run the tests to verify they pass**
+
+Run: `node --check assistant.js && node --check data/assistant-knowledge.js && node --test tests/`
+Expected: all tests pass (`ℹ fail 0`).
+
+- [ ] **Step 8: Commit**
+
+```bash
+git add index.html assistant.js data/assistant-knowledge.js interactive.css tests/contact-assistant.test.js
+git commit -m "feat: upgrade Ask Laxmi with reset, compact links and richer knowledge"
+```
+
+---
+
+### Task 10: Final integration, browser verification and Lighthouse
 
 **Files:**
 - Modify: any file needed for fixes found during verification
 - Modify: `docs/superpowers/specs/2026-12-27-structure-and-privacy-design.md` only if a decision changed (document it)
 - Create: `.superpowers/...` reports are scratch; no test file changes unless adding regression tests for fixes
+
+**Required final fixes collected from reviews (do these too):**
+1. `_config.yml`: add a Jekyll `exclude:` list so dev files are not served on GitHub Pages: `tests`, `docs`, `.superpowers`, `README.md`, `Dockerfile`, `.dockerignore`, `nginx.conf`, `.gitignore`, `.vscode`. (CNAME must stay served.) Add a test (e.g. in `tests/polish.test.js` or a new `tests/deploy.test.js`) asserting `_config.yml` excludes `tests`, `docs` and `.superpowers`.
+2. `script.js`: clamp the stat counter elapsed time: `const elapsed = Math.max(0, currentTime - startTime);` so negative intermediate values can't be shown.
+3. `cards.css`: normalize dates inside card meta rows so they don't inherit pill/italic/margin styles:
+   - `.card-meta .timeline-date { font-size: inherit; font-weight: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; color: var(--ink-2); align-self: center; }`
+   - `.card-meta .achievement-date { font-size: inherit; font-weight: inherit; letter-spacing: inherit; background: none; border: 0; padding: 0; color: var(--ink-2); display: inline; }`
+   - `.card-meta .leadership-duration, .card-meta .volunteering-duration { margin: 0; font-style: normal; font-size: inherit; color: var(--ink-2); }`
+4. `cards.css`: `.education-highlights { box-shadow: none; }` and `.education-highlights h4 { text-align: left; }`; `.project-tech span { font-weight: 400; }`.
+5. `portfolio-refresh.css` mobile `@media (max-width: 768px)`: `.portrait-label, .portrait-caption { max-width: 300px; }` so they align with the capped `.profile-ring`.
+6. `docs/superpowers/specs/2026-12-27-structure-and-privacy-design.md`: reconcile the form-title font size to `1.6rem` (matches the implemented `cards.css`).
+7. Add regression assertions for these fixes (e.g. a new test in `tests/deploy.test.js` or appended to `tests/polish.test.js`): `_config.yml` exclude entries; `script.js` has `Math.max(0, currentTime - startTime)`; `cards.css` has the four date normalization selectors and the education/project-tech tweaks; `portfolio-refresh.css` has the 300px mobile portrait-label cap.
+
+Then run the verification below.
 
 - [ ] **Step 1: Run the full test suite**
 

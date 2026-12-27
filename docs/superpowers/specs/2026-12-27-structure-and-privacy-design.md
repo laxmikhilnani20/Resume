@@ -141,3 +141,36 @@ Every card in the affected sections gets a `.card-meta` row: `<span class="card-
 - `tests/structure.test.js`: hero spec list / AT A GLANCE / 5 stats / no `.hero-note`; `cards.css` order and shared selectors; per-section `.card-meta` counts; featured Data & Analytics first; project icon tiles (no emoji); contact `h3.contact-label` count 6, no `<h4>`, form title; certificate 22 meta rows.
 - Full suite `node --test tests/` must pass.
 - Browser check (local server on 8766): 1440px and 756px, light + dark; no console errors; no horizontal overflow; card triggers still open case studies; charts/diagrams unaffected; Lighthouse accessibility should reach 100 (heading-order fixed).
+
+## 9. Post-review feedback: contact simplification and Ask Laxmi upgrade
+
+After the card pass was rendered, Laxmi gave two more notes:
+
+1. **Contact left column feels too heavy**: "Management of all these cards are way too much to write. I mean the text behind it. It is too much on the left-hand side and that's where things are not looking good."
+2. **"Can we have Ask Laxmi better"**: improve the local assistant.
+
+### 9.1 Contact section
+
+- `.contact-info` becomes a single-column list (override `style.css`'s 2-column grid in `cards.css`: `grid-template-columns: 1fr; gap: 0;`).
+- The 6 `.contact-item` rows stay (Email, LinkedIn, GitHub, Google Scholar, Résumé, Location & Status) but lose their filler description lines (`Professional Network`, `Code & Projects`, `Research Publications`, `Latest one-page PDF`). Each row is icon tile + mono `.contact-label` + one line:
+  - Email: `.contact-link` `laxmikhilnani04@gmail.com →`
+  - LinkedIn: `Connect →`
+  - GitHub: `View repos →`
+  - Google Scholar: `View profile →`
+  - Résumé: `Download PDF →`
+  - Location & Status: `<p class="contact-value">Nagpur, Maharashtra, India</p>` + `<span class="availability-status">Available for Full-time Roles</span>`
+- `cards.css` overrides: `.contact-icon { flex: 0 0 38px; margin-bottom: 0; }`, `.contact-details` flex column, `.contact-link` `.95rem` 600 `var(--ink)`, `.contact-value`, `.contact-item--status { border-bottom: 0; }`.
+
+Exact markup and CSS are in Task 8 of `docs/superpowers/plans/2026-12-27-structure-and-privacy.md`.
+
+### 9.2 Ask Laxmi upgrade
+
+- Header: title + subtitle `Answers from Laxmi's portfolio` + `New chat` reset button (`#assistantReset`) + close. New `reset()` exported in `window.PORTFOLIO_ASSISTANT` (`{ open, close, toggle, ask, match, reset }`).
+- Long answers are split on `\n` into multiple `<p class="assistant-msg-text">` paragraphs.
+- Link buttons become compact inline pills (`.assistant-link` with `border-radius: 999px`, wrapping, small mono text) instead of stacked full-width blocks.
+- Suggestions/chips become more compact.
+- Fallback answer adds 3 topic chips (first 3 suggestions, class `.assistant-topic`) that ask that question.
+- Knowledge base grows to 32 entries: new `strengths` and `location`, plus extra synonyms for `research`, `experience-list`, `certifications`, `awards` and `data-analyst` (avoiding bare 2-letter keywords like `ai`/`ml` that match inside other words).
+- The assistant stays fully local: no network calls, no API key.
+
+Exact test assertions and code are in Task 9 of the plan.
