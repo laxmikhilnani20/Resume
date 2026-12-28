@@ -1,0 +1,270 @@
+/* =========================================================
+   Unified card system
+   Shared anatomy for every section card:
+   meta row · definition · body · fact chips · pinned footer.
+   Colors come from the Editorial Lab tokens in portfolio-refresh.css
+   so light and dark themes stay in sync.
+   ========================================================= */
+
+[data-case] {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding-bottom: .7rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.card-index {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.card-type {
+  color: var(--accent);
+}
+
+.card-status {
+  color: var(--ink-2);
+}
+
+.card-count {
+  color: var(--ink-2);
+}
+
+/* Dates moved into .card-meta must not inherit pill/italic/margin styles. */
+.card-meta .timeline-date {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-2);
+  align-self: center;
+}
+
+.card-meta .achievement-date {
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--ink-2);
+  display: inline;
+}
+
+.card-meta .leadership-duration,
+.card-meta .volunteering-duration {
+  margin: 0;
+  font-style: normal;
+  font-size: inherit;
+  color: var(--ink-2);
+}
+
+.card-definition {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: .92rem;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0 0 .9rem;
+}
+
+.card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: 1rem;
+}
+
+.card-facts span {
+  font-family: var(--font-mono);
+  font-size: .64rem;
+  letter-spacing: .04em;
+  padding: .28rem .5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface-2);
+  color: var(--ink-2);
+}
+
+[data-case] > .detail-trigger {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+[data-case] > .detail-trigger span {
+  margin-left: 0;
+}
+
+.project-card > .detail-trigger {
+  margin: auto 1.75rem 1.4rem;
+  width: auto;
+  align-self: stretch;
+}
+
+.skill-card--featured {
+  grid-column: 1 / -1;
+}
+
+.project-icon-area {
+  width: 44px; height: 44px; padding: 0;
+  margin: 1.5rem 1.75rem 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--line); border-radius: 6px;
+  background: var(--surface-2); color: var(--ink);
+  font-size: 1.05rem;
+}
+.project-tech span {
+  font-family: var(--font-mono); font-size: .64rem; font-weight: 400; letter-spacing: .04em;
+  padding: .28rem .5rem; border: 1px solid var(--line); border-radius: 3px;
+  background: var(--surface-2); color: var(--ink-2);
+}
+
+.lang-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.education-highlights {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.5rem 2rem;
+  margin-top: 1.5rem;
+  box-shadow: none;
+}
+
+.education-highlights h4 {
+  text-align: left;
+}
+
+.leadership-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.volunteering-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.certificate-actions {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.contact-item {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1rem 0;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.contact-item:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: var(--line);
+}
+
+.contact-info {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+
+.contact-icon {
+  flex: 0 0 38px;
+  margin-bottom: 0;
+}
+
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .15rem;
+  min-width: 0;
+}
+
+.contact-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: .66rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.contact-link {
+  font-size: .95rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.contact-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.contact-details .contact-value {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--ink-2);
+}
+
+/* Last row has no divider. Every row keeps the shared .contact-item class so
+   existing markup counts stay at 6. */
+.contact-info > .contact-item:last-child {
+  border-bottom: 0;
+}
+
+.contact-form-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  margin-top: 0;
+}
+
+.certificate-card > .card-meta {
+  margin: 1.25rem 1.75rem 1rem;
+}
+
+.certificate-card .certificate-icon-badge {
+  top: 3.3rem;
+  right: 1.75rem;
+}

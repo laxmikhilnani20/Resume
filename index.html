@@ -3,16 +3,42 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Laxmi Khilnani — AI Engineer &amp; Full-Stack Developer</title>
-  <meta name="description" content="Portfolio of Laxmi Khilnani — AI/ML Engineer, Full-Stack Developer, Data Scientist. CGPA 8.47 | HCL, Infosys, HumanizeIQ | 3 IEEE Publications.">
-  <meta name="keywords" content="Laxmi Khilnani, AI Engineer, Data Scientist, Full-Stack Developer, Machine Learning, Blockchain, Computer Vision">
+  <title>Laxmi Khilnani — AI Engineer &amp; Data Analyst</title>
+  <meta name="description" content="Portfolio of Laxmi Khilnani — AI Engineer, Data Analyst and Researcher. CGPA 8.47 | NHIT, HCL, Baseraa, HumanizeIQ, Infosys | 3 IEEE Publications | Published Patent.">
+  <meta name="keywords" content="Laxmi Khilnani, AI Engineer, Data Analyst, Researcher, Machine Learning, Data Science, Full-Stack Developer, Computer Vision, Blockchain">
   <meta name="author" content="Laxmi Khilnani">
   <meta name="robots" content="index, follow">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link href="style.css" rel="stylesheet">
+  <link href="portfolio-refresh.css" rel="stylesheet">
+  <link href="cards.css" rel="stylesheet">
+  <link href="interactive.css" rel="stylesheet">
+  <script>
+    // Apply the saved (or system) theme before first paint to avoid a flash while sections load.
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var initialTheme = savedTheme !== null ? savedTheme : (prefersDark ? 'dark' : 'light');
+        if (initialTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.removeAttribute('data-theme');
+        }
+      } catch (err) {
+        /* storage unavailable: leave the default light theme */
+      }
+    })();
+  </script>
 </head>
 <body>
+
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <div id="scrollProgress" aria-hidden="true"><div id="scrollProgressBar"></div></div>
 
   <!-- Navigation -->
   <nav class="navbar" id="navbar">
@@ -31,9 +57,14 @@
         <a href="#certificates" class="nav-link">Certs</a>
         <a href="#contact"      class="nav-link">Contact</a>
       </div>
-      <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme" style="background: none; border: none; font-size: 1.1rem; cursor: pointer; padding: 0.5rem; display: flex; align-items: center; justify-content: center; margin-left: 1rem; color: var(--text-primary); transition: var(--transition);">
-        <i class="fas fa-moon"></i>
-      </button>
+      <div class="nav-tools">
+        <button type="button" id="progressChip" class="progress-chip" aria-expanded="false" aria-controls="progressPopover">Explored 0/12</button>
+        <button type="button" id="paletteTrigger" class="nav-icon-btn" aria-label="Open command palette ⌘K" title="Command palette (⌘K)">⌘K</button>
+        <button id="themeToggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+          <i class="fas fa-moon"></i>
+        </button>
+        <a id="navResume" class="nav-resume-link" href="Laxmi_Khilnani_Resume.pdf" download>Résumé ↓</a>
+      </div>
       <div class="nav-toggle" id="navToggle">
         <span></span><span></span><span></span>
       </div>
@@ -59,7 +90,7 @@
       <div class="footer-content">
         <div class="footer-info">
           <h3>Laxmi Khilnani</h3>
-          <p>AI Engineer · Data Scientist · Full-Stack Developer</p>
+          <p>AI Engineer · Data Analyst · Full-Stack Developer</p>
           <p style="margin-top:0.5rem;">Building things that matter — from production ML pipelines to community-scale blockchain systems.</p>
         </div>
         <div class="footer-links">
@@ -81,6 +112,7 @@
               <li><a href="#contact">Contact</a></li>
               <li><a href="https://github.com/laxmikhilnani20" target="_blank">GitHub</a></li>
               <li><a href="https://www.linkedin.com/in/laxmi-khilnani20" target="_blank">LinkedIn</a></li>
+              <li><a href="Laxmi_Khilnani_Resume.pdf" download>Download Résumé</a></li>
             </ul>
           </div>
         </div>
@@ -138,6 +170,66 @@
     </div>
   </div>
 
+  <div id="progressPopover" class="progress-popover" role="region" aria-label="Exploration progress" tabindex="-1" hidden>
+    <div class="progress-popover-head"><strong>Your exploration</strong><button type="button" id="progressReset" class="text-link">Reset</button></div>
+    <div id="progressBody"></div>
+  </div>
+
+  <dialog id="paletteDialog" class="palette-dialog" aria-label="Command palette">
+    <input id="paletteInput" type="text" placeholder="Jump to a section, case study or action…" autocomplete="off" role="combobox" aria-label="Search commands" aria-expanded="false" aria-controls="paletteList" aria-autocomplete="list">
+    <ul id="paletteList" role="listbox" aria-label="Commands"></ul>
+  </dialog>
+  <dialog id="detailDialog" class="detail-dialog" aria-labelledby="detailTitle">
+    <div class="detail-head">
+      <span id="detailKicker" class="detail-kicker">CASE STUDY</span>
+      <button type="button" id="detailClose" aria-label="Close details">×</button>
+    </div>
+    <h2 id="detailTitle"></h2>
+    <dl id="detailMeta" class="detail-meta"></dl>
+    <div id="detailLinks" class="detail-links"></div>
+    <div id="detailBody"></div>
+    <div class="detail-footer">
+      <button type="button" id="detailPrev" class="detail-nav">← Previous</button>
+      <button type="button" id="detailCopyLink" class="detail-nav">Copy link</button>
+      <button type="button" id="detailNext" class="detail-nav">Next →</button>
+    </div>
+  </dialog>
+  <div id="toastRegion" class="toast-region" aria-live="polite"></div>
+  <div id="tourBar" class="tour-bar" role="region" aria-label="Guided tour" hidden>
+    <span id="tourLabel" class="tour-label">Tour 1 of 9</span>
+    <button type="button" id="tourPrev" class="tour-btn">← Prev</button>
+    <button type="button" id="tourNext" class="tour-btn tour-btn--primary">Next →</button>
+    <button type="button" id="tourExit" class="tour-btn">Exit</button>
+  </div>
+  <button type="button" id="assistantToggle" class="assistant-toggle" aria-controls="assistantPanel" aria-expanded="false">Ask Laxmi</button>
+  <aside id="assistantPanel" class="assistant-panel" role="dialog" aria-labelledby="assistantTitle" aria-hidden="true">
+    <div class="assistant-head">
+      <div class="assistant-head-text">
+        <h2 id="assistantTitle">Ask Laxmi</h2>
+        <p class="assistant-subtitle">Answers from Laxmi's portfolio</p>
+      </div>
+      <button type="button" id="assistantReset" class="assistant-reset">New chat</button>
+      <button type="button" id="assistantClose" aria-label="Close assistant">×</button>
+    </div>
+    <div id="assistantMessages" class="assistant-messages" aria-live="polite"></div>
+    <div id="assistantSuggestions" class="assistant-suggestions"></div>
+    <form id="assistantForm" class="assistant-form">
+      <label class="sr-only" for="assistantInput">Ask a question about Laxmi</label>
+      <input id="assistantInput" type="text" placeholder="Ask about experience, projects, skills…" autocomplete="off">
+      <button type="submit" class="btn btn-primary btn-sm">Send</button>
+    </form>
+    <p class="assistant-note">Local assistant · answers come from Laxmi's portfolio content</p>
+  </aside>
+  <script src="data/case-studies.js"></script>
+  <script src="data/diagrams.js"></script>
+  <script src="data/assistant-knowledge.js"></script>
   <script src="script.js"></script>
+  <script src="motion.js"></script>
+  <script src="case-studies.js"></script>
+  <script src="labs.js"></script>
+  <script src="palette.js"></script>
+  <script src="tour.js"></script>
+  <script src="progress.js"></script>
+  <script src="assistant.js"></script>
 </body>
 </html>

@@ -1,3 +1,13 @@
+// Run a callback once the section partials are in the DOM (works even when the
+// loader has already finished, e.g. the synchronous file:// path).
+window.onSectionsLoaded = function (fn) {
+    if (document.documentElement.dataset.sectionsLoaded === 'true') {
+        fn();
+    } else {
+        document.addEventListener('sectionsLoaded', fn, { once: true });
+    }
+};
+
 // ── Section Loader: fetch all section HTML files and inject into #mainContent ──
 (function loadSections() {
     const sectionFiles = [
@@ -28,6 +38,7 @@
             }
         });
         // Fire a custom event so the rest of the JS initialises after sections exist in the DOM
+        document.documentElement.dataset.sectionsLoaded = 'true';
         document.dispatchEvent(new Event('sectionsLoaded'));
     }
 
@@ -66,10 +77,29 @@
 })();
 
 // Dynamic year update
-document.addEventListener('sectionsLoaded', function () {
+window.onSectionsLoaded(function () {
     // ── Theme Logic: System preference → localStorage → toggle ──────────────
+    function safeGet(key) {
+        try {
+            return localStorage.getItem(key);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function safeSet(key, value) {
+        try {
+            localStorage.setItem(key, value);
+        } catch (e) {
+            // Storage may be blocked; the theme still applies for this session.
+        }
+    }
+
+    const prefersReducedMotion = typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const themeToggleBtn = document.getElementById('themeToggle');
-    const savedTheme     = localStorage.getItem('theme');                          // explicit user choice
+    const savedTheme     = safeGet('theme');                          // explicit user choice
     const systemDark     = window.matchMedia('(prefers-color-scheme: dark)').matches; // OS setting
 
     // Priority: saved preference > system setting > default light
@@ -93,13 +123,13 @@ document.addEventListener('sectionsLoaded', function () {
             const isDark = document.documentElement.hasAttribute('data-theme');
             const newTheme = isDark ? 'light' : 'dark';
             applyTheme(newTheme);
-            localStorage.setItem('theme', newTheme);
+            safeSet('theme', newTheme);
         });
     }
 
     // Auto-switch when OS preference changes (only if user never manually toggled)
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
-        if (!localStorage.getItem('theme')) {
+        if (!safeGet('theme')) {
             applyTheme(e.matches ? 'dark' : 'light');
         }
     });
@@ -237,8 +267,15 @@ document.addEventListener('sectionsLoaded', function () {
                 return;
             }
 
-            // Simulate form submission (replace with actual form handling)
-            showNotification('Thank you for your message! I\'ll get back to you soon.', 'success');
+            // Static site, no backend: hand the message to the visitor's email app.
+            const subjectLine = String(subject);
+            const bodyText = 'Name: ' + String(name) + '\nEmail: ' + String(email) + '\n\n' + String(message);
+            const mailtoHref = 'mailto:laxmikhilnani04@gmail.com' +
+                '?subject=' + encodeURIComponent(subjectLine) +
+                '&body=' + encodeURIComponent(bodyText);
+            window.location.href = mailtoHref;
+
+            showNotification('Opening your email app to send the message…', 'success');
 
             // Reset form
             this.reset();
@@ -333,68 +370,46 @@ document.addEventListener('sectionsLoaded', function () {
         });
     });
 
-    // Timeline animation
-    const timelineItems = document.querySelectorAll('.timeline-item');
-
-    function animateTimeline() {
-        timelineItems.forEach((item, index) => {
-            const itemTop = item.getBoundingClientRect().top;
-            const windowHeight = window.innerHeight;
-
-            if (itemTop < windowHeight - 100) {
-                setTimeout(() => {
-                    item.style.opacity = '1';
-                    item.style.transform = 'translateX(0)';
-                }, index * 200);
-            }
-        });
-    }
-
-    // Initialize timeline items as hidden
-    timelineItems.forEach(item => {
-        item.style.opacity = '0';
-        item.style.transform = 'translateX(-50px)';
-        item.style.transition = 'all 0.6s ease';
-    });
-
-    window.addEventListener('scroll', animateTimeline);
-    window.addEventListener('load', animateTimeline);
-
     // Typing and cycling animation for hero roles
     const roleCycler = document.getElementById('roleCycler');
     if (roleCycler) {
-        const roles = ["AI Engineer", "Full-Stack Developer", "Data Scientist", "Research Scholar"];
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typeSpeed = 100;
+        const roles = ["AI Engineer", "Data Analyst", "Full-Stack Developer", "Researcher"];
+        if (prefersReducedMotion) {
+            // Show the first role statically and skip the typing timer.
+            roleCycler.textContent = roles[0];
+        } else {
+            let roleIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            let typeSpeed = 100;
 
-        function typeRole() {
-            const currentRole = roles[roleIndex];
-            
-            if (isDeleting) {
-                roleCycler.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-                typeSpeed = 50;
-            } else {
-                roleCycler.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
-                typeSpeed = 100;
+            function typeRole() {
+                const currentRole = roles[roleIndex];
+                
+                if (isDeleting) {
+                    roleCycler.textContent = currentRole.substring(0, charIndex - 1);
+                    charIndex--;
+                    typeSpeed = 50;
+                } else {
+                    roleCycler.textContent = currentRole.substring(0, charIndex + 1);
+                    charIndex++;
+                    typeSpeed = 100;
+                }
+
+                if (!isDeleting && charIndex === currentRole.length) {
+                    isDeleting = true;
+                    typeSpeed = 2000; // Wait 2s on full text
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    roleIndex = (roleIndex + 1) % roles.length;
+                    typeSpeed = 500; // Wait 0.5s before typing next
+                }
+
+                setTimeout(typeRole, typeSpeed);
             }
 
-            if (!isDeleting && charIndex === currentRole.length) {
-                isDeleting = true;
-                typeSpeed = 2000; // Wait 2s on full text
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                typeSpeed = 500; // Wait 0.5s before typing next
-            }
-
-            setTimeout(typeRole, typeSpeed);
+            setTimeout(typeRole, 1000);
         }
-
-        setTimeout(typeRole, 1000);
     }
 
     // Counter animation for stats
@@ -408,7 +423,7 @@ document.addEventListener('sectionsLoaded', function () {
         const startTime = performance.now();
         
         function updateCounter(currentTime) {
-            const elapsed = currentTime - startTime;
+            const elapsed = Math.max(0, currentTime - startTime);
             const progress = Math.min(elapsed / duration, 1);
             
             // Use easing function for smooth animation
@@ -436,6 +451,12 @@ document.addEventListener('sectionsLoaded', function () {
         statNumbers.forEach(stat => {
             const target = parseFloat(stat.getAttribute('data-target'));
             if (!isNaN(target)) {
+                if (prefersReducedMotion) {
+                    const suffix = stat.getAttribute('data-suffix') || '';
+                    const decimals = parseInt(stat.getAttribute('data-decimal')) || 0;
+                    stat.textContent = (decimals > 0 ? target.toFixed(decimals) : target) + suffix;
+                    return;
+                }
                 // Reset to 0 before animation
                 stat.textContent = '0';
                 // Small delay for staggered effect
@@ -478,13 +499,6 @@ document.addEventListener('sectionsLoaded', function () {
     // Add loading animation
     window.addEventListener('load', function () {
         document.body.classList.add('loaded');
-    });
-
-    // Prevent form submission on enter key for better UX
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA') {
-            e.preventDefault();
-        }
     });
 
     // Add ripple effect to buttons
@@ -1090,7 +1104,7 @@ document.addEventListener('sectionsLoaded', function () {
             projects: [
                 {
                     name: "Real-Time Missing Person Detection",
-                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "DeepFace"],
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "MTCNN", "FaceNet"],
                     desc: "Face-matching system that processes live IP camera feeds in real time using OpenCV frame reading and preprocessing pipelines, designed for law enforcement use-cases.",
                     github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
                 },
@@ -1243,6 +1257,17 @@ document.addEventListener('sectionsLoaded', function () {
                 }
             ]
         },
+        "Microsoft Power Automate": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "Graduate Engineer Trainee (AI Engineering)",
+                    company: "National Highways Infra Trust (NHIT)",
+                    bullet: "Engineering automated workflows via Microsoft Power Automate, integrating LLM orchestration to extract and validate operational metrics."
+                }
+            ]
+        },
         "Tableau": {
             certificates: [
                 { name: "Data Science Intern Certificate of Completion", file: "First Impression.pdf", issuer: "First Impression Technologies", date: "July – August 2024", id: "None" }
@@ -1386,7 +1411,7 @@ document.addEventListener('sectionsLoaded', function () {
             projects: [
                 {
                     name: "Real-Time Missing Person Detection",
-                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "DeepFace"],
+                    tech: ["Python", "OpenCV", "Multithreading", "Computer Vision", "MTCNN", "FaceNet"],
                     desc: "Designed sub-second face matching pipelines extracting facial keypoints and comparing against a verification database. Built for law enforcement with multi-threaded IP camera processing.",
                     github: "https://github.com/laxmikhilnani20/Finding_Missing_Person"
                 },
@@ -1427,9 +1452,217 @@ document.addEventListener('sectionsLoaded', function () {
         },
         "IoT": {
             certificates: [
-                { name: "IEEE Research: Advanced Technology in Energy-Efficient Dew Computing", file: "proofs/AI and Blockchain.pdf", issuer: "IEEE ICSD 2024 — Uttaranchal University", date: "May 2–3, 2024", id: "None" }
+                { name: "IEEE Research: Advanced Technology in Energy-Efficient Dew Computing", file: "AI and Blockchain.pdf", issuer: "IEEE ICSD 2024 — Uttaranchal University", date: "May 2–3, 2024", id: "None" }
             ],
             projects: [],
+            experience: []
+        },
+        "TypeScript": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Built SvelteKit components in an Agile team using JavaScript/TypeScript, connecting frontend work with backend APIs through Git-managed workflows."
+                }
+            ]
+        },
+        "PL/SQL": {
+            certificates: [
+                { name: "Database Foundations (Oracle Academy)", file: "Oracle- database foundations.pdf", issuer: "Oracle Academy", date: "August 26, 2024", id: "None" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "Academic Trainee",
+                    company: "HCL Technologies",
+                    bullet: "Writing PL/SQL stored procedures, functions, and triggers to support database workflows in a production environment."
+                }
+            ]
+        },
+        "RAG Pipelines": {
+            certificates: [
+                { name: "Infosys Springboard AI Completion Letter", file: "infosys.pdf", issuer: "Infosys", date: "March 4, 2025", id: "None" }
+            ],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI", "Streamlit"],
+                    desc: "Built a legal compliance checker using RAG: set up the vector knowledge base, wrote the retrieval and generation prompts, and built a full-stack interface for end users.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "Graduate Engineer Trainee (AI Engineering)",
+                    company: "National Highways Infra Trust (NHIT)",
+                    bullet: "Architecting domain-specific RAG pipelines to streamline querying across highway infrastructure documentation, regulatory compliances, and contracts."
+                },
+                {
+                    role: "Springboard Intern",
+                    company: "Infosys",
+                    bullet: "Built a legal compliance checker using RAG backed by a vector knowledge base and retrieval + generation prompts."
+                }
+            ]
+        },
+        "Agentic Workflows": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Deployed multi-agent AI systems (interactive 3D tutor and automated LinkedIn outreach bots), reducing manual operational time across internal workflows using Dify, n8n, and Hugging Face Transformers."
+                }
+            ]
+        },
+        "LLM Chaining": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Developed a sales outreach tool with a chained LLM pipeline — takes a product + LinkedIn profile, generates a tailored message, and sends it via Dify and n8n automatically."
+                }
+            ]
+        },
+        "Prompt Engineering": {
+            certificates: [],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "Prompt Engineering", "Streamlit"],
+                    desc: "Wrote the retrieval and generation prompts that turn a legal question into a grounded, cited compliance answer.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "Graduate Engineer Trainee (AI Engineering)",
+                    company: "National Highways Infra Trust (NHIT)",
+                    bullet: "Integrating LLM orchestration to extract and validate operational metrics from highway infrastructure documents."
+                }
+            ]
+        },
+        "Hugging Face Transformers": {
+            certificates: [
+                { name: "Machine Learning Specialization", file: "machine_learning_8HI3GLH0P7Q4.pdf", issuer: "Stanford Online", date: "August 3, 2024", id: "8HI3GLH0P7Q4", verifyUrl: "https://coursera.org/verify/specialization/8HI3GLH0P7Q4" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built an interactive 3D AI tutoring platform (Project Aura) using Google GenAI Studio and Hugging Face Transformers for real-time, personalised student interaction."
+                }
+            ]
+        },
+        "LangChain": {
+            certificates: [],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "LangChain", "Vector Database"],
+                    desc: "Built the retrieval-augmented answering flow for the legal compliance checker: vector knowledge base, retriever and prompt chain.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                }
+            ],
+            experience: [
+                {
+                    role: "Springboard Intern",
+                    company: "Infosys",
+                    bullet: "Wired the vector knowledge base, retriever and generation prompt chain for the legal compliance checker."
+                }
+            ]
+        },
+        "Dify": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built and deployed multi-agent workflows with Dify and n8n, including a chained LLM outreach pipeline and an interactive 3D tutor."
+                }
+            ]
+        },
+        "n8n": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Automated the sales outreach flow end-to-end with n8n — from product + LinkedIn profile input to a generated, tailored message sent automatically."
+                }
+            ]
+        },
+        "GCP": {
+            certificates: [
+                { name: "GDG Code Vipassana - Postgres AI Applications", file: "code_vipasana.pdf", issuer: "GDG Cloud Kochi", date: "Season 13", id: "None" }
+            ],
+            projects: [],
+            experience: [
+                {
+                    role: "AI Engineer Intern",
+                    company: "HumanizeIQ",
+                    bullet: "Built the interactive 3D AI tutor (Project Aura) on Google GenAI Studio and Hugging Face Transformers."
+                }
+            ]
+        },
+        "Snowflake": {
+            certificates: [],
+            projects: [],
+            experience: [
+                {
+                    role: "Academic Trainee",
+                    company: "HCL Technologies",
+                    bullet: "Designed advanced Snowflake schemas, configured virtual warehouses and optimised queries for production-scale structured datasets."
+                },
+                {
+                    role: "Data Science Intern",
+                    company: "First Impression Technologies",
+                    bullet: "Handled large datasets in Snowflake and Python; built dashboards that made it easier for the team to spot trends and make decisions."
+                }
+            ]
+        },
+        "REST APIs": {
+            certificates: [],
+            projects: [
+                {
+                    name: "Full-Stack Quiz Application",
+                    tech: ["ReactJS", "Python", "SQL", "RESTful APIs"],
+                    desc: "Architected and developed a scalable quiz application serving 1000+ concurrent users with real-time scoring, dynamic leaderboards, and optimised SQL schemas.",
+                    github: "https://github.com/laxmikhilnani20/ifsd-project"
+                }
+            ],
+            experience: [
+                {
+                    role: "Front-End Engineer Intern",
+                    company: "Meta Craftlab",
+                    bullet: "Connected frontend work with backend APIs through Git-managed workflows."
+                }
+            ]
+        },
+        "Streamlit": {
+            certificates: [],
+            projects: [
+                {
+                    name: "AI-Powered Regulatory Compliance Checker",
+                    tech: ["Python", "RAG", "NLP", "GenAI", "Streamlit"],
+                    desc: "Built a legal compliance checker using RAG: set up the vector knowledge base, wrote the retrieval and generation prompts, and built a full-stack interface for end users.",
+                    github: "https://github.com/laxmikhilnani20/RAG-Based-Technical-Documentation-Assistant"
+                },
+                {
+                    name: "Macro-Economic Predictive Engine",
+                    tech: ["Python", "Streamlit", "Scikit-learn", "Ensemble ML"],
+                    desc: "Shipped 35+ benchmarked ensemble models as an interactive Streamlit app with live scenario simulation.",
+                    github: "https://github.com/laxmikhilnani20/DS_Mini_Project",
+                    demo: "https://ds-mini-project.streamlit.app"
+                }
+            ],
             experience: []
         }
     };

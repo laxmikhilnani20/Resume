@@ -1,5 +1,17 @@
-title: Laxmi Khilnani - Data Scientist & Full-Stack Developer
+title: Laxmi Khilnani — AI Engineer & Data Analyst
 description: Portfolio showcasing skills, projects, and achievements of Laxmi Khilnani.
 theme: minima
 author: Laxmi Khilnani
 url: https://laxmikhilnani.github.io
+
+exclude:
+  - tests
+  - docs
+  - .superpowers
+  - README.md
+  - Dockerfile
+  - .dockerignore
+  - nginx.conf
+  - .gitignore
+  - .vscode
+  - Proof Submission - Laxmi

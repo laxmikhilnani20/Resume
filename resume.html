@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laxmi Khilnani — Résumé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #10233a;
+      --ink-2: #4b5d6e;
+      --ink-3: #6b7785;
+      --accent: #1d5c86;
+      --accent-soft: #e9f1f6;
+      --line: #c9d5e0;
+      --paper: #ffffff;
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #eef2f6;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      line-height: 1.36;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .resume {
+      width: 210mm;
+      max-width: 100%;
+      min-height: 297mm;
+      margin: 24px auto;
+      padding: 10mm 12mm;
+      background: var(--paper);
+      box-shadow: 0 12px 40px rgba(16, 35, 58, 0.14);
+    }
+
+    /* Header */
+    .resume-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .resume-head h1 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 40px;
+      line-height: 1;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .resume-contact {
+      margin: 0;
+      font-size: 8.6px;
+      line-height: 1.5;
+      color: var(--ink-2);
+      letter-spacing: 0.005em;
+    }
+
+    .resume-contact .dot {
+      color: var(--line);
+      margin: 0 3px;
+    }
+
+    /* Section headings */
+    h2 {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 9.6px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 9px 0 4px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    p, ul {
+      margin: 0;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul li {
+      position: relative;
+      padding-left: 9px;
+      margin: 1px 0;
+    }
+
+    ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-size: 8px;
+      line-height: inherit;
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .summary {
+      color: var(--ink);
+      text-align: left;
+    }
+
+    /* Experience / projects / education entries */
+    .entry {
+      margin-bottom: 5px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .entry-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .entry-org {
+      color: var(--ink-2);
+    }
+
+    .entry-date {
+      font-family: var(--font-mono);
+      font-size: 8.2px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--ink-2);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-links {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .entry-links .sep {
+      color: var(--line);
+      margin: 0 3px;
+    }
+
+    .entry ul {
+      margin-top: 1px;
+    }
+
+    .tech {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.01em;
+      color: var(--ink-2);
+    }
+
+    /* Skills */
+    .skills li {
+      margin: 0.5px 0;
+    }
+
+    /* Publications */
+    .pub {
+      margin-bottom: 2.5px;
+      break-inside: avoid;
+    }
+
+    .pub:last-child {
+      margin-bottom: 0;
+    }
+
+    .pub-title {
+      font-weight: 600;
+    }
+
+    .pub-venue {
+      color: var(--ink-2);
+    }
+
+    .pub-link {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      font-weight: 500;
+    }
+
+    .edu-line {
+      margin: 0;
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm 12mm;
+      }
+
+      html, body {
+        background: var(--paper);
+      }
+
+      .resume {
+        width: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media screen and (max-width: 820px) {
+      body {
+        font-size: 11px;
+      }
+
+      .resume {
+        width: 100%;
+        padding: 24px 22px;
+        margin: 12px auto;
+      }
+
+      .resume-head h1 {
+        font-size: 34px;
+      }
+
+      .resume-contact {
+        font-size: 10px;
+      }
+
+      h2 {
+        font-size: 10px;
+      }
+
+      .entry-date {
+        font-size: 9.5px;
+      }
+
+      .entry-links,
+      .pub-link,
+      .tech {
+        font-size: 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="resume">
+    <header class="resume-head">
+      <h1>Laxmi Khilnani</h1>
+      <p class="resume-contact">Nagpur, India<span class="dot"> · </span><a href="mailto:laxmikhilnani04@gmail.com">laxmikhilnani04@gmail.com</a><span class="dot"> · </span><a href="https://www.linkedin.com/in/laxmi-khilnani20">LinkedIn</a><span class="dot"> · </span><a href="https://github.com/laxmikhilnani20">GitHub</a><span class="dot"> · </span><a href="https://laxmi.dev">Portfolio</a><span class="dot"> · </span><a href="https://scholar.google.com/citations?user=XkvpwXAAAAAJ&amp;hl=en">Google Scholar</a></p>
+    </header>
+
+    <section>
+      <h2>PROFESSIONAL SUMMARY</h2>
+      <p class="summary">Computer Science graduate (CGPA 8.47/10.0) with extensive industry experience architecting and shipping production AI systems, including enterprise RAG pipelines, agentic LLM workflows, automated OCR, and scalable data engineering across 6 engineering roles. Published researcher in IEEE and ICRITO indexed conferences with a proven track record in end-to-end machine learning and cloud automation.</p>
+    </section>
+
+    <section>
+      <h2>TECHNICAL SKILLS</h2>
+      <ul class="skills">
+        <li><strong>Programming:</strong> Python, SQL, PL/SQL, C++, JavaScript (ES6+), TypeScript, Java</li>
+        <li><strong>Machine Learning &amp; AI:</strong> RAG Pipelines, Agentic Workflows, LLM Chaining, Prompt Engineering, NLP, Computer Vision, Deep Learning</li>
+        <li><strong>Frameworks &amp; Libraries:</strong> TensorFlow, Scikit-learn, Hugging Face Transformers, OpenCV, Pandas, NumPy, LangChain, Dify, n8n</li>
+        <li><strong>Cloud, Automation &amp; Tools:</strong> Microsoft Power Automate, Google Cloud Platform (GCP), Snowflake, MongoDB, REST APIs, Git, Streamlit</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>WORK EXPERIENCE</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span><span class="entry-title">Graduate Engineer Trainee (AI Engineering)</span><span class="entry-org">, National Highways Infra Trust (NHIT), India</span></span>
+          <span class="entry-date">Oct 2026 – Present</span>
+        </div>
+        <ul>
+          <li>Architecting domain-specific RAG pipelines to streamline querying across highway infrastructure documentation, regulatory compliances, and contracts.</li>
+          <li>Engineering automated workflows via Microsoft Power Automate, integrating LLM orchestration to extract and validate operational metrics.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span><span class="entry-title">Academic Trainee</span><span class="entry-org">, HCL Technologies, Nagpur, India</span></span>
+          <span class="entry-date">Mar 2026 – Oct 2026</span>
+        </div>
+        <ul>
+          <li>Engineered robust data validation pipelines, optimizing query performance for production-scale structured datasets by designing advanced Snowflake schemas and writing PL/SQL stored procedures and triggers.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span><span class="entry-title">Part-time AI Intern</span><span class="entry-org">, Baseraa, Bengaluru, India (Remote)</span></span>
+          <span class="entry-date">Dec 2025 – Mar 2026</span>
+        </div>
+        <ul>
+          <li>Delivered an end-to-end Automated License Plate Recognition (ALPR) system for PARKQ, developing custom OCR pipelines alongside researching generative models for automated ad creative generation.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span><span class="entry-title">AI Engineer Intern</span><span class="entry-org">, HumanizeIQ, New Jersey, USA (Remote)</span></span>
+          <span class="entry-date">Jul 2025 – Oct 2025</span>
+        </div>
+        <ul>
+          <li>Deployed multi-agent AI systems (interactive 3D tutor and automated LinkedIn outreach bots), reducing manual operational time across internal workflows using Dify, n8n, and Hugging Face Transformers.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span><span class="entry-title">Springboard Intern</span><span class="entry-org">, Infosys, Remote</span></span>
+          <span class="entry-date">Dec 2024 – Feb 2025</span>
+        </div>
+        <ul>
+          <li>Streamlined legal document analysis, improving review speed and precision, by architecting an end-to-end RAG compliance checker backed by a custom vector database and a full-stack interface.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span><span class="entry-title">Data Science Intern</span><span class="entry-org">, First Impression Technologies, Nagpur, India</span></span>
+          <span class="entry-date">Jul 2024 – Aug 2024</span>
+        </div>
+        <ul>
+          <li>Accelerated trend identification for business units, improving data-driven decision-making, by processing large datasets in Python and engineering interactive Snowflake dashboards.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>PROJECTS</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span><span class="entry-title">Real-Time Missing Person Detection</span></span>
+          <span class="entry-links"><span class="sep">|</span><a href="https://github.com/laxmikhilnani20/Finding_Missing_Person">GitHub</a></span>
+        </div>
+        <ul>
+          <li class="tech">Python, OpenCV, Multithreading, Computer Vision</li>
+          <li>Built a real-time face-matching system enabling low-latency person identification in crowded public spaces by architecting multi-threaded pipelines to process live IP camera streams concurrently.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <span><span class="entry-title">Macro-Economic Predictive Engine</span></span>
+          <span class="entry-links"><span class="sep">|</span><a href="https://ds-mini-project.streamlit.app">Demo</a><span class="sep">|</span><a href="https://github.com/laxmikhilnani20/DS_Mini_Project">GitHub</a></span>
+        </div>
+        <ul>
+          <li class="tech">Python, Streamlit, Scikit-learn, Ensemble ML, Pandas</li>
+          <li>Forecasted macroeconomic trade trends across Africa by benchmarking 35+ ensemble ML models, shipping an interactive Streamlit application with live scenario simulations.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>RESEARCH PUBLICATIONS</h2>
+      <ul>
+        <li class="pub"><span class="pub-title">Effect of AI on the Financial Sector: Risk Control and Business Outcome</span><span class="pub-venue">, ICRITO 2024.</span> <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=XkvpwXAAAAAJ&amp;citation_for_view=XkvpwXAAAAAJ:u-x6o8ySG0sC">[View]</a> — Researched AI-driven algorithmic risk governance in financial institutions.</li>
+        <li class="pub"><span class="pub-title">Advanced Technology in Energy-Efficient Dew Computing</span><span class="pub-venue">, IEEE ICSD 2024.</span> <a class="pub-link" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=XkvpwXAAAAAJ&amp;citation_for_view=XkvpwXAAAAAJ:u5HHmVD_uO8C">[View]</a> — Proposed edge/dew architectures reducing IoT power consumption.</li>
+        <li class="pub"><span class="pub-title">AI and Blockchain for Decentralised E-Voting</span><span class="pub-venue">, IEEE ICECCT 2024.</span> — Designed secure voting architectures using distributed consensus and cryptography.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>EDUCATION</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <span><span class="entry-title">Symbiosis International University</span><span class="entry-org">, Nagpur, India</span></span>
+          <span class="entry-date">2022-2026</span>
+        </div>
+        <p class="edu-line">B.Tech in Computer Science and Engineering, CGPA: 8.47 / 10.0 (Graduated)</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>CERTIFICATIONS</h2>
+      <ul>
+        <li>AWS Certified AI Practitioner <a class="pub-link" href="https://www.credly.com/badges/28deaea5-5c03-424c-8662-c705d5feebd3/public_url">[Verify]</a></li>
+        <li>Machine Learning Specialization (DeepLearning.AI &amp; Stanford)</li>
+        <li>IBM Data Science Professional</li>
+        <li>ServiceNow: CSA, CAD</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>LEADERSHIP AND AWARDS</h2>
+      <ul>
+        <li>Best Student Award, Symbiosis Institute of Technology (SIT), Nagpur.</li>
+        <li>Lead, Computer Society of India (CSI): Spearheaded technical workshops and hackathons on campus, training 200+ students.</li>
+        <li>Vice Chair, IEEE Student Chapter: Accelerated chapter engagement and boosted student participation by 40% across regional events.</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
